@@ -1,0 +1,163 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="survey-header">
+  <h1>Record your response</h1>
+  <p><span class="condition-badge vocal">Vocal condition</span></p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 40%"></div></div>
+  <span class="survey-progress-label">Step 2 of 5</span>
+</div>
+
+<div class="survey-card">
+  <div class="survey-prompt">{{ prompt }}</div>
+
+  <div class="recorder-box" id="recorder-box">
+    <div id="state-idle">
+      <p style="color: var(--survey-muted); margin: 0 0 1rem;">
+        Click the button below to start recording
+      </p>
+      <button type="button" class="btn-record start" id="btn-start">
+        &#127908; Start recording
+      </button>
+    </div>
+
+    <div id="state-recording" style="display:none;">
+      <div class="recording-timer" id="timer">0:00</div>
+      <p style="margin: 0.5rem 0 1rem;">
+        <span class="recording-pulse"></span>
+        &nbsp;Recording…
+      </p>
+      <button type="button" class="btn-record stop" id="btn-stop">
+        &#9632; Stop recording
+      </button>
+    </div>
+
+    <div id="state-done" style="display:none;">
+      <p style="color: #0f6e56; font-weight: 500; margin: 0 0 0.75rem;">
+        &#10003; Recording saved
+      </p>
+      <audio id="playback" controls style="width: 100%; max-width: 400px;"></audio>
+      <p style="margin: 1rem 0 0;">
+        <button type="button" class="btn-record start" id="btn-redo"
+          style="font-size: 0.85rem; padding: 0.5rem 1.2rem;">
+          &#127908; Re-record
+        </button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- oTree hidden field — rendered by oTree's form system -->
+<div style="display:none;">
+  {{ form.voice_answer }}
+</div>
+
+<button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
+  style="opacity: 0.5; cursor: not-allowed;">
+  Submit recording
+</button>
+
+<script>
+(function() {
+  const btnStart = document.getElementById('btn-start');
+  const btnStop = document.getElementById('btn-stop');
+  const btnRedo = document.getElementById('btn-redo');
+  const btnSubmit = document.getElementById('btn-submit');
+  const recorderBox = document.getElementById('recorder-box');
+  const stateIdle = document.getElementById('state-idle');
+  const stateRecording = document.getElementById('state-recording');
+  const stateDone = document.getElementById('state-done');
+  const timerEl = document.getElementById('timer');
+  const playback = document.getElementById('playback');
+
+  // Find the oTree-generated hidden input for voice_answer
+  const voiceInput = document.getElementById('id_voice_answer');
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let timerInterval = null;
+  let startTime = null;
+
+  function showState(state) {
+    stateIdle.style.display = state === 'idle' ? '' : 'none';
+    stateRecording.style.display = state === 'recording' ? '' : 'none';
+    stateDone.style.display = state === 'done' ? '' : 'none';
+
+    recorderBox.classList.remove('recording', 'done');
+    if (state === 'recording') recorderBox.classList.add('recording');
+    if (state === 'done') recorderBox.classList.add('done');
+  }
+
+  function updateTimer() {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const mins = Math.floor(elapsed / 60);
+    const secs = elapsed % 60;
+    timerEl.textContent = mins + ':' + String(secs).padStart(2, '0');
+  }
+
+  async function startRecording() {
+    audioChunks = [];
+    voiceInput.value = '';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        clearInterval(timerInterval);
+        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = function() {
+          voiceInput.value = reader.result.split(',')[1];
+          btnSubmit.disabled = false;
+          btnSubmit.style.opacity = '1';
+          btnSubmit.style.cursor = 'pointer';
+        };
+        reader.readAsDataURL(blob);
+
+        playback.src = URL.createObjectURL(blob);
+        showState('done');
+
+        // Stop all tracks so browser mic indicator turns off
+        stream.getTracks().forEach(t => t.stop());
+      };
+
+      mediaRecorder.start();
+      startTime = Date.now();
+      timerInterval = setInterval(updateTimer, 500);
+      showState('recording');
+    } catch (err) {
+      alert('Could not access your microphone. Please check browser permissions and try again.');
+    }
+  }
+
+  function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+    }
+  }
+
+  btnStart.addEventListener('click', startRecording);
+  btnStop.addEventListener('click', stopRecording);
+  btnRedo.addEventListener('click', function() {
+    voiceInput.value = '';
+    btnSubmit.disabled = true;
+    btnSubmit.style.opacity = '0.5';
+    btnSubmit.style.cursor = 'not-allowed';
+    showState('idle');
+    startRecording();
+  });
+})();
+</script>
+{% endblock %}

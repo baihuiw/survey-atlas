@@ -1,0 +1,3 @@
+otree
+psycopg2-binary
+boto3

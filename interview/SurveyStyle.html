@@ -1,0 +1,332 @@
+<style>
+  :root {
+    --survey-primary: #1a1a2e;
+    --survey-accent: #e94560;
+    --survey-bg: #f8f7f4;
+    --survey-card: #ffffff;
+    --survey-text: #2d2d3a;
+    --survey-muted: #7a7a8c;
+    --survey-border: #e8e7e4;
+    --survey-radius: 12px;
+    --survey-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  }
+
+  body {
+    background: var(--survey-bg) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: var(--survey-text);
+  }
+
+  .otree-body, .container {
+    max-width: 680px !important;
+    margin: 0 auto;
+  }
+
+  /* Hide default oTree chrome */
+  .otree-title { display: none; }
+
+  .survey-header {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+  }
+  .survey-header h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--survey-primary);
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.02em;
+  }
+  .survey-header p {
+    font-size: 0.95rem;
+    color: var(--survey-muted);
+    margin: 0;
+  }
+
+  .survey-card {
+    background: var(--survey-card);
+    border: 1px solid var(--survey-border);
+    border-radius: var(--survey-radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--survey-shadow);
+  }
+
+  .survey-card h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--survey-primary);
+    margin: 0 0 1rem;
+  }
+
+  .survey-prompt {
+    background: #f0eeeb;
+    border-left: 3px solid var(--survey-accent);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--survey-text);
+  }
+
+  .survey-label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--survey-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .survey-input,
+  .survey-textarea,
+  .survey-select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--survey-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--survey-text);
+    background: #fff;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+  .survey-input:focus,
+  .survey-textarea:focus,
+  .survey-select:focus {
+    outline: none;
+    border-color: var(--survey-accent);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.08);
+  }
+
+  .survey-textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  /* Likert scale styling */
+  .likert-item {
+    background: var(--survey-card);
+    border: 1px solid var(--survey-border);
+    border-radius: var(--survey-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--survey-shadow);
+  }
+  .likert-item .scenario-text {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--survey-text);
+    margin-bottom: 1rem;
+  }
+  .likert-item .scenario-num {
+    display: inline-block;
+    background: var(--survey-accent);
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-right: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .likert-scale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0.5rem 0 0;
+  }
+  .likert-scale .pole-label {
+    font-size: 0.75rem;
+    color: var(--survey-muted);
+    max-width: 120px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .likert-scale .pole-label.left { text-align: left; }
+  .likert-scale .pole-label.right { text-align: right; }
+
+  .likert-options {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .likert-options label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .likert-options input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--survey-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .likert-options input[type="radio"]:hover {
+    border-color: var(--survey-accent);
+    background: rgba(233, 69, 96, 0.05);
+  }
+  .likert-options input[type="radio"]:checked {
+    border-color: var(--survey-accent);
+    background: var(--survey-accent);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .likert-options .scale-num {
+    font-size: 0.7rem;
+    color: var(--survey-muted);
+    margin-top: 3px;
+  }
+
+  /* Progress bar */
+  .survey-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .survey-progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--survey-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .survey-progress-fill {
+    height: 100%;
+    background: var(--survey-accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .survey-progress-label {
+    font-size: 0.8rem;
+    color: var(--survey-muted);
+    white-space: nowrap;
+  }
+
+  /* Condition badge */
+  .condition-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .condition-badge.vocal { background: #fce4e8; color: #a33048; }
+  .condition-badge.written { background: #e1f5ee; color: #0f6e56; }
+  .condition-badge.likert { background: #eeedfe; color: #534ab7; }
+
+  /* Audio recorder */
+  .recorder-box {
+    border: 2px dashed var(--survey-border);
+    border-radius: var(--survey-radius);
+    padding: 2rem;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s;
+    margin-bottom: 1rem;
+  }
+  .recorder-box.recording {
+    border-color: var(--survey-accent);
+    background: rgba(233, 69, 96, 0.03);
+  }
+  .recorder-box.done {
+    border-color: #5dca8a;
+    background: rgba(93, 202, 138, 0.03);
+  }
+
+  .btn-record {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 28px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-record.start {
+    background: var(--survey-accent);
+    color: #fff;
+  }
+  .btn-record.start:hover { background: #d63b54; }
+  .btn-record.stop {
+    background: #2d2d3a;
+    color: #fff;
+  }
+  .btn-record.stop:hover { background: #1a1a2e; }
+
+  .recording-pulse {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--survey-accent);
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* Submit button */
+  .otree-btn-next, .btn-next {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--survey-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-family: inherit;
+    text-align: center;
+  }
+  .otree-btn-next:hover, .btn-next:hover {
+    background: #0d0d1e;
+  }
+  .otree-btn-next:active, .btn-next:active {
+    transform: scale(0.99);
+  }
+
+  /* Form group spacing */
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  /* Hide oTree default form labels since we style our own */
+  .otree-form-group label.col-form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  /* Timer / duration display */
+  .recording-timer {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--survey-primary);
+    font-variant-numeric: tabular-nums;
+    margin: 0.75rem 0;
+  }
+</style>

@@ -1,0 +1,49 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="survey-header">
+  <h1>Moral beliefs</h1>
+  <p>How do you feel about these scenarios?</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 65%"></div></div>
+  <span class="survey-progress-label">Step 3 of 5</span>
+</div>
+
+<p style="color: var(--survey-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.55;">
+  Now we'd like to know how you personally feel about the following moral
+  scenarios. Rate each one on the 7-point scale.
+</p>
+
+{% for s in scenarios %}
+<div class="likert-item">
+  <div style="display: flex; align-items: flex-start; gap: 0;">
+    <span class="scenario-num">{{ s.index }}</span>
+    <span class="scenario-text">{{ s.scenario }}</span>
+  </div>
+
+  <div class="likert-scale">
+    <span class="pole-label left">{{ s.pole_low }}</span>
+    <div class="likert-options">
+      {% for val in "1234567" %}
+      <label>
+        <input type="radio" name="pred_{{ s.index }}" value="{{ val }}" required>
+        <span class="scale-num">{{ val }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <span class="pole-label right">{{ s.pole_high }}</span>
+  </div>
+</div>
+{% endfor %}
+
+<button class="otree-btn-next btn btn-primary" style="margin-top: 0.5rem;">
+  Continue
+</button>
+{% endblock %}

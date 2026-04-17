@@ -1,0 +1,45 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="survey-header">
+  <h1>About you</h1>
+  <p>A few quick questions before we begin</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 10%"></div></div>
+  <span class="survey-progress-label">Step 1 of 5</span>
+</div>
+
+<div class="survey-card">
+  <div class="form-group">
+    <label class="survey-label" for="id_age">What is your age?</label>
+    <input type="number" name="age" id="id_age" class="survey-input" min="18" max="120" required
+      style="max-width: 140px;">
+  </div>
+
+  <div class="form-group">
+    <label class="survey-label" for="id_gender">What is your gender?</label>
+    <select name="gender" id="id_gender" class="survey-select" required style="max-width: 280px;">
+      <option value="">Select…</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Non-binary">Non-binary</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label class="survey-label" for="id_country">What country do you live in?</label>
+    <input type="text" name="country" id="id_country" class="survey-input" required
+      placeholder="e.g. United States" style="max-width: 320px;">
+  </div>
+</div>
+
+<button class="otree-btn-next btn btn-primary">Continue</button>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="survey-header">
+  <h1>Thank you!</h1>
+  <p>Your responses have been recorded</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 100%"></div></div>
+  <span class="survey-progress-label">Complete</span>
+</div>
+
+<div class="survey-card" style="text-align: center;">
+  <p style="font-size: 2.5rem; margin: 0 0 1rem;">&#10003;</p>
+  <h2 style="margin-bottom: 0.75rem;">Study complete</h2>
+  <p style="line-height: 1.6; color: var(--survey-muted);">
+    Thank you for participating in this study on moral decision-making.
+    Your responses will help us understand how people reason about
+    ethical dilemmas and improve AI alignment with human values.
+  </p>
+  <p style="line-height: 1.6; color: var(--survey-muted); margin-top: 1rem; font-size: 0.9rem;">
+    You were in the <span class="condition-badge {{ condition }}">{{ condition }}</span> condition.
+  </p>
+  <p style="line-height: 1.6; color: var(--survey-muted); margin-top: 1rem; font-size: 0.85rem;">
+    If you have any questions about this study, please contact the research team.
+  </p>
+</div>
+{% endblock %}
