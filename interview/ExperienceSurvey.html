@@ -6,20 +6,22 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
   <h1>Your experience</h1>
   <p>A few questions about how you found this study</p>
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 85%"></div></div>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 70%"></div></div>
   <span class="survey-progress-label">Step 4 of 5</span>
 </div>
 
-<p style="color: var(--survey-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.55;">
-  You were in the <strong>{{ condition }}</strong> condition. Please rate the
-  following on a 1–7 scale (1 = not at all, 7 = very much).
-</p>
+<div class="survey-instruction" style="margin-bottom: 1.5rem;">
+  <strong>Please rate the following on a 1–7 scale</strong>
+  (1 = not at all, 7 = very much).
+</div>
 
 {% for q in questions %}
 <div class="likert-item">

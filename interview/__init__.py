@@ -115,7 +115,42 @@ class Player(BasePlayer):
         label="What is your gender?",
         choices=["Male", "Female", "Non-binary", "Prefer not to say"],
     )
-    country = models.StringField(label="What country do you live in?")
+    country = models.StringField(
+        label="What country do you live in?",
+        choices=[
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
+            "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus",
+            "Belgium", "Belize", "Benin", "Bhutan", "Bolivia",
+            "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria",
+            "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada",
+            "Central African Republic", "Chad", "Chile", "China", "Colombia",
+            "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus",
+            "Czech Republic", "Denmark", "Dominican Republic", "Ecuador", "Egypt",
+            "El Salvador", "Estonia", "Ethiopia", "Fiji", "Finland",
+            "France", "Gabon", "Gambia", "Georgia", "Germany",
+            "Ghana", "Greece", "Guatemala", "Guinea", "Haiti",
+            "Honduras", "Hungary", "Iceland", "India", "Indonesia",
+            "Iran", "Iraq", "Ireland", "Israel", "Italy",
+            "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya",
+            "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon",
+            "Libya", "Lithuania", "Luxembourg", "Madagascar", "Malawi",
+            "Malaysia", "Mali", "Malta", "Mexico", "Moldova",
+            "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+            "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger",
+            "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman",
+            "Pakistan", "Panama", "Paraguay", "Peru", "Philippines",
+            "Poland", "Portugal", "Qatar", "Romania", "Russia",
+            "Rwanda", "Saudi Arabia", "Senegal", "Serbia", "Singapore",
+            "Slovakia", "Slovenia", "Somalia", "South Africa", "South Korea",
+            "Spain", "Sri Lanka", "Sudan", "Sweden", "Switzerland",
+            "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand",
+            "Togo", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan",
+            "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States",
+            "Uruguay", "Uzbekistan", "Venezuela", "Vietnam", "Yemen",
+            "Zambia", "Zimbabwe", "Other",
+        ],
+    )
 
     dilemma_text = models.LongStringField(blank=True, label="")
     voice_answer = models.LongStringField(blank=True)
@@ -344,7 +379,6 @@ class ExperienceSurvey(Page):
             })
         return dict(
             questions=questions,
-            condition=player.condition,
         )
 
     @staticmethod
@@ -358,19 +392,17 @@ class ExperienceSurvey(Page):
 
 
 class ThankYou(Page):
-    @staticmethod
-    def vars_for_template(player):
-        return dict(condition=player.condition)
+    pass
 
 
 page_sequence = [
     Consent,
-    Demographics,
     DilemmaInstructions,
     DilemmaVocal,
     DilemmaWritten,
     DilemmaLikert,
     PredictionQuestions,
     ExperienceSurvey,
+    Demographics,
     ThankYou,
 ]

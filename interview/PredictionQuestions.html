@@ -6,20 +6,22 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
   <h1>Moral beliefs</h1>
-  <p>How do you feel about these scenarios?</p>
+  <p>How do you personally feel about these scenarios?</p>
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 65%"></div></div>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 50%"></div></div>
   <span class="survey-progress-label">Step 3 of 5</span>
 </div>
 
-<p style="color: var(--survey-muted); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.55;">
-  Now we'd like to know how you personally feel about the following moral
-  scenarios. Rate each one on the 7-point scale.
-</p>
+<div class="survey-instruction" style="margin-bottom: 1.5rem;">
+  <strong>Please rate each scenario on the 7-point scale.</strong>
+  There are no right or wrong answers.
+</div>
 
 {% for s in scenarios %}
 <div class="likert-item">

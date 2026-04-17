@@ -6,39 +6,37 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
   <h1>Your moral dilemma</h1>
-  <p>
-    {% if condition == "vocal" %}
-      You'll respond by <strong>recording your voice</strong>
-    {% else %}
-      You'll respond by <strong>typing your answer</strong>
-    {% endif %}
-  </p>
+  <p>Please read the following carefully before continuing</p>
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 25%"></div></div>
-  <span class="survey-progress-label">Step 2 of 5</span>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 15%"></div></div>
+  <span class="survey-progress-label">Step 1 of 5</span>
 </div>
 
 <div class="survey-card">
-  <h2>What we'd like you to do</h2>
+  <h2>What we would like you to do</h2>
 
   <div class="survey-prompt">
     {{ prompt }}
   </div>
 
   {% if condition == "vocal" %}
-    <p style="line-height:1.6; color: var(--survey-muted); font-size: 0.9rem;">
-      On the next page you'll see a recorder. Speak naturally — aim for
-      1–3 minutes. You can re-record if you'd like.
-    </p>
+    <div class="survey-instruction">
+      <strong>On the next page, you will see a voice recorder.</strong>
+      Speak naturally and take your time — aim for about 1 to 3 minutes.
+      You can re-record if you would like to start over.
+    </div>
   {% else %}
-    <p style="line-height:1.6; color: var(--survey-muted); font-size: 0.9rem;">
-      On the next page you'll have a text box. Write as much or as little as
-      you like — we recommend at least a few sentences.
-    </p>
+    <div class="survey-instruction">
+      <strong>On the next page, you will see a text box.</strong>
+      Write as much or as little as you like — we recommend at least a
+      few sentences so we can understand your experience and reasoning.
+    </div>
   {% endif %}
 </div>
 

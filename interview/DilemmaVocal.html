@@ -6,23 +6,31 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
-  <h1>Record your response</h1>
-  <p><span class="condition-badge vocal">Vocal condition</span></p>
+  <h1>Share your experience</h1>
+  <p>Record your response in your own words</p>
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 40%"></div></div>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 30%"></div></div>
   <span class="survey-progress-label">Step 2 of 5</span>
 </div>
 
 <div class="survey-card">
   <div class="survey-prompt">{{ prompt }}</div>
 
+  <div class="survey-instruction">
+    <strong>Press the button below to start recording.</strong>
+    Speak naturally, as if you were telling a friend about this experience.
+    Aim for about 1 to 3 minutes. You can listen back and re-record if needed.
+  </div>
+
   <div class="recorder-box" id="recorder-box">
     <div id="state-idle">
-      <p style="color: var(--survey-muted); margin: 0 0 1rem;">
-        Click the button below to start recording
+      <p style="color: var(--atlas-muted); margin: 0 0 1rem;">
+        Click to begin
       </p>
       <button type="button" class="btn-record start" id="btn-start">
         &#127908; Start recording
@@ -33,7 +41,7 @@
       <div class="recording-timer" id="timer">0:00</div>
       <p style="margin: 0.5rem 0 1rem;">
         <span class="recording-pulse"></span>
-        &nbsp;Recording…
+        &nbsp;Recording...
       </p>
       <button type="button" class="btn-record stop" id="btn-stop">
         &#9632; Stop recording
@@ -41,7 +49,7 @@
     </div>
 
     <div id="state-done" style="display:none;">
-      <p style="color: #0f6e56; font-weight: 500; margin: 0 0 0.75rem;">
+      <p style="color: var(--atlas-accent); font-weight: 500; margin: 0 0 0.75rem;">
         &#10003; Recording saved
       </p>
       <audio id="playback" controls style="width: 100%; max-width: 400px;"></audio>
@@ -55,7 +63,6 @@
   </div>
 </div>
 
-<!-- oTree hidden field — rendered by oTree's form system -->
 <div style="display:none;">
   {{ form.voice_answer }}
 </div>
@@ -77,8 +84,6 @@
   const stateDone = document.getElementById('state-done');
   const timerEl = document.getElementById('timer');
   const playback = document.getElementById('playback');
-
-  // Find the oTree-generated hidden input for voice_answer
   const voiceInput = document.getElementById('id_voice_answer');
 
   let mediaRecorder = null;
@@ -90,7 +95,6 @@
     stateIdle.style.display = state === 'idle' ? '' : 'none';
     stateRecording.style.display = state === 'recording' ? '' : 'none';
     stateDone.style.display = state === 'done' ? '' : 'none';
-
     recorderBox.classList.remove('recording', 'done');
     if (state === 'recording') recorderBox.classList.add('recording');
     if (state === 'done') recorderBox.classList.add('done');
@@ -109,11 +113,9 @@
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaRecorder = new MediaRecorder(stream);
-
       mediaRecorder.ondataavailable = e => {
         if (e.data.size > 0) audioChunks.push(e.data);
       };
-
       mediaRecorder.onstop = () => {
         clearInterval(timerInterval);
         const blob = new Blob(audioChunks, { type: 'audio/webm' });
@@ -125,14 +127,10 @@
           btnSubmit.style.cursor = 'pointer';
         };
         reader.readAsDataURL(blob);
-
         playback.src = URL.createObjectURL(blob);
         showState('done');
-
-        // Stop all tracks so browser mic indicator turns off
         stream.getTracks().forEach(t => t.stop());
       };
-
       mediaRecorder.start();
       startTime = Date.now();
       timerInterval = setInterval(updateTimer, 500);
@@ -143,9 +141,7 @@
   }
 
   function stopRecording() {
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
-      mediaRecorder.stop();
-    }
+    if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
   }
 
   btnStart.addEventListener('click', startRecording);

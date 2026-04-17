@@ -1,79 +1,121 @@
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
   :root {
-    --survey-primary: #1a1a2e;
-    --survey-accent: #e94560;
-    --survey-bg: #f8f7f4;
-    --survey-card: #ffffff;
-    --survey-text: #2d2d3a;
-    --survey-muted: #7a7a8c;
-    --survey-border: #e8e7e4;
-    --survey-radius: 12px;
-    --survey-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --atlas-ink: #1c2a3a;
+    --atlas-deep: #2c3e50;
+    --atlas-earth: #8b6f47;
+    --atlas-terracotta: #c0724a;
+    --atlas-sand: #f5f0e8;
+    --atlas-parchment: #faf8f4;
+    --atlas-ivory: #ffffff;
+    --atlas-muted: #6b7b8d;
+    --atlas-border: #ddd6c8;
+    --atlas-border-light: #eae4da;
+    --atlas-accent: #2a6b5a;
+    --atlas-accent-light: #e8f2ef;
+    --atlas-radius: 6px;
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   body {
-    background: var(--survey-bg) !important;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    color: var(--survey-text);
+    background: var(--atlas-sand) !important;
+    font-family: var(--font-body) !important;
+    color: var(--atlas-ink);
+    -webkit-font-smoothing: antialiased;
   }
 
   .otree-body, .container {
-    max-width: 680px !important;
+    max-width: 720px !important;
     margin: 0 auto;
+    padding: 0 1rem;
   }
 
-  /* Hide default oTree chrome */
   .otree-title { display: none; }
 
+  /* ── Header ── */
   .survey-header {
     text-align: center;
-    padding: 2rem 0 1.5rem;
+    padding: 2.5rem 0 1.5rem;
   }
   .survey-header h1 {
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--survey-primary);
-    margin: 0 0 0.4rem;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--atlas-ink);
+    margin: 0 0 0.3rem;
+    letter-spacing: -0.01em;
   }
   .survey-header p {
+    font-family: var(--font-body);
     font-size: 0.95rem;
-    color: var(--survey-muted);
+    color: var(--atlas-muted);
     margin: 0;
   }
 
+  /* ── Decorative line ── */
+  .survey-header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--atlas-earth);
+    margin: 1.2rem auto 0;
+  }
+
+  /* ── Cards ── */
   .survey-card {
-    background: var(--survey-card);
-    border: 1px solid var(--survey-border);
-    border-radius: var(--survey-radius);
-    padding: 2rem;
+    background: var(--atlas-ivory);
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    padding: 1.75rem 2rem;
     margin-bottom: 1.5rem;
-    box-shadow: var(--survey-shadow);
+    box-shadow: 0 1px 2px rgba(28, 42, 58, 0.04);
   }
 
   .survey-card h2 {
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--survey-primary);
+    color: var(--atlas-ink);
     margin: 0 0 1rem;
   }
 
+  /* ── Prompt callout ── */
   .survey-prompt {
-    background: #f0eeeb;
-    border-left: 3px solid var(--survey-accent);
-    padding: 1rem 1.25rem;
-    border-radius: 0 8px 8px 0;
+    background: var(--atlas-parchment);
+    border-left: 3px solid var(--atlas-earth);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 var(--atlas-radius) var(--atlas-radius) 0;
     margin-bottom: 1.5rem;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--survey-text);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--atlas-ink);
   }
 
+  /* ── Instruction callout (emphasized) ── */
+  .survey-instruction {
+    background: var(--atlas-accent-light);
+    border: 1px solid #c4ddd6;
+    border-radius: var(--atlas-radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--atlas-deep);
+  }
+  .survey-instruction strong {
+    color: var(--atlas-accent);
+  }
+
+  /* ── Form elements ── */
   .survey-label {
     display: block;
     font-weight: 500;
     font-size: 0.9rem;
-    color: var(--survey-text);
+    color: var(--atlas-ink);
     margin-bottom: 0.5rem;
   }
 
@@ -82,12 +124,12 @@
   .survey-select {
     width: 100%;
     padding: 0.7rem 0.9rem;
-    border: 1px solid var(--survey-border);
-    border-radius: 8px;
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
     font-size: 0.95rem;
-    font-family: inherit;
-    color: var(--survey-text);
-    background: #fff;
+    font-family: var(--font-body);
+    color: var(--atlas-ink);
+    background: var(--atlas-ivory);
     transition: border-color 0.2s;
     box-sizing: border-box;
   }
@@ -95,41 +137,71 @@
   .survey-textarea:focus,
   .survey-select:focus {
     outline: none;
-    border-color: var(--survey-accent);
-    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.08);
+    border-color: var(--atlas-accent);
+    box-shadow: 0 0 0 3px rgba(42, 107, 90, 0.08);
   }
 
   .survey-textarea {
-    min-height: 160px;
+    min-height: 180px;
     resize: vertical;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-family: var(--font-body);
   }
 
-  /* Likert scale styling */
+  /* ── Progress ── */
+  .survey-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .survey-progress-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--atlas-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .survey-progress-fill {
+    height: 100%;
+    background: var(--atlas-earth);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .survey-progress-label {
+    font-size: 0.78rem;
+    color: var(--atlas-muted);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* ── Likert items ── */
   .likert-item {
-    background: var(--survey-card);
-    border: 1px solid var(--survey-border);
-    border-radius: var(--survey-radius);
-    padding: 1.5rem;
-    margin-bottom: 1.25rem;
-    box-shadow: var(--survey-shadow);
+    background: var(--atlas-ivory);
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 2px rgba(28, 42, 58, 0.03);
   }
   .likert-item .scenario-text {
+    font-family: var(--font-display);
     font-size: 1rem;
-    line-height: 1.55;
-    color: var(--survey-text);
+    line-height: 1.6;
+    color: var(--atlas-ink);
     margin-bottom: 1rem;
   }
   .likert-item .scenario-num {
-    display: inline-block;
-    background: var(--survey-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--atlas-earth);
     color: #fff;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    text-align: center;
-    line-height: 26px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     margin-right: 0.6rem;
     flex-shrink: 0;
@@ -143,8 +215,8 @@
     padding: 0.5rem 0 0;
   }
   .likert-scale .pole-label {
-    font-size: 0.75rem;
-    color: var(--survey-muted);
+    font-size: 0.72rem;
+    color: var(--atlas-muted);
     max-width: 120px;
     text-align: center;
     line-height: 1.3;
@@ -169,84 +241,46 @@
   .likert-options input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
-    width: 32px;
-    height: 32px;
-    border: 2px solid var(--survey-border);
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--atlas-border);
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.15s;
-    background: #fff;
+    background: var(--atlas-ivory);
   }
   .likert-options input[type="radio"]:hover {
-    border-color: var(--survey-accent);
-    background: rgba(233, 69, 96, 0.05);
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent-light);
   }
   .likert-options input[type="radio"]:checked {
-    border-color: var(--survey-accent);
-    background: var(--survey-accent);
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent);
     box-shadow: inset 0 0 0 3px #fff;
   }
   .likert-options .scale-num {
-    font-size: 0.7rem;
-    color: var(--survey-muted);
+    font-size: 0.68rem;
+    color: var(--atlas-muted);
     margin-top: 3px;
   }
 
-  /* Progress bar */
-  .survey-progress {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-  .survey-progress-bar {
-    flex: 1;
-    height: 4px;
-    background: var(--survey-border);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .survey-progress-fill {
-    height: 100%;
-    background: var(--survey-accent);
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
-  .survey-progress-label {
-    font-size: 0.8rem;
-    color: var(--survey-muted);
-    white-space: nowrap;
-  }
-
-  /* Condition badge */
-  .condition-badge {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-  .condition-badge.vocal { background: #fce4e8; color: #a33048; }
-  .condition-badge.written { background: #e1f5ee; color: #0f6e56; }
-  .condition-badge.likert { background: #eeedfe; color: #534ab7; }
-
-  /* Audio recorder */
+  /* ── Recorder ── */
   .recorder-box {
-    border: 2px dashed var(--survey-border);
-    border-radius: var(--survey-radius);
+    border: 2px dashed var(--atlas-border);
+    border-radius: var(--atlas-radius);
     padding: 2rem;
     text-align: center;
     transition: border-color 0.3s, background 0.3s;
     margin-bottom: 1rem;
+    background: var(--atlas-parchment);
   }
   .recorder-box.recording {
-    border-color: var(--survey-accent);
-    background: rgba(233, 69, 96, 0.03);
+    border-color: var(--atlas-terracotta);
+    background: #fdf5f0;
   }
   .recorder-box.done {
-    border-color: #5dca8a;
-    background: rgba(93, 202, 138, 0.03);
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent-light);
   }
 
   .btn-record {
@@ -260,25 +294,25 @@
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s;
-    font-family: inherit;
+    font-family: var(--font-body);
   }
   .btn-record.start {
-    background: var(--survey-accent);
+    background: var(--atlas-terracotta);
     color: #fff;
   }
-  .btn-record.start:hover { background: #d63b54; }
+  .btn-record.start:hover { background: #a8613e; }
   .btn-record.stop {
-    background: #2d2d3a;
+    background: var(--atlas-ink);
     color: #fff;
   }
-  .btn-record.stop:hover { background: #1a1a2e; }
+  .btn-record.stop:hover { background: #0f1c28; }
 
   .recording-pulse {
     display: inline-block;
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--survey-accent);
+    background: var(--atlas-terracotta);
     animation: pulse 1s infinite;
   }
 
@@ -287,46 +321,68 @@
     50% { opacity: 0.5; transform: scale(1.3); }
   }
 
-  /* Submit button */
+  .recording-timer {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--atlas-ink);
+    font-variant-numeric: tabular-nums;
+    margin: 0.75rem 0;
+  }
+
+  /* ── Buttons ── */
   .otree-btn-next, .btn-next {
     display: block;
     width: 100%;
-    padding: 0.9rem;
-    background: var(--survey-primary);
+    padding: 0.85rem;
+    background: var(--atlas-ink);
     color: #fff;
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: var(--atlas-radius);
+    font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
-    font-family: inherit;
+    font-family: var(--font-body);
     text-align: center;
+    letter-spacing: 0.01em;
   }
   .otree-btn-next:hover, .btn-next:hover {
-    background: #0d0d1e;
+    background: #0f1c28;
   }
   .otree-btn-next:active, .btn-next:active {
     transform: scale(0.99);
   }
 
-  /* Form group spacing */
-  .form-group {
-    margin-bottom: 1.25rem;
-  }
+  /* ── Form group ── */
+  .form-group { margin-bottom: 1.25rem; }
 
-  /* Hide oTree default form labels since we style our own */
   .otree-form-group label.col-form-label {
     font-weight: 500;
     font-size: 0.9rem;
+    font-family: var(--font-body);
   }
 
-  /* Timer / duration display */
-  .recording-timer {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--survey-primary);
-    font-variant-numeric: tabular-nums;
-    margin: 0.75rem 0;
+  /* ── Body text ── */
+  .survey-body {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--atlas-ink);
+    margin-bottom: 1rem;
+  }
+
+  /* ── Atlas decorative border (top of page) ── */
+  .atlas-border-top {
+    height: 3px;
+    background: linear-gradient(90deg, var(--atlas-earth), var(--atlas-terracotta), var(--atlas-accent), var(--atlas-earth));
+    margin-bottom: 0;
+    border-radius: 0;
+  }
+
+  /* ── Word count ── */
+  .word-count {
+    color: var(--atlas-muted);
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
   }
 </style>

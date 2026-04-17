@@ -6,14 +6,16 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
   <h1>About you</h1>
-  <p>A few quick questions before we begin</p>
+  <p>Almost done — just a few details about yourself</p>
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 10%"></div></div>
-  <span class="survey-progress-label">Step 1 of 5</span>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 90%"></div></div>
+  <span class="survey-progress-label">Step 5 of 5</span>
 </div>
 
 <div class="survey-card">
@@ -26,7 +28,7 @@
   <div class="form-group">
     <label class="survey-label" for="id_gender">What is your gender?</label>
     <select name="gender" id="id_gender" class="survey-select" required style="max-width: 280px;">
-      <option value="">Select…</option>
+      <option value="">Select...</option>
       <option value="Male">Male</option>
       <option value="Female">Female</option>
       <option value="Non-binary">Non-binary</option>
@@ -36,10 +38,39 @@
 
   <div class="form-group">
     <label class="survey-label" for="id_country">What country do you live in?</label>
-    <input type="text" name="country" id="id_country" class="survey-input" required
-      placeholder="e.g. United States" style="max-width: 320px;">
+    <select name="country" id="id_country" class="survey-select" required style="max-width: 320px;">
+      <option value="">Select your country...</option>
+      {{ form.country }}
+    </select>
   </div>
 </div>
 
 <button class="otree-btn-next btn btn-primary">Continue</button>
+
+<script>
+(function() {
+  // oTree renders form.country as a <select> with options.
+  // We need to move those <option> elements into our styled <select>.
+  const otreeSelect = document.querySelector('select[name="country"].form-control, select[name="country"]:not(#id_country)');
+  const styledSelect = document.getElementById('id_country');
+
+  if (otreeSelect && otreeSelect !== styledSelect) {
+    // Move options from oTree's select to ours
+    while (otreeSelect.options.length > 0) {
+      const opt = otreeSelect.options[0];
+      if (opt.value === '') {
+        otreeSelect.remove(0);
+        continue;
+      }
+      styledSelect.appendChild(opt);
+    }
+    // Hide oTree's original select
+    otreeSelect.style.display = 'none';
+    // Sync value back to oTree's select on change
+    styledSelect.addEventListener('change', function() {
+      otreeSelect.value = this.value;
+    });
+  }
+})();
+</script>
 {% endblock %}

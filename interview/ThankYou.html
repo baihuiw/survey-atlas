@@ -6,8 +6,10 @@
 {% block content %}
 {% include "interview/SurveyStyle.html" %}
 
+<div class="atlas-border-top"></div>
+
 <div class="survey-header">
-  <h1>Thank you!</h1>
+  <h1>Thank you</h1>
   <p>Your responses have been recorded</p>
 </div>
 
@@ -17,17 +19,15 @@
 </div>
 
 <div class="survey-card" style="text-align: center;">
-  <p style="font-size: 2.5rem; margin: 0 0 1rem;">&#10003;</p>
+  <p style="font-size: 2rem; margin: 0 0 0.75rem; color: var(--atlas-accent);">&#10003;</p>
   <h2 style="margin-bottom: 0.75rem;">Study complete</h2>
-  <p style="line-height: 1.6; color: var(--survey-muted);">
-    Thank you for participating in this study on moral decision-making.
-    Your responses will help us understand how people reason about
-    ethical dilemmas and improve AI alignment with human values.
+  <p class="survey-body" style="color: var(--atlas-muted);">
+    Thank you for participating in the Atlas Moral Beliefs Study.
+    Your responses will help us understand how people across different
+    cultures reason about ethical dilemmas, and contribute to research
+    on aligning AI with diverse human values.
   </p>
-  <p style="line-height: 1.6; color: var(--survey-muted); margin-top: 1rem; font-size: 0.9rem;">
-    You were in the <span class="condition-badge {{ condition }}">{{ condition }}</span> condition.
-  </p>
-  <p style="line-height: 1.6; color: var(--survey-muted); margin-top: 1rem; font-size: 0.85rem;">
+  <p class="survey-body" style="color: var(--atlas-muted); font-size: 0.85rem; margin-top: 1rem;">
     If you have any questions about this study, please contact the research team.
   </p>
 </div>
