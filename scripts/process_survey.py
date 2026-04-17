@@ -333,7 +333,19 @@ def main():
             clean_rows = process_csv(csv_path, audio_dir, args.language)
             all_clean_rows.extend(clean_rows)
 
-    save_clean_csv(all_clean_rows, args.output)
+    # Deduplicate by participant_code (raw CSV may appear in multiple session folders)
+    seen = set()
+    unique_rows = []
+    for row in all_clean_rows:
+        pcode = row.get("participant_code", "")
+        if pcode and pcode not in seen:
+            seen.add(pcode)
+            unique_rows.append(row)
+    
+    if len(unique_rows) < len(all_clean_rows):
+        print(f"\n  Removed {len(all_clean_rows) - len(unique_rows)} duplicate rows")
+    
+    save_clean_csv(unique_rows, args.output)
 
 
 if __name__ == "__main__":
