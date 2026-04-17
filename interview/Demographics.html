@@ -37,40 +37,30 @@
   </div>
 
   <div class="form-group">
-    <label class="survey-label" for="id_country">What country do you live in?</label>
-    <select name="country" id="id_country" class="survey-select" required style="max-width: 320px;">
-      <option value="">Select your country...</option>
+    <label class="survey-label">What country do you live in?</label>
+    <div style="max-width: 320px;">
       {{ form.country }}
-    </select>
+    </div>
   </div>
 </div>
 
 <button class="otree-btn-next btn btn-primary">Continue</button>
 
-<script>
-(function() {
-  // oTree renders form.country as a <select> with options.
-  // We need to move those <option> elements into our styled <select>.
-  const otreeSelect = document.querySelector('select[name="country"].form-control, select[name="country"]:not(#id_country)');
-  const styledSelect = document.getElementById('id_country');
-
-  if (otreeSelect && otreeSelect !== styledSelect) {
-    // Move options from oTree's select to ours
-    while (otreeSelect.options.length > 0) {
-      const opt = otreeSelect.options[0];
-      if (opt.value === '') {
-        otreeSelect.remove(0);
-        continue;
-      }
-      styledSelect.appendChild(opt);
-    }
-    // Hide oTree's original select
-    otreeSelect.style.display = 'none';
-    // Sync value back to oTree's select on change
-    styledSelect.addEventListener('change', function() {
-      otreeSelect.value = this.value;
-    });
+<style>
+  #id_country {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    color: var(--atlas-ink);
+    background: var(--atlas-ivory);
   }
-})();
-</script>
+  #id_country:focus {
+    outline: none;
+    border-color: var(--atlas-accent);
+    box-shadow: 0 0 0 3px rgba(42, 107, 90, 0.08);
+  }
+</style>
 {% endblock %}
