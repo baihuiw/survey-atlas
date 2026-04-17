@@ -15,6 +15,13 @@ SESSION_CONFIG_DEFAULTS = dict(
     doc="",
 )
 
+ROOMS = [
+    dict(
+        name='survey_main',
+        display_name='Moral Dilemma Survey',
+    ),
+]
+
 LANGUAGE_CODE = 'en'
 REAL_WORLD_CURRENCY_CODE = 'USD'
 USE_POINTS = True
