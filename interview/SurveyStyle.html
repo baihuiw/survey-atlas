@@ -385,4 +385,184 @@
     font-size: 0.82rem;
     margin-top: 0.5rem;
   }
+
+  /* ── Vertical single-/multi-select option lists ── */
+  .opt-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .opt-list label {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--atlas-ink);
+    background: var(--atlas-ivory);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt-list label:hover {
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent-light);
+  }
+  .opt-list input[type="radio"],
+  .opt-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 2px solid var(--atlas-border);
+    cursor: pointer;
+    background: var(--atlas-ivory);
+    transition: all 0.15s;
+  }
+  .opt-list input[type="radio"] { border-radius: 50%; }
+  .opt-list input[type="checkbox"] { border-radius: 4px; }
+  .opt-list input:checked {
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+
+  /* Inline "please specify" text input */
+  .other-input {
+    margin-top: 0.5rem;
+    width: 100%;
+    max-width: 360px;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    font-size: 0.92rem;
+    font-family: var(--font-body);
+    color: var(--atlas-ink);
+    background: var(--atlas-ivory);
+    box-sizing: border-box;
+  }
+  .other-input:focus {
+    outline: none;
+    border-color: var(--atlas-accent);
+    box-shadow: 0 0 0 3px rgba(42, 107, 90, 0.08);
+  }
+
+  /* ── Demographics question block ── */
+  .demo-q { margin-bottom: 1.75rem; }
+  .demo-q:last-child { margin-bottom: 0; }
+  .demo-q .demo-label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.98rem;
+    color: var(--atlas-ink);
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
+  }
+  .demo-q .demo-hint {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--atlas-muted);
+  }
+
+  /* Numeric scale with end anchors (reuses likert visuals) */
+  .scale-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .scale-ends .pole-label { max-width: 150px; }
+  .prefer-not {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--atlas-muted);
+  }
+  .prefer-not label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+  .prefer-not input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border: 2px solid var(--atlas-border);
+    border-radius: 50%;
+    background: var(--atlas-ivory);
+    cursor: pointer;
+  }
+  .prefer-not input[type="radio"]:checked {
+    border-color: var(--atlas-accent);
+    background: var(--atlas-accent);
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+
+  /* ── Consent document ── */
+  .consent-doc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--atlas-ink);
+  }
+  .consent-doc h2 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 1.4rem 0 0.5rem;
+    color: var(--atlas-ink);
+  }
+  .consent-doc h2:first-child { margin-top: 0; }
+  .consent-doc p { margin: 0 0 0.85rem; }
+  .consent-doc ul { margin: 0 0 0.85rem 1.2rem; }
+  .consent-doc li { margin-bottom: 0.3rem; }
+  .consent-meta {
+    background: var(--atlas-parchment);
+    border-left: 3px solid var(--atlas-earth);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 var(--atlas-radius) var(--atlas-radius) 0;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  /* ── Bot-check optical-illusion image ── */
+  .botcheck-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    border-radius: var(--atlas-radius);
+  }
+
+  /* ── PVQ-21 scale legend ── */
+  .pvq-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    background: var(--atlas-parchment);
+    border: 1px solid var(--atlas-border-light);
+    border-radius: var(--atlas-radius);
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.83rem;
+    color: var(--atlas-deep);
+  }
+  .pvq-legend span { white-space: nowrap; }
+  .pvq-legend b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--atlas-earth);
+    color: #fff;
+    font-size: 0.72rem;
+    margin-right: 0.35rem;
+    font-weight: 600;
+  }
+  .pvq-options { gap: 10px; }
+
+  /* Disqualification / screen-out */
+  .screenout-card { text-align: center; }
+  .screenout-card .mark {
+    font-size: 1.8rem;
+    color: var(--atlas-terracotta);
+    margin: 0 0 0.5rem;
+  }
 </style>

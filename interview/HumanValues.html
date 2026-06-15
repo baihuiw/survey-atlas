@@ -1,0 +1,53 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>Your values</h1>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 85%"></div></div>
+  <span class="survey-progress-label">Almost done</span>
+</div>
+
+<div class="survey-instruction" style="margin-bottom: 1.25rem;">
+  {{ instruction }}
+</div>
+
+<div class="pvq-legend">
+  {% for s in scale %}
+  <span><b>{{ s.value }}</b>{{ s.label }}</span>
+  {% endfor %}
+</div>
+
+{% for item in items %}
+<div class="likert-item">
+  <div style="display: flex; align-items: flex-start; gap: 0;">
+    <span class="scenario-num">{{ item.index }}</span>
+    <span class="scenario-text">{{ item.text }}</span>
+  </div>
+
+  <div class="likert-scale">
+    <div class="likert-options pvq-options">
+      {% for s in scale %}
+      <label>
+        <input type="radio" name="{{ item.field_name }}" value="{{ s.value }}" required>
+        <span class="scale-num">{{ s.value }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<button class="otree-btn-next btn btn-primary" style="margin-top: 0.5rem;">
+  Continue
+</button>
+{% endblock %}

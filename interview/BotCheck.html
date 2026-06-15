@@ -1,0 +1,31 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>Before we begin</h1>
+  <p>A quick check to confirm you're a human participant</p>
+</div>
+
+<div class="survey-card">
+  <img class="botcheck-img" src="{% static 'interview/botcheck_lines.png' %}"
+       alt="Two horizontal lines, one blue and one red" width="400">
+
+  <div class="demo-q" style="margin-bottom: 0;">
+    <span class="demo-label">Which is longer, the blue line or the red line?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="botcheck_answer" value="Blue line" required> Blue line</label>
+      <label><input type="radio" name="botcheck_answer" value="Red line" required> Red line</label>
+      <label><input type="radio" name="botcheck_answer" value="None (they are the same size)" required> None (they are the same size)</label>
+    </div>
+  </div>
+</div>
+
+<button class="otree-btn-next btn btn-primary">Continue</button>
+{% endblock %}

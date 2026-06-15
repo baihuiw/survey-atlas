@@ -19,8 +19,7 @@
 </div>
 
 <div class="survey-instruction" style="margin-bottom: 1.5rem;">
-  <strong>Please rate the following on a 1–7 scale</strong>
-  (1 = not at all, 7 = very much).
+  <strong>Please rate the following on a 1–7 scale.</strong>
 </div>
 
 {% for q in questions %}
@@ -41,6 +40,16 @@
   </div>
 </div>
 {% endfor %}
+
+<div class="likert-item">
+  <div class="scenario-text">
+    Is there anything else you'd like to share about your experience with the
+    moral dilemma question(s)?
+  </div>
+  <textarea name="exp_open" id="id_exp_open" class="survey-textarea"
+    style="min-height: 120px;"
+    placeholder="Optional — share any additional thoughts here..."></textarea>
+</div>
 
 <button class="otree-btn-next btn btn-primary" style="margin-top: 0.5rem;">
   Continue

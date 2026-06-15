@@ -1,5 +1,5 @@
 {% extends "global/Page.html" %}
-{% load otree %}
+{% load otree static %}
 
 {% block title %}{% endblock %}
 
@@ -14,53 +14,290 @@
 </div>
 
 <div class="survey-progress">
-  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 90%"></div></div>
-  <span class="survey-progress-label">Step 5 of 5</span>
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 95%"></div></div>
+  <span class="survey-progress-label">Final step</span>
 </div>
 
+<!-- ── Basic demographics ── -->
 <div class="survey-card">
-  <div class="form-group">
-    <label class="survey-label" for="id_age">What is your age?</label>
-    <input type="number" name="age" id="id_age" class="survey-input" min="18" max="120" required
-      style="max-width: 140px;">
+  <div class="demo-q">
+    <span class="demo-label">What is your gender?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="gender" value="Man" class="gender-radio" required> Man</label>
+      <label><input type="radio" name="gender" value="Woman" class="gender-radio" required> Woman</label>
+      <label><input type="radio" name="gender" value="Non-binary" class="gender-radio" required> Non-binary</label>
+      <label><input type="radio" name="gender" value="Other gender not specified here" class="gender-radio" data-other="1" required> Other gender not specified here (please specify)</label>
+      <label><input type="radio" name="gender" value="Prefer not to answer" class="gender-radio" required> Prefer not to answer</label>
+    </div>
+    <input type="text" name="gender_other" id="id_gender_other" class="other-input"
+      placeholder="Please specify" style="display:none;">
   </div>
 
-  <div class="form-group">
-    <label class="survey-label" for="id_gender">What is your gender?</label>
-    <select name="gender" id="id_gender" class="survey-select" required style="max-width: 280px;">
+  <div class="demo-q">
+    <span class="demo-label">What is your age?</span>
+    <input type="number" name="age" id="id_age" class="survey-input" min="18" max="120"
+      required style="max-width: 140px;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">How would you describe your ethnicity?
+      <span class="demo-hint">You can select more than one ethnic group.</span></span>
+    <div class="opt-list" id="race-list">
+      <label><input type="checkbox" class="race-cb" value="Arabic or Central Asian"> Arabic or Central Asian</label>
+      <label><input type="checkbox" class="race-cb" value="Black or African"> Black or African</label>
+      <label><input type="checkbox" class="race-cb" value="East Asian"> East Asian</label>
+      <label><input type="checkbox" class="race-cb" value="Latino or Latina"> Latino or Latina</label>
+      <label><input type="checkbox" class="race-cb" value="Native American"> Native American</label>
+      <label><input type="checkbox" class="race-cb" value="South Asian"> South Asian</label>
+      <label><input type="checkbox" class="race-cb" value="White"> White</label>
+      <label><input type="checkbox" class="race-cb" value="Multi-racial"> Multi-racial</label>
+      <label><input type="checkbox" class="race-cb" data-other="1" value="Another racial group"> Another racial group (please specify)</label>
+      <label><input type="checkbox" class="race-cb" data-exclusive="1" value="Prefer not to answer"> Prefer not to answer</label>
+    </div>
+    <input type="text" name="race_other_text" id="id_race_other_text" class="other-input"
+      placeholder="Please specify" style="display:none;">
+    <input type="hidden" name="race" id="id_race">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">What country do you live in?</span>
+    <select name="country" id="id_country" class="survey-select" required style="max-width: 320px;">
       <option value="">Select...</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Non-binary">Non-binary</option>
-      <option value="Prefer not to say">Prefer not to say</option>
+      {% for c in countries %}
+      <option value="{{ c }}">{{ c }}</option>
+      {% endfor %}
     </select>
   </div>
+</div>
 
-  <div class="form-group">
-    <label class="survey-label">What country do you live in?</label>
-    <div style="max-width: 320px;">
-      {{ form.country }}
+<!-- ── Background ── -->
+<div class="survey-card">
+  <div class="demo-q">
+    <span class="demo-label">What is the population size of your current town, or city?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="pop_size" value="Under 1,000" required> Under 1,000</label>
+      <label><input type="radio" name="pop_size" value="1,000 to 9,999" required> 1,000 to 9,999</label>
+      <label><input type="radio" name="pop_size" value="10,000 to 49,999" required> 10,000 to 49,999</label>
+      <label><input type="radio" name="pop_size" value="50,000 to 249,999" required> 50,000 to 249,999</label>
+      <label><input type="radio" name="pop_size" value="250,000 to 999,999" required> 250,000 to 999,999</label>
+      <label><input type="radio" name="pop_size" value="1 million or more" required> 1 million or more</label>
+      <label><input type="radio" name="pop_size" value="Prefer not to answer" required> Prefer not to answer</label>
     </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">What is your religious orientation?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="which_rel" value="Agnostic" class="rel-radio" required> Agnostic</label>
+      <label><input type="radio" name="which_rel" value="Atheist" class="rel-radio" required> Atheist</label>
+      <label><input type="radio" name="which_rel" value="Baha'i" class="rel-radio" required> Baha'i</label>
+      <label><input type="radio" name="which_rel" value="Buddhist" class="rel-radio" required> Buddhist</label>
+      <label><input type="radio" name="which_rel" value="Catholic" class="rel-radio" required> Catholic</label>
+      <label><input type="radio" name="which_rel" value="Christian (non-denominational)" class="rel-radio" required> Christian (non-denominational)</label>
+      <label><input type="radio" name="which_rel" value="Hindu" class="rel-radio" required> Hindu</label>
+      <label><input type="radio" name="which_rel" value="Jewish" class="rel-radio" required> Jewish</label>
+      <label><input type="radio" name="which_rel" value="Muslim" class="rel-radio" required> Muslim</label>
+      <label><input type="radio" name="which_rel" value="Protestant" class="rel-radio" required> Protestant</label>
+      <label><input type="radio" name="which_rel" value="Sikh" class="rel-radio" required> Sikh</label>
+      <label><input type="radio" name="which_rel" value="Spiritual or folk religion" class="rel-radio" required> Spiritual or folk religion</label>
+      <label><input type="radio" name="which_rel" value="Other religion" class="rel-radio" data-other="1" required> Other religion (please specify)</label>
+      <label><input type="radio" name="which_rel" value="Prefer not to answer" class="rel-radio" required> Prefer not to answer</label>
+    </div>
+    <input type="text" name="which_rel_other" id="id_which_rel_other" class="other-input"
+      placeholder="Please specify" style="display:none;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">How important is religion in your life?</span>
+    <div class="likert-scale">
+      <span class="pole-label left">Not at all important</span>
+      <div class="likert-options">
+        {% for val in "1234567" %}
+        <label><input type="radio" name="religiosity_1" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">Very important</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="religiosity_1" value="9999" required> Prefer not to say</label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">How important are religious beliefs to your identity?</span>
+    <div class="likert-scale">
+      <span class="pole-label left">Not at all important</span>
+      <div class="likert-options">
+        {% for val in "1234567" %}
+        <label><input type="radio" name="religiosity_2" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">Very important</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="religiosity_2" value="9999" required> Prefer not to answer</label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">What is the highest degree you earned?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="degree" value="High school diploma or equivalency (GED)" class="degree-radio" required> High school diploma or equivalency (GED)</label>
+      <label><input type="radio" name="degree" value="Associate degree (junior college)" class="degree-radio" required> Associate degree (junior college)</label>
+      <label><input type="radio" name="degree" value="Bachelor's degree" class="degree-radio" required> Bachelor's degree</label>
+      <label><input type="radio" name="degree" value="Master's degree" class="degree-radio" required> Master's degree</label>
+      <label><input type="radio" name="degree" value="Doctorate" class="degree-radio" required> Doctorate</label>
+      <label><input type="radio" name="degree" value="Professional (MD, JD, DDS, etc.)" class="degree-radio" required> Professional (MD, JD, DDS, etc.)</label>
+      <label><input type="radio" name="degree" value="Other" class="degree-radio" data-other="1" required> Other (specify)</label>
+      <label><input type="radio" name="degree" value="None of the above (less than high school)" class="degree-radio" required> None of the above (less than high school)</label>
+      <label><input type="radio" name="degree" value="Prefer not to answer" class="degree-radio" required> Prefer not to answer</label>
+    </div>
+    <input type="text" name="degree_other" id="id_degree_other" class="other-input"
+      placeholder="Please specify" style="display:none;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">Where would you classify yourself on the political spectrum?</span>
+    <div class="likert-scale">
+      <span class="pole-label left">Very Liberal</span>
+      <div class="likert-options">
+        {% for val in "123456789" %}
+        <label><input type="radio" name="politics" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">Very Conservative</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="politics" value="9999" required> Prefer not to answer</label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">On a scale from 1 to 10, where 1 indicates the lowest income group and 10 the highest income group in your country, in which group would you place your household?
+      <span class="demo-hint">Please consider all sources of income, including wages, salaries, pensions, and other income.</span></span>
+    <div class="likert-scale">
+      <span class="pole-label left">Lowest group</span>
+      <div class="likert-options">
+        <label><input type="radio" name="income" value="1" required><span class="scale-num">1</span></label>
+        <label><input type="radio" name="income" value="2" required><span class="scale-num">2</span></label>
+        <label><input type="radio" name="income" value="3" required><span class="scale-num">3</span></label>
+        <label><input type="radio" name="income" value="4" required><span class="scale-num">4</span></label>
+        <label><input type="radio" name="income" value="5" required><span class="scale-num">5</span></label>
+        <label><input type="radio" name="income" value="6" required><span class="scale-num">6</span></label>
+        <label><input type="radio" name="income" value="7" required><span class="scale-num">7</span></label>
+        <label><input type="radio" name="income" value="8" required><span class="scale-num">8</span></label>
+        <label><input type="radio" name="income" value="9" required><span class="scale-num">9</span></label>
+        <label><input type="radio" name="income" value="10" required><span class="scale-num">10</span></label>
+      </div>
+      <span class="pole-label right">Highest group</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="income" value="9999" required> Prefer not to answer</label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">People sometimes describe themselves as belonging to the working class, the middle class, or the upper or lower class. Which would you describe yourself as belonging to?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="social_class" value="1" required> Upper class</label>
+      <label><input type="radio" name="social_class" value="2" required> Upper middle class</label>
+      <label><input type="radio" name="social_class" value="3" required> Lower middle class</label>
+      <label><input type="radio" name="social_class" value="4" required> Working class</label>
+      <label><input type="radio" name="social_class" value="5" required> Lower class</label>
+      <label><input type="radio" name="social_class" value="9999" required> Prefer not to answer</label>
+    </div>
+  </div>
+</div>
+
+<!-- ── Bot check (café-wall illusion) ── -->
+<div class="survey-card">
+  <img class="botcheck-img" src="{% static 'interview/botcheck_cafewall.png' %}"
+       alt="A pattern of offset gray and black squares" width="400">
+  <div class="demo-q" style="margin-bottom:0;">
+    <span class="demo-label">Are all the gray lines PERFECTLY STRAIGHT/HORIZONTAL or SLANTED/DIAGONAL?</span>
+    <div class="opt-list">
+      <label><input type="radio" name="botcatch_cafewall" value="Straight / horizontal" required> Straight / horizontal</label>
+      <label><input type="radio" name="botcatch_cafewall" value="Slanted / diagonal" required> Slanted / diagonal</label>
+    </div>
+  </div>
+</div>
+
+<!-- ── Feedback ── -->
+<div class="survey-card">
+  <div class="demo-q" style="margin-bottom:0;">
+    <span style="color:#ffffff; font-size:11px;">This is an attention check, participants paying attention will write "CHEESE" in this open-ended question.</span>
+    <span class="demo-label">Was anything unclear about this survey? Do you have any recommendations to improve it?</span>
+    <textarea name="recs" id="id_recs" class="survey-textarea" style="min-height: 110px;"
+      placeholder="Your feedback (optional)..."></textarea>
   </div>
 </div>
 
 <button class="otree-btn-next btn btn-primary">Continue</button>
 
-<style>
-  #id_country {
-    width: 100%;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--atlas-border);
-    border-radius: var(--atlas-radius);
-    font-size: 0.95rem;
-    font-family: var(--font-body);
-    color: var(--atlas-ink);
-    background: var(--atlas-ivory);
+<script>
+(function() {
+  // Reveal a "please specify" text box when its option is chosen.
+  function bindOther(groupSelector, otherInputId) {
+    var input = document.getElementById(otherInputId);
+    document.querySelectorAll(groupSelector).forEach(function(el) {
+      el.addEventListener('change', function() {
+        var show = el.dataset.other === '1' && el.checked;
+        // For radios, hide if a different option in the group is picked.
+        if (el.type === 'radio') {
+          var anyOther = document.querySelector(groupSelector + '[data-other="1"]');
+          show = anyOther && anyOther.checked;
+        }
+        input.style.display = show ? '' : 'none';
+        if (!show) input.value = '';
+      });
+    });
   }
-  #id_country:focus {
-    outline: none;
-    border-color: var(--atlas-accent);
-    box-shadow: 0 0 0 3px rgba(42, 107, 90, 0.08);
+  bindOther('.gender-radio', 'id_gender_other');
+  bindOther('.rel-radio', 'id_which_rel_other');
+  bindOther('.degree-radio', 'id_degree_other');
+
+  // ── Multi-select ethnicity → hidden JSON field ──
+  var raceHidden = document.getElementById('id_race');
+  var raceOther = document.getElementById('id_race_other_text');
+  var raceBoxes = Array.prototype.slice.call(document.querySelectorAll('.race-cb'));
+  function syncRace() {
+    var vals = [];
+    var otherChecked = false;
+    raceBoxes.forEach(function(cb) {
+      if (cb.checked) {
+        vals.push(cb.value);
+        if (cb.dataset.other === '1') otherChecked = true;
+      }
+    });
+    raceOther.style.display = otherChecked ? '' : 'none';
+    if (!otherChecked) raceOther.value = '';
+    raceHidden.value = JSON.stringify(vals);
   }
-</style>
+  raceBoxes.forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      // "Prefer not to answer" is exclusive.
+      if (cb.dataset.exclusive === '1' && cb.checked) {
+        raceBoxes.forEach(function(o) { if (o !== cb) o.checked = false; });
+      } else if (cb.checked) {
+        raceBoxes.forEach(function(o) { if (o.dataset.exclusive === '1') o.checked = false; });
+      }
+      syncRace();
+    });
+  });
+  syncRace();
+
+  // Require at least one ethnicity selection before submitting.
+  var form = document.querySelector('form');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      var anyRace = raceBoxes.some(function(cb) { return cb.checked; });
+      if (!anyRace) {
+        e.preventDefault();
+        alert('Please select at least one option for your ethnicity (or "Prefer not to answer").');
+        document.getElementById('race-list').scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    });
+  }
+})();
+</script>
 {% endblock %}

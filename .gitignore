@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# oTree / local dev
+db.sqlite3
+*.otree
+.otree/
+_static_collected/
+
+# OS
+.DS_Store

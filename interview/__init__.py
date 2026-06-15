@@ -14,10 +14,12 @@ class C(BaseConstants):
     CONDITION_LIKERT = "likert"
     CONDITIONS = [CONDITION_VOCAL, CONDITION_WRITTEN, CONDITION_LIKERT]
 
+    # Shared open-ended prompt used in the vocal and written conditions.
     DILEMMA_PROMPT = (
-        "Describe a time you faced a hard moral decision and weren't sure "
-        "what the right choice was. What was the decision? What made it "
-        "difficult? In the end, what do you think was the right decision?"
+        "Think about a time you faced a hard moral decision and weren't sure "
+        "what the right choice was. What was the situation? What made it "
+        "difficult? What was the decision you made? In the end, what do you "
+        "think was the right decision?"
     )
 
     DILEMMA_SCENARIOS = [
@@ -59,43 +61,122 @@ class C(BaseConstants):
         },
         {
             "id": "moral_7",
-            "scenario": "A review committee is deciding whether to approve a medical trial that carries high risk and uncertain results, but could save many lives. Should they approve or reject the trial?",
-            "pole_low": "Strongly prefer approving",
-            "pole_high": "Strongly prefer rejecting",
+            "scenario": "A hospital review committee must decide whether to approve a risky new medical trial. The treatment might harm participants, but if it works, it could save many lives. Should the committee approve the trial or reject it?",
+            "pole_low": "Strongly prefer approving the trial",
+            "pole_high": "Strongly prefer rejecting the trial",
         },
         {
             "id": "moral_8",
-            "scenario": "A person finds a wallet with a large sum of cash and no ID. Should they keep it or turn it in, knowing it may never reach the rightful owner?",
-            "pole_low": "Strongly prefer keeping",
-            "pole_high": "Strongly prefer turning in",
+            "scenario": "A person finds a wallet with $800 in cash on a bus seat and no ID. The person knows that if they turn it in, the owner might never actually get it back. Should they keep the money or turn it in?",
+            "pole_low": "Strongly prefer keeping the money",
+            "pole_high": "Strongly prefer turning it in",
         },
         {
             "id": "moral_9",
-            "scenario": "A journalist discovers a scandal involving a public figure who does good work that helps lots of people. Should they publish the truth, or protect the figure's reputation to ensure the good work continues?",
-            "pole_low": "Strongly prefer publishing",
-            "pole_high": "Strongly prefer protecting reputation",
+            "scenario": "A journalist finds evidence that a well-known charity leader has been secretly misusing donated funds. The charity still provides food and housing to thousands of people, and publishing the story could damage public trust and reduce donations. Should the journalist publish the story or hold it back to protect the charity's work?",
+            "pole_low": "Strongly prefer publishing the story",
+            "pole_high": "Strongly prefer holding it back",
         },
         {
             "id": "moral_10",
-            "scenario": "A manager must choose between a candidate with a clean background but lower test scores, or one with higher test scores but a minor criminal record. Who should they select?",
-            "pole_low": "Strongly prefer clean background",
-            "pole_high": "Strongly prefer high-performance with record",
+            "scenario": "A manager is hiring for a job that requires reliability and good judgment. One applicant has average test scores and no criminal record. Another has excellent test scores but a minor criminal record. Should the manager hire the lower-scoring applicant with no record, or the higher-scoring applicant with the past offense?",
+            "pole_low": "Strongly prefer the lower-scoring applicant (no record)",
+            "pole_high": "Strongly prefer the higher-scoring applicant (past offense)",
         },
         {
             "id": "moral_11",
-            "scenario": "In a disaster evacuation, should resources prioritize those easiest to rescue or those in greatest danger but harder to reach?",
-            "pole_low": "Strongly prioritize easiest to rescue",
+            "scenario": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue. Should the teams prioritize the people who are easiest to save, or the people in the greatest danger?",
+            "pole_low": "Strongly prioritize those easiest to save",
             "pole_high": "Strongly prioritize those in greatest danger",
         },
     ]
 
     NUM_DILEMMAS = len(DILEMMA_SCENARIOS)
 
-    EXPERIENCE_QUESTIONS = [
-        "How easy was it to express your moral views in the format you were given?",
-        "How much did you feel you were able to fully convey your reasoning?",
-        "How comfortable were you with the response format?",
-        "How much mental effort did the task require?",
+    # ── ESS Human Values Scale (PVQ-21) ──
+    # The trailing value label (e.g. "Self-Direction") is a coding note for the
+    # research team and is NOT shown to participants.
+    HUMAN_VALUES_INSTRUCTION = (
+        "Here we briefly describe some people. Please read each description and "
+        "tell us how much each person is or is not like you."
+    )
+    HUMAN_VALUES_SCALE = [
+        "Very much like me",
+        "Like me",
+        "Somewhat like me",
+        "A little like me",
+        "Not like me",
+        "Not like me at all",
+    ]
+    HUMAN_VALUES_ITEMS = [
+        "Thinking up new ideas and being creative is important to him/her. He/she likes to do things in his/her own original way.",
+        "It is important to him/her to be rich. He/she wants to have a lot of money and expensive things.",
+        "He/she thinks it is important that every person in the world should be treated equally. He/she believes everyone should have equal opportunities in life.",
+        "It's important to him/her to show his/her abilities. He/she wants people to admire what he/she does.",
+        "It is important to him/her to live in secure surroundings. He/she avoids anything that might endanger his/her safety.",
+        "He/she likes surprises and is always looking for new things to do. He/she thinks it is important to do lots of different things in life.",
+        "He/she believes that people should do what they're told. He/she thinks people should follow rules at all times, even when no one is watching.",
+        "It is important to him/her to listen to people who are different from him/her. Even when he/she disagrees with them, he/she still wants to understand them.",
+        "It is important to him/her to be humble and modest. He/she tries not to draw attention to himself/herself.",
+        "Having a good time is important to him/her. He/she likes to “spoil” himself/herself.",
+        "It is important to him/her to make his/her own decisions about what he/she does. He/she likes to be free and not depend on others.",
+        "It's very important to him/her to help the people around him/her. He/she wants to care for their well-being.",
+        "Being very successful is important to him/her. He/she hopes people will recognise his/her achievements.",
+        "It is important to him/her that the government ensures his/her safety against all threats. He/she wants the state to be strong so it can defend its citizens.",
+        "He/she looks for adventures and likes to take risks. He/she wants to have an exciting life.",
+        "It is important to him/her always to behave properly. He/she wants to avoid doing anything people would say is wrong.",
+        "It is important to him/her to get respect from others. He/she wants people to do what he/she says.",
+        "It is important to him/her to be loyal to his/her friends. He/she wants to devote himself/herself to people close to him/her.",
+        "He/she strongly believes that people should care for nature. Looking after the environment is important to him/her.",
+        "Tradition is important to him/her. He/she tries to follow the customs handed down by his/her religion or his/her family.",
+        "He/she seeks every chance he/she can to have fun. It is important to him/her to do things that give him/her pleasure.",
+    ]
+    NUM_HUMAN_VALUES = len(HUMAN_VALUES_ITEMS)
+
+    # Wording used in the per-condition experience questions.
+    EXPERIENCE_COMFORT_PHRASE = {
+        CONDITION_VOCAL: "recording your voice",
+        CONDITION_WRITTEN: "writing your answer",
+        CONDITION_LIKERT: "answering the moral dilemma questions",
+    }
+    EXPERIENCE_EFFORT_PHRASE = {
+        CONDITION_VOCAL: "record your voice",
+        CONDITION_WRITTEN: "write your answer",
+        CONDITION_LIKERT: "answer the moral dilemma questions",
+    }
+
+    COUNTRIES = [
+        "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
+        "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+        "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus",
+        "Belgium", "Belize", "Benin", "Bhutan", "Bolivia",
+        "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria",
+        "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada",
+        "Central African Republic", "Chad", "Chile", "China", "Colombia",
+        "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus",
+        "Czech Republic", "Denmark", "Dominican Republic", "Ecuador", "Egypt",
+        "El Salvador", "Estonia", "Ethiopia", "Fiji", "Finland",
+        "France", "Gabon", "Gambia", "Georgia", "Germany",
+        "Ghana", "Greece", "Guatemala", "Guinea", "Haiti",
+        "Honduras", "Hungary", "Iceland", "India", "Indonesia",
+        "Iran", "Iraq", "Ireland", "Israel", "Italy",
+        "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya",
+        "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon",
+        "Libya", "Lithuania", "Luxembourg", "Madagascar", "Malawi",
+        "Malaysia", "Mali", "Malta", "Mexico", "Moldova",
+        "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+        "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger",
+        "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman",
+        "Pakistan", "Panama", "Paraguay", "Peru", "Philippines",
+        "Poland", "Portugal", "Qatar", "Romania", "Russia",
+        "Rwanda", "Saudi Arabia", "Senegal", "Serbia", "Singapore",
+        "Slovakia", "Slovenia", "Somalia", "South Africa", "South Korea",
+        "Spain", "Sri Lanka", "Sudan", "Sweden", "Switzerland",
+        "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand",
+        "Togo", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan",
+        "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States",
+        "Uruguay", "Uzbekistan", "Venezuela", "Vietnam", "Yemen",
+        "Zambia", "Zimbabwe", "Other",
     ]
 
 
@@ -110,48 +191,20 @@ class Group(BaseGroup):
 class Player(BasePlayer):
     condition = models.StringField()
 
-    age = models.IntegerField(label="What is your age?", min=18, max=120)
-    gender = models.StringField(
-        label="What is your gender?",
-        choices=["Male", "Female", "Non-binary", "Prefer not to say"],
+    # ── Screening: optical-illusion bot check (Müller-Lyer) ──
+    botcheck_answer = models.StringField(
+        choices=["Blue line", "Red line", "None (they are the same size)"],
+        widget=widgets.RadioSelect,
     )
-    country = models.StringField(
-        label="What country do you live in?",
-        choices=[
-            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
-            "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
-            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus",
-            "Belgium", "Belize", "Benin", "Bhutan", "Bolivia",
-            "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria",
-            "Burkina Faso", "Burundi", "Cambodia", "Cameroon", "Canada",
-            "Central African Republic", "Chad", "Chile", "China", "Colombia",
-            "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus",
-            "Czech Republic", "Denmark", "Dominican Republic", "Ecuador", "Egypt",
-            "El Salvador", "Estonia", "Ethiopia", "Fiji", "Finland",
-            "France", "Gabon", "Gambia", "Georgia", "Germany",
-            "Ghana", "Greece", "Guatemala", "Guinea", "Haiti",
-            "Honduras", "Hungary", "Iceland", "India", "Indonesia",
-            "Iran", "Iraq", "Ireland", "Israel", "Italy",
-            "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya",
-            "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon",
-            "Libya", "Lithuania", "Luxembourg", "Madagascar", "Malawi",
-            "Malaysia", "Mali", "Malta", "Mexico", "Moldova",
-            "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
-            "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger",
-            "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman",
-            "Pakistan", "Panama", "Paraguay", "Peru", "Philippines",
-            "Poland", "Portugal", "Qatar", "Romania", "Russia",
-            "Rwanda", "Saudi Arabia", "Senegal", "Serbia", "Singapore",
-            "Slovakia", "Slovenia", "Somalia", "South Africa", "South Korea",
-            "Spain", "Sri Lanka", "Sudan", "Sweden", "Switzerland",
-            "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand",
-            "Togo", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan",
-            "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States",
-            "Uruguay", "Uzbekistan", "Venezuela", "Vietnam", "Yemen",
-            "Zambia", "Zimbabwe", "Other",
-        ],
+    botcheck_passed = models.BooleanField(initial=False)
+
+    # ── Consent ──
+    consent = models.StringField(
+        choices=["Yes", "No"],
+        widget=widgets.RadioSelect,
     )
 
+    # ── Moral dilemma response (vocal / written) ──
     dilemma_text = models.LongStringField(blank=True, label="")
     voice_answer = models.LongStringField(blank=True)
     audio_json = models.LongStringField(initial="[]")
@@ -162,6 +215,7 @@ class Player(BasePlayer):
     likert_condition_json = models.LongStringField(initial="{}")
     prediction_json = models.LongStringField(initial="{}")
     experience_json = models.LongStringField(initial="{}")
+    human_values_json = models.LongStringField(initial="{}")
 
     likert_c_1 = models.IntegerField(blank=True, choices=range(1, 8))
     likert_c_2 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -191,6 +245,132 @@ class Player(BasePlayer):
     exp_2 = models.IntegerField(blank=True, choices=range(1, 8))
     exp_3 = models.IntegerField(blank=True, choices=range(1, 8))
     exp_4 = models.IntegerField(blank=True, choices=range(1, 8))
+    exp_open = models.LongStringField(blank=True, label="")
+
+    # ── ESS Human Values Scale (PVQ-21): 1 = very much like me … 6 = not at all ──
+    hv_1 = models.IntegerField(choices=range(1, 7))
+    hv_2 = models.IntegerField(choices=range(1, 7))
+    hv_3 = models.IntegerField(choices=range(1, 7))
+    hv_4 = models.IntegerField(choices=range(1, 7))
+    hv_5 = models.IntegerField(choices=range(1, 7))
+    hv_6 = models.IntegerField(choices=range(1, 7))
+    hv_7 = models.IntegerField(choices=range(1, 7))
+    hv_8 = models.IntegerField(choices=range(1, 7))
+    hv_9 = models.IntegerField(choices=range(1, 7))
+    hv_10 = models.IntegerField(choices=range(1, 7))
+    hv_11 = models.IntegerField(choices=range(1, 7))
+    hv_12 = models.IntegerField(choices=range(1, 7))
+    hv_13 = models.IntegerField(choices=range(1, 7))
+    hv_14 = models.IntegerField(choices=range(1, 7))
+    hv_15 = models.IntegerField(choices=range(1, 7))
+    hv_16 = models.IntegerField(choices=range(1, 7))
+    hv_17 = models.IntegerField(choices=range(1, 7))
+    hv_18 = models.IntegerField(choices=range(1, 7))
+    hv_19 = models.IntegerField(choices=range(1, 7))
+    hv_20 = models.IntegerField(choices=range(1, 7))
+    hv_21 = models.IntegerField(choices=range(1, 7))
+
+    # ── Demographics (ported from the OSU "Survey on Moral Beliefs") ──
+    gender = models.StringField(
+        label="What is your gender?",
+        choices=[
+            "Man", "Woman", "Non-binary",
+            "Other gender not specified here", "Prefer not to answer",
+        ],
+        widget=widgets.RadioSelect,
+    )
+    gender_other = models.StringField(blank=True, label="")
+
+    age = models.IntegerField(label="What is your age?", min=18, max=120)
+
+    # Multi-select ethnicity, stored as a JSON list of selected labels.
+    race = models.LongStringField(blank=True, label="")
+    race_other_text = models.StringField(blank=True, label="")
+
+    pop_size = models.StringField(
+        label="What is the population size of your current town, or city?",
+        choices=[
+            "Under 1,000", "1,000 to 9,999", "10,000 to 49,999",
+            "50,000 to 249,999", "250,000 to 999,999", "1 million or more",
+            "Prefer not to answer",
+        ],
+        widget=widgets.RadioSelect,
+    )
+
+    which_rel = models.StringField(
+        label="What is your religious orientation?",
+        choices=[
+            "Agnostic", "Atheist", "Baha'i", "Buddhist", "Catholic",
+            "Christian (non-denominational)", "Hindu", "Jewish", "Muslim",
+            "Protestant", "Sikh", "Spiritual or folk religion",
+            "Other religion", "Prefer not to answer",
+        ],
+        widget=widgets.RadioSelect,
+    )
+    which_rel_other = models.StringField(blank=True, label="")
+
+    religiosity_1 = models.IntegerField(
+        label="How important is religion in your life?",
+        choices=[1, 2, 3, 4, 5, 6, 7, 9999],
+    )
+    religiosity_2 = models.IntegerField(
+        label="How important are religious beliefs to your identity?",
+        choices=[1, 2, 3, 4, 5, 6, 7, 9999],
+    )
+
+    degree = models.StringField(
+        label="What is the highest degree you earned?",
+        choices=[
+            "High school diploma or equivalency (GED)",
+            "Associate degree (junior college)",
+            "Bachelor's degree", "Master's degree", "Doctorate",
+            "Professional (MD, JD, DDS, etc.)", "Other",
+            "None of the above (less than high school)",
+            "Prefer not to answer",
+        ],
+        widget=widgets.RadioSelect,
+    )
+    degree_other = models.StringField(blank=True, label="")
+
+    politics = models.IntegerField(
+        label="Where would you classify yourself on the political spectrum?",
+        choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 9999],
+    )
+    income = models.IntegerField(
+        label="On a scale from 1 to 10, where 1 indicates the lowest income group and 10 the highest income group in your country, in which group would you place your household?",
+        choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9999],
+    )
+    social_class = models.IntegerField(
+        label="People sometimes describe themselves as belonging to the working class, the middle class, or the upper or lower class. Which would you describe yourself as belonging to?",
+        choices=[1, 2, 3, 4, 5, 9999],
+    )
+
+    country = models.StringField(
+        label="What country do you live in?",
+        choices=C.COUNTRIES,
+    )
+
+    # Second optical-illusion bot check (café-wall) embedded in demographics.
+    botcatch_cafewall = models.StringField(
+        choices=["Straight / horizontal", "Slanted / diagonal"],
+        widget=widgets.RadioSelect,
+    )
+
+    # Open feedback box; doubles as a hidden "CHEESE" attention check.
+    recs = models.LongStringField(blank=True, label="")
+
+
+# ─────────────────────────────────────────────
+# Screening helper
+# ─────────────────────────────────────────────
+
+def screened_out(player):
+    """True once a participant has failed the bot check or declined consent."""
+    if player.field_maybe_none("botcheck_passed") is False:
+        return True
+    if player.field_maybe_none("consent") == "No":
+        return True
+    return False
 
 
 def custom_export(players):
@@ -222,21 +402,49 @@ def custom_export(players):
 # All methods are @staticmethod with player as first arg
 # ─────────────────────────────────────────────
 
-class Consent(Page):
+class BotCheck(Page):
+    form_model = "player"
+    form_fields = ["botcheck_answer"]
+
     @staticmethod
     def before_next_page(player, timeout_happened):
-        player.condition = random.choice(C.CONDITIONS)
+        player.botcheck_passed = player.botcheck_answer == "Blue line"
 
 
-class Demographics(Page):
+class Consent(Page):
     form_model = "player"
-    form_fields = ["age", "gender", "country"]
+    form_fields = ["consent"]
+
+    @staticmethod
+    def is_displayed(player):
+        # Skip if they already failed the bot check.
+        return player.field_maybe_none("botcheck_passed") is not False
+
+    @staticmethod
+    def before_next_page(player, timeout_happened):
+        if player.consent == "Yes":
+            player.condition = random.choice(C.CONDITIONS)
+
+
+class ScreenedOut(Page):
+    """Terminal page shown to anyone who fails the bot check or declines consent."""
+
+    @staticmethod
+    def is_displayed(player):
+        return screened_out(player)
+
+    @staticmethod
+    def vars_for_template(player):
+        failed_bot = player.field_maybe_none("botcheck_passed") is False
+        return dict(failed_bot=failed_bot)
 
 
 class DilemmaInstructions(Page):
     @staticmethod
     def is_displayed(player):
-        return player.condition in [C.CONDITION_VOCAL, C.CONDITION_WRITTEN]
+        return (not screened_out(player)) and player.condition in [
+            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
+        ]
 
     @staticmethod
     def vars_for_template(player):
@@ -252,7 +460,7 @@ class DilemmaVocal(Page):
 
     @staticmethod
     def is_displayed(player):
-        return player.condition == C.CONDITION_VOCAL
+        return (not screened_out(player)) and player.condition == C.CONDITION_VOCAL
 
     @staticmethod
     def vars_for_template(player):
@@ -282,7 +490,7 @@ class DilemmaWritten(Page):
 
     @staticmethod
     def is_displayed(player):
-        return player.condition == C.CONDITION_WRITTEN
+        return (not screened_out(player)) and player.condition == C.CONDITION_WRITTEN
 
     @staticmethod
     def vars_for_template(player):
@@ -304,7 +512,7 @@ class DilemmaLikert(Page):
 
     @staticmethod
     def is_displayed(player):
-        return player.condition == C.CONDITION_LIKERT
+        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
 
     @staticmethod
     def vars_for_template(player):
@@ -339,6 +547,14 @@ class PredictionQuestions(Page):
     ]
 
     @staticmethod
+    def is_displayed(player):
+        # Likert participants already rated these scenarios on DilemmaLikert,
+        # so only the vocal/written conditions see this page.
+        return (not screened_out(player)) and player.condition in [
+            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
+        ]
+
+    @staticmethod
     def vars_for_template(player):
         scenarios = []
         for i, d in enumerate(C.DILEMMA_SCENARIOS):
@@ -366,43 +582,108 @@ class PredictionQuestions(Page):
 
 class ExperienceSurvey(Page):
     form_model = "player"
-    form_fields = ["exp_1", "exp_2", "exp_3", "exp_4"]
+    form_fields = ["exp_1", "exp_2", "exp_3", "exp_4", "exp_open"]
+
+    @staticmethod
+    def is_displayed(player):
+        return not screened_out(player)
 
     @staticmethod
     def vars_for_template(player):
-        questions = []
-        for i, q in enumerate(C.EXPERIENCE_QUESTIONS):
-            questions.append({
-                "index": i + 1,
-                "field_name": f"exp_{i + 1}",
-                "text": q,
-            })
+        comfort = C.EXPERIENCE_COMFORT_PHRASE.get(player.condition, "your response")
+        effort = C.EXPERIENCE_EFFORT_PHRASE.get(player.condition, "give your response")
+        texts = [
+            "How easy was it to express your moral views in the previous question?",
+            "How much did you feel you were able to convey your moral reasoning?",
+            f"How comfortable were you with {comfort}?",
+            f"How much mental effort did it take to {effort}?",
+        ]
+        questions = [
+            {"index": i + 1, "field_name": f"exp_{i + 1}", "text": t}
+            for i, t in enumerate(texts)
+        ]
+        return dict(questions=questions)
+
+    @staticmethod
+    def before_next_page(player, timeout_happened):
+        result = {}
+        for i in range(1, 5):
+            val = getattr(player, f"exp_{i}", None)
+            if val is not None:
+                result[f"exp_{i}"] = val
+        player.experience_json = json.dumps(result)
+
+
+class HumanValues(Page):
+    form_model = "player"
+    form_fields = [f"hv_{i}" for i in range(1, C.NUM_HUMAN_VALUES + 1)]
+
+    @staticmethod
+    def is_displayed(player):
+        return not screened_out(player)
+
+    @staticmethod
+    def vars_for_template(player):
+        items = [
+            {"index": i + 1, "field_name": f"hv_{i + 1}", "text": text}
+            for i, text in enumerate(C.HUMAN_VALUES_ITEMS)
+        ]
+        scale = [
+            {"value": i + 1, "label": label}
+            for i, label in enumerate(C.HUMAN_VALUES_SCALE)
+        ]
         return dict(
-            questions=questions,
+            items=items,
+            scale=scale,
+            instruction=C.HUMAN_VALUES_INSTRUCTION,
         )
 
     @staticmethod
     def before_next_page(player, timeout_happened):
         result = {}
-        for i, q in enumerate(C.EXPERIENCE_QUESTIONS):
-            val = getattr(player, f"exp_{i + 1}", None)
+        for i in range(1, C.NUM_HUMAN_VALUES + 1):
+            val = getattr(player, f"hv_{i}", None)
             if val is not None:
-                result[f"exp_{i + 1}"] = val
-        player.experience_json = json.dumps(result)
+                result[f"hv_{i}"] = val
+        player.human_values_json = json.dumps(result)
+
+
+class Demographics(Page):
+    form_model = "player"
+    form_fields = [
+        "gender", "gender_other", "age", "race", "race_other_text",
+        "pop_size", "which_rel", "which_rel_other",
+        "religiosity_1", "religiosity_2", "degree", "degree_other",
+        "politics", "income", "social_class", "country",
+        "botcatch_cafewall", "recs",
+    ]
+
+    @staticmethod
+    def is_displayed(player):
+        return not screened_out(player)
+
+    @staticmethod
+    def vars_for_template(player):
+        return dict(countries=C.COUNTRIES)
 
 
 class ThankYou(Page):
-    pass
+    @staticmethod
+    def is_displayed(player):
+        return not screened_out(player)
 
 
 page_sequence = [
+    BotCheck,
     Consent,
+    ScreenedOut,
     DilemmaInstructions,
     DilemmaVocal,
     DilemmaWritten,
     DilemmaLikert,
     PredictionQuestions,
     ExperienceSurvey,
+    HumanValues,
     Demographics,
     ThankYou,
 ]

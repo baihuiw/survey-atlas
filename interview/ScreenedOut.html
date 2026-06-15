@@ -1,0 +1,29 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>Thank you for your interest</h1>
+</div>
+
+<div class="survey-card screenout-card">
+  <p class="mark">&#9888;</p>
+  {% if failed_bot %}
+    <p class="survey-body">
+      Based on your response to the previous question, you are not eligible to
+      continue with this study. Thank you for your time.
+    </p>
+  {% else %}
+    <p class="survey-body">
+      You have indicated that you do not consent to participate. The study will
+      not continue. Thank you for your time — you may now close this window.
+    </p>
+  {% endif %}
+</div>
+{% endblock %}
