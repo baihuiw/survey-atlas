@@ -1,4 +1,5 @@
 from otree.api import *
+from collections import Counter
 import json
 import random
 from datetime import datetime
@@ -423,7 +424,19 @@ class Consent(Page):
     @staticmethod
     def before_next_page(player, timeout_happened):
         if player.consent == "Yes":
-            player.condition = random.choice(C.CONDITIONS)
+            # Balanced assignment: give whichever condition currently has the
+            # fewest participants in this session (ties broken at random). This
+            # keeps the three cells even among people who actually reach the
+            # task, and self-corrects as others fail the bot check or decline.
+            counts = Counter(
+                p.condition
+                for p in player.subsession.get_players()
+                if p.field_maybe_none("condition")
+            )
+            fewest = min(counts.get(c, 0) for c in C.CONDITIONS)
+            player.condition = random.choice(
+                [c for c in C.CONDITIONS if counts.get(c, 0) == fewest]
+            )
 
 
 class ScreenedOut(Page):
