@@ -32,20 +32,44 @@
     required></textarea>
 
   <p class="word-count">
-    <span id="word-count">0</span> words
+    <span id="word-count">0</span> / {{ min_words }} words
+    <span id="word-status" class="word-status"></span>
   </p>
 </div>
 
-<button class="otree-btn-next btn btn-primary">Submit response</button>
+<button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
+  style="opacity: 0.5; cursor: not-allowed;">
+  Submit response
+</button>
 
 <script>
 (function() {
+  const MIN_WORDS = {{ min_words }};
   const textarea = document.getElementById('id_dilemma_text');
   const counter = document.getElementById('word-count');
-  textarea.addEventListener('input', function() {
-    const words = this.value.trim().split(/\s+/).filter(w => w.length > 0);
-    counter.textContent = words.length;
-  });
+  const status = document.getElementById('word-status');
+  const submit = document.getElementById('btn-submit');
+
+  function update() {
+    const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    counter.textContent = words;
+    if (words >= MIN_WORDS) {
+      status.textContent = '✓ Ready to submit';
+      status.className = 'word-status word-status-ok';
+      submit.disabled = false;
+      submit.style.opacity = '1';
+      submit.style.cursor = 'pointer';
+    } else {
+      const left = MIN_WORDS - words;
+      status.textContent = '(' + left + ' more to go)';
+      status.className = 'word-status word-status-need';
+      submit.disabled = true;
+      submit.style.opacity = '0.5';
+      submit.style.cursor = 'not-allowed';
+    }
+  }
+  textarea.addEventListener('input', update);
+  update();
 })();
 </script>
 {% endblock %}

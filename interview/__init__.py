@@ -94,6 +94,12 @@ class C(BaseConstants):
 
     NUM_DILEMMAS = len(DILEMMA_SCENARIOS)
 
+    # Minimum-effort gates on the open-ended conditions. Enforced both
+    # client-side (submit button disabled until met) and server-side via
+    # error_message() on each page.
+    MIN_WRITTEN_WORDS = 100
+    MIN_VOCAL_SECONDS = 40
+
     # ── ESS Human Values Scale (PVQ-21) ──
     # The trailing value label (e.g. "Self-Direction") is a coding note for the
     # research team and is NOT shown to participants.
@@ -217,6 +223,7 @@ class Player(BasePlayer):
     # ── Moral dilemma response (vocal / written) ──
     dilemma_text = models.LongStringField(blank=True, label="")
     voice_answer = models.LongStringField(blank=True)
+    voice_duration_seconds = models.FloatField(blank=True, initial=0)
     audio_json = models.LongStringField(initial="[]")
     dilemma_input_mode = models.StringField(blank=True)
     dilemma_time_started = models.StringField(blank=True)
@@ -478,7 +485,7 @@ class DilemmaInstructions(Page):
 
 class DilemmaVocal(Page):
     form_model = "player"
-    form_fields = ["voice_answer"]
+    form_fields = ["voice_answer", "voice_duration_seconds"]
 
     @staticmethod
     def is_displayed(player):
@@ -486,7 +493,26 @@ class DilemmaVocal(Page):
 
     @staticmethod
     def vars_for_template(player):
-        return dict(prompt=C.DILEMMA_PROMPT)
+        return dict(
+            prompt=C.DILEMMA_PROMPT,
+            min_seconds=C.MIN_VOCAL_SECONDS,
+        )
+
+    @staticmethod
+    def error_message(player, values):
+        # JS already gates the submit button, but enforce server-side too
+        # so a tampered or JS-disabled client can't skip the minimum.
+        if not (values.get("voice_answer") or "").strip():
+            return "Please record your response before submitting."
+        try:
+            dur = float(values.get("voice_duration_seconds") or 0)
+        except (TypeError, ValueError):
+            dur = 0
+        if dur < C.MIN_VOCAL_SECONDS:
+            return (
+                f"Please record for at least {C.MIN_VOCAL_SECONDS} seconds. "
+                f"Your recording was {dur:.0f} seconds — please re-record."
+            )
 
     @staticmethod
     def before_next_page(player, timeout_happened):
@@ -506,6 +532,10 @@ class DilemmaVocal(Page):
             player.audio_json = json.dumps(audio_list)
 
 
+def _word_count(text):
+    return len([w for w in (text or "").split() if w.strip()])
+
+
 class DilemmaWritten(Page):
     form_model = "player"
     form_fields = ["dilemma_text"]
@@ -516,7 +546,19 @@ class DilemmaWritten(Page):
 
     @staticmethod
     def vars_for_template(player):
-        return dict(prompt=C.DILEMMA_PROMPT)
+        return dict(
+            prompt=C.DILEMMA_PROMPT,
+            min_words=C.MIN_WRITTEN_WORDS,
+        )
+
+    @staticmethod
+    def error_message(player, values):
+        words = _word_count(values.get("dilemma_text", ""))
+        if words < C.MIN_WRITTEN_WORDS:
+            return (
+                f"Please write at least {C.MIN_WRITTEN_WORDS} words "
+                f"(you have written {words})."
+            )
 
     @staticmethod
     def before_next_page(player, timeout_happened):

@@ -24,7 +24,8 @@
   <div class="survey-instruction">
     <strong>Press the button below to start recording.</strong>
     Speak naturally, as if you were telling a friend about this experience.
-    Aim for about 1 to 3 minutes. You can listen back and re-record if needed.
+    Please record for at least {{ min_seconds }} seconds (aim for about 1 to 3
+    minutes). You can listen back and re-record if needed.
   </div>
 
   <div class="recorder-box" id="recorder-box">
@@ -43,6 +44,12 @@
         <span class="recording-pulse"></span>
         &nbsp;Recording...
       </p>
+      <p class="rec-min" id="rec-min">
+        Minimum: {{ min_seconds }} seconds
+        <span class="rec-min-status rec-min-need" id="rec-min-status">
+          ({{ min_seconds }}s to go)
+        </span>
+      </p>
       <button type="button" class="btn-record stop" id="btn-stop">
         &#9632; Stop recording
       </button>
@@ -51,6 +58,7 @@
     <div id="state-done" style="display:none;">
       <p style="color: var(--atlas-accent); font-weight: 500; margin: 0 0 0.75rem;">
         &#10003; Recording saved
+        <span id="done-duration" style="color: var(--atlas-muted); font-weight: 400; font-size: 0.85rem;"></span>
       </p>
       <audio id="playback" controls style="width: 100%; max-width: 400px;"></audio>
       <p style="margin: 1rem 0 0;">
@@ -60,11 +68,14 @@
         </button>
       </p>
     </div>
+
+    <div id="rec-error" class="rec-error" style="display:none;"></div>
   </div>
 </div>
 
 <div style="display:none;">
   {{ form.voice_answer }}
+  {{ form.voice_duration_seconds }}
 </div>
 
 <button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
@@ -74,6 +85,8 @@
 
 <script>
 (function() {
+  const MIN_SECONDS = {{ min_seconds }};
+
   const btnStart = document.getElementById('btn-start');
   const btnStop = document.getElementById('btn-stop');
   const btnRedo = document.getElementById('btn-redo');
@@ -85,6 +98,10 @@
   const timerEl = document.getElementById('timer');
   const playback = document.getElementById('playback');
   const voiceInput = document.getElementById('id_voice_answer');
+  const durInput = document.getElementById('id_voice_duration_seconds');
+  const minStatus = document.getElementById('rec-min-status');
+  const doneDur = document.getElementById('done-duration');
+  const recError = document.getElementById('rec-error');
 
   let mediaRecorder = null;
   let audioChunks = [];
@@ -100,16 +117,42 @@
     if (state === 'done') recorderBox.classList.add('done');
   }
 
+  function fmt(sec) {
+    const mins = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return mins + ':' + String(s).padStart(2, '0');
+  }
+
   function updateTimer() {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
-    const mins = Math.floor(elapsed / 60);
-    const secs = elapsed % 60;
-    timerEl.textContent = mins + ':' + String(secs).padStart(2, '0');
+    const elapsed = (Date.now() - startTime) / 1000;
+    timerEl.textContent = fmt(elapsed);
+    if (elapsed >= MIN_SECONDS) {
+      minStatus.textContent = '✓ minimum reached';
+      minStatus.className = 'rec-min-status rec-min-ok';
+    } else {
+      const left = Math.ceil(MIN_SECONDS - elapsed);
+      minStatus.textContent = '(' + left + 's to go)';
+      minStatus.className = 'rec-min-status rec-min-need';
+    }
+  }
+
+  function disableSubmit() {
+    btnSubmit.disabled = true;
+    btnSubmit.style.opacity = '0.5';
+    btnSubmit.style.cursor = 'not-allowed';
+  }
+
+  function enableSubmit() {
+    btnSubmit.disabled = false;
+    btnSubmit.style.opacity = '1';
+    btnSubmit.style.cursor = 'pointer';
   }
 
   async function startRecording() {
     audioChunks = [];
     voiceInput.value = '';
+    if (durInput) durInput.value = '';
+    recError.style.display = 'none';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaRecorder = new MediaRecorder(stream);
@@ -118,22 +161,41 @@
       };
       mediaRecorder.onstop = () => {
         clearInterval(timerInterval);
+        const elapsed = (Date.now() - startTime) / 1000;
+        if (durInput) durInput.value = elapsed.toFixed(1);
+
         const blob = new Blob(audioChunks, { type: 'audio/webm' });
+
+        if (elapsed < MIN_SECONDS) {
+          // Too short — show inline error and refuse to enable submit.
+          recError.textContent =
+            'Your recording was only ' + Math.floor(elapsed) +
+            ' seconds. Please record for at least ' + MIN_SECONDS +
+            ' seconds before submitting.';
+          recError.style.display = '';
+          playback.src = URL.createObjectURL(blob);
+          doneDur.textContent = '(' + fmt(elapsed) + ' — too short)';
+          showState('done');
+          disableSubmit();
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+
         const reader = new FileReader();
         reader.onloadend = function() {
           voiceInput.value = reader.result.split(',')[1];
-          btnSubmit.disabled = false;
-          btnSubmit.style.opacity = '1';
-          btnSubmit.style.cursor = 'pointer';
+          enableSubmit();
         };
         reader.readAsDataURL(blob);
         playback.src = URL.createObjectURL(blob);
+        doneDur.textContent = '(' + fmt(elapsed) + ')';
         showState('done');
         stream.getTracks().forEach(t => t.stop());
       };
       mediaRecorder.start();
       startTime = Date.now();
-      timerInterval = setInterval(updateTimer, 500);
+      timerInterval = setInterval(updateTimer, 250);
+      updateTimer();
       showState('recording');
     } catch (err) {
       alert('Could not access your microphone. Please check browser permissions and try again.');
@@ -148,9 +210,10 @@
   btnStop.addEventListener('click', stopRecording);
   btnRedo.addEventListener('click', function() {
     voiceInput.value = '';
-    btnSubmit.disabled = true;
-    btnSubmit.style.opacity = '0.5';
-    btnSubmit.style.cursor = 'not-allowed';
+    if (durInput) durInput.value = '';
+    disableSubmit();
+    recError.style.display = '';
+    recError.style.display = 'none';
     showState('idle');
     startRecording();
   });
