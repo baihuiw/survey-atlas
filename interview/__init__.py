@@ -480,6 +480,8 @@ class DilemmaInstructions(Page):
         return dict(
             condition=player.condition,
             prompt=C.DILEMMA_PROMPT,
+            min_words=C.MIN_WRITTEN_WORDS,
+            min_seconds=C.MIN_VOCAL_SECONDS,
         )
 
 

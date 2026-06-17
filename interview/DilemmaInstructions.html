@@ -28,14 +28,15 @@
   {% if condition == "vocal" %}
     <div class="survey-instruction">
       <strong>On the next page, you will see a voice recorder.</strong>
-      Speak naturally and take your time — aim for about 1 to 3 minutes.
+      Speak naturally and take your time — please record for at least
+      {{ min_seconds }} seconds (aim for about 1 to 3 minutes).
       You can re-record if you would like to start over.
     </div>
   {% else %}
     <div class="survey-instruction">
       <strong>On the next page, you will see a text box.</strong>
-      Write as much or as little as you like — we recommend at least a
-      few sentences so we can understand your experience and reasoning.
+      Please write at least four sentences. There are no right or wrong
+      answers — we are interested in your genuine experience and reasoning.
     </div>
   {% endif %}
 </div>
