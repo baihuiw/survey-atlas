@@ -101,13 +101,15 @@ class C(BaseConstants):
         "Here we briefly describe some people. Please read each description and "
         "tell us how much each person is or is not like you."
     )
+    # Reverse-coded so higher numbers = more "like me", matching the direction
+    # of every other scale in the survey. Index 0 -> value 1 = least like me.
     HUMAN_VALUES_SCALE = [
-        "Very much like me",
-        "Like me",
-        "Somewhat like me",
-        "A little like me",
-        "Not like me",
         "Not like me at all",
+        "Not like me",
+        "A little like me",
+        "Somewhat like me",
+        "Like me",
+        "Very much like me",
     ]
     HUMAN_VALUES_ITEMS = [
         "Thinking up new ideas and being creative is important to him/her. He/she likes to do things in his/her own original way.",
@@ -139,6 +141,13 @@ class C(BaseConstants):
         CONDITION_VOCAL: "recording your voice",
         CONDITION_WRITTEN: "writing your answer",
         CONDITION_LIKERT: "answering the moral dilemma questions",
+    }
+    # "moral dilemma question" (singular) for the open-ended conditions, plural
+    # for the likert condition, used in the experience free-response prompt.
+    EXPERIENCE_DILEMMA_NOUN = {
+        CONDITION_VOCAL: "moral dilemma question",
+        CONDITION_WRITTEN: "moral dilemma question",
+        CONDITION_LIKERT: "moral dilemma questions",
     }
     EXPERIENCE_EFFORT_PHRASE = {
         CONDITION_VOCAL: "record your voice",
@@ -615,7 +624,10 @@ class ExperienceSurvey(Page):
             {"index": i + 1, "field_name": f"exp_{i + 1}", "text": t}
             for i, t in enumerate(texts)
         ]
-        return dict(questions=questions)
+        dilemma_noun = C.EXPERIENCE_DILEMMA_NOUN.get(
+            player.condition, "moral dilemma question"
+        )
+        return dict(questions=questions, dilemma_noun=dilemma_noun)
 
     @staticmethod
     def before_next_page(player, timeout_happened):
@@ -694,8 +706,11 @@ page_sequence = [
     DilemmaVocal,
     DilemmaWritten,
     DilemmaLikert,
-    PredictionQuestions,
+    # ExperienceSurvey runs immediately after the experimental condition for
+    # every participant, while the experience is fresh and before the moral-
+    # beliefs prediction task (which only applies to vocal/written).
     ExperienceSurvey,
+    PredictionQuestions,
     HumanValues,
     Demographics,
     ThankYou,

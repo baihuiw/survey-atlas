@@ -21,12 +21,6 @@
   {{ instruction }}
 </div>
 
-<div class="pvq-legend">
-  {% for s in scale %}
-  <span><b>{{ s.value }}</b>{{ s.label }}</span>
-  {% endfor %}
-</div>
-
 {% for item in items %}
 <div class="likert-item">
   <div style="display: flex; align-items: flex-start; gap: 0;">
@@ -37,9 +31,10 @@
   <div class="likert-scale">
     <div class="likert-options pvq-options">
       {% for s in scale %}
-      <label>
+      <label class="pvq-option">
         <input type="radio" name="{{ item.field_name }}" value="{{ s.value }}" required>
         <span class="scale-num">{{ s.value }}</span>
+        <span class="pvq-mini">{{ s.label }}</span>
       </label>
       {% endfor %}
     </div>

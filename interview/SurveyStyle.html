@@ -556,7 +556,21 @@
     margin-right: 0.35rem;
     font-weight: 600;
   }
-  .pvq-options { gap: 10px; }
+  .pvq-options { gap: 4px; align-items: flex-start; }
+  .pvq-option {
+    flex: 1 1 0;
+    max-width: 110px;
+    padding: 4px 2px;
+  }
+  .pvq-option .pvq-mini {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--atlas-muted);
+    text-align: center;
+    margin-top: 3px;
+    line-height: 1.2;
+    min-height: 2.4em;
+  }
 
   /* Disqualification / screen-out */
   .screenout-card { text-align: center; }
