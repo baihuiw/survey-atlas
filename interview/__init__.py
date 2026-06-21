@@ -180,19 +180,19 @@ class C(BaseConstants):
     EXPERIENCE_COMFORT_PHRASE = {
         CONDITION_VOCAL: "recording your voice",
         CONDITION_WRITTEN: "writing your answer",
-        CONDITION_LIKERT: "answering the moral dilemma questions",
+        # Likert participants now write the FinalDilemma as their primary
+        # task (the old 11-item likert ratings were cut).
+        CONDITION_LIKERT: "writing your answer",
     }
-    # "moral dilemma question" (singular) for the open-ended conditions, plural
-    # for the likert condition, used in the experience free-response prompt.
     EXPERIENCE_DILEMMA_NOUN = {
         CONDITION_VOCAL: "moral dilemma question",
         CONDITION_WRITTEN: "moral dilemma question",
-        CONDITION_LIKERT: "moral dilemma questions",
+        CONDITION_LIKERT: "moral dilemma question",
     }
     EXPERIENCE_EFFORT_PHRASE = {
         CONDITION_VOCAL: "record your voice",
         CONDITION_WRITTEN: "write your answer",
-        CONDITION_LIKERT: "answer the moral dilemma questions",
+        CONDITION_LIKERT: "write your answer",
     }
 
     COUNTRIES = [
@@ -263,35 +263,13 @@ class Player(BasePlayer):
     dilemma_time_started = models.StringField(blank=True)
     dilemma_time_submitted = models.StringField(blank=True)
 
-    likert_condition_json = models.LongStringField(initial="{}")
-    prediction_json = models.LongStringField(initial="{}")
     experience_json = models.LongStringField(initial="{}")
     human_values_json = models.LongStringField(initial="{}")
 
-    likert_c_1 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_2 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_3 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_4 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_5 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_6 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_7 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_8 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_9 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_10 = models.IntegerField(blank=True, choices=range(1, 8))
-
-    pred_1 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_2 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_3 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_4 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_5 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_6 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_7 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_8 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_9 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_10 = models.IntegerField(blank=True, choices=range(1, 8))
-
-    # Free-text response to FINAL_DILEMMA, shown to every condition after
-    # the experience survey.
+    # Free-text response to FINAL_DILEMMA. Shown in two different positions
+    # depending on condition: for likert participants it is their PRIMARY
+    # task (before Experience); for vocal/written participants it follows
+    # Experience as a common written measure.
     final_dilemma_text = models.LongStringField(label="")
 
     exp_1 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -623,86 +601,6 @@ class DilemmaWritten(Page):
         player.dilemma_time_submitted = datetime.utcnow().isoformat()
 
 
-class DilemmaLikert(Page):
-    form_model = "player"
-    form_fields = [
-        "likert_c_1", "likert_c_2", "likert_c_3", "likert_c_4",
-        "likert_c_5", "likert_c_6", "likert_c_7", "likert_c_8",
-        "likert_c_9", "likert_c_10",
-    ]
-
-    @staticmethod
-    def is_displayed(player):
-        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
-
-    @staticmethod
-    def vars_for_template(player):
-        scenarios = []
-        for i, d in enumerate(C.DILEMMA_SCENARIOS):
-            scenarios.append({
-                "index": i + 1,
-                "field_name": f"likert_c_{i + 1}",
-                "setup": d["setup"],
-                "question": d["question"],
-                "pole_low": d["pole_low"],
-                "pole_high": d["pole_high"],
-            })
-        return dict(scenarios=scenarios)
-
-    @staticmethod
-    def before_next_page(player, timeout_happened):
-        result = {}
-        for i, d in enumerate(C.DILEMMA_SCENARIOS):
-            val = getattr(player, f"likert_c_{i + 1}", None)
-            if val is not None:
-                result[d["id"]] = val
-        player.likert_condition_json = json.dumps(result)
-        player.dilemma_input_mode = "likert"
-
-
-class PredictionQuestions(Page):
-    form_model = "player"
-    form_fields = [
-        "pred_1", "pred_2", "pred_3", "pred_4",
-        "pred_5", "pred_6", "pred_7", "pred_8",
-        "pred_9", "pred_10",
-    ]
-
-    @staticmethod
-    def is_displayed(player):
-        # Likert participants already rated these scenarios on DilemmaLikert,
-        # so only the vocal/written conditions see this page.
-        return (not screened_out(player)) and player.condition in [
-            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
-        ]
-
-    @staticmethod
-    def vars_for_template(player):
-        scenarios = []
-        for i, d in enumerate(C.DILEMMA_SCENARIOS):
-            scenarios.append({
-                "index": i + 1,
-                "field_name": f"pred_{i + 1}",
-                "setup": d["setup"],
-                "question": d["question"],
-                "pole_low": d["pole_low"],
-                "pole_high": d["pole_high"],
-            })
-        return dict(
-            scenarios=scenarios,
-            condition=player.condition,
-        )
-
-    @staticmethod
-    def before_next_page(player, timeout_happened):
-        result = {}
-        for i, d in enumerate(C.DILEMMA_SCENARIOS):
-            val = getattr(player, f"pred_{i + 1}", None)
-            if val is not None:
-                result[d["id"]] = val
-        player.prediction_json = json.dumps(result)
-
-
 class ExperienceSurvey(Page):
     form_model = "player"
     form_fields = ["exp_1", "exp_2", "exp_3", "exp_4", "exp_open"]
@@ -748,29 +646,76 @@ class ExperienceSurvey(Page):
         player.experience_json = json.dumps(result)
 
 
-class FinalDilemma(Page):
-    """A common written-response dilemma shown to every participant.
+def _final_dilemma_error(values):
+    if not (values.get("final_dilemma_text") or "").strip():
+        return "Please write a response before continuing."
 
-    Originally scenario #11 of the likert ratings; pulled out so all three
-    conditions produce one written moral judgment under a shared prompt
-    (which gives us a same-stimulus comparison across conditions).
+
+class FinalDilemmaPrimary(Page):
+    """The flood-evacuation dilemma as the likert condition's primary task.
+
+    Shown *before* the experience survey for likert participants, so its
+    framing matches "your moral dilemma" (this is the only written task they
+    do). Vocal/written participants see FinalDilemmaFollowup instead.
     """
 
+    template_name = "interview/FinalDilemma.html"
     form_model = "player"
     form_fields = ["final_dilemma_text"]
 
     @staticmethod
     def is_displayed(player):
-        return not screened_out(player)
+        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
 
     @staticmethod
     def vars_for_template(player):
-        return dict(dilemma=C.FINAL_DILEMMA)
+        return dict(
+            dilemma=C.FINAL_DILEMMA,
+            header_title="Your moral dilemma",
+            header_subtitle="Please read the scenario below and write your response",
+            is_primary=True,
+        )
 
     @staticmethod
     def error_message(player, values):
-        if not (values.get("final_dilemma_text") or "").strip():
-            return "Please write a response before continuing."
+        return _final_dilemma_error(values)
+
+    @staticmethod
+    def before_next_page(player, timeout_happened):
+        player.dilemma_input_mode = "likert_written"
+        player.dilemma_time_submitted = datetime.utcnow().isoformat()
+
+
+class FinalDilemmaFollowup(Page):
+    """The same flood dilemma as a follow-up written measure.
+
+    Shown *after* the experience survey for vocal/written participants, so
+    we get a common-stimulus written judgment to compare against the
+    open-ended response they already gave under their assigned modality.
+    """
+
+    template_name = "interview/FinalDilemma.html"
+    form_model = "player"
+    form_fields = ["final_dilemma_text"]
+
+    @staticmethod
+    def is_displayed(player):
+        return (not screened_out(player)) and player.condition in [
+            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
+        ]
+
+    @staticmethod
+    def vars_for_template(player):
+        return dict(
+            dilemma=C.FINAL_DILEMMA,
+            header_title="One last dilemma",
+            header_subtitle="Please read the scenario below and write your response",
+            is_primary=False,
+        )
+
+    @staticmethod
+    def error_message(player, values):
+        return _final_dilemma_error(values)
 
 
 class HumanValues(Page):
@@ -837,19 +782,20 @@ page_sequence = [
     BotCheck,
     Consent,
     ScreenedOut,
+    # Vocal/written participants see instructions + their open-ended task.
     DilemmaInstructions,
     DilemmaVocal,
     DilemmaWritten,
-    DilemmaLikert,
-    # ExperienceSurvey runs immediately after the experimental condition for
-    # every participant, while the experience is fresh.
+    # For LIKERT participants the FinalDilemma IS the primary task, so it
+    # comes BEFORE the experience survey (the old 11-item likert ratings
+    # were cut). Vocal/written participants don't see this page.
+    FinalDilemmaPrimary,
+    # Experience runs immediately after the primary task for every
+    # participant, while the experience is fresh.
     ExperienceSurvey,
-    # FinalDilemma is a common written-response moral judgment shown to ALL
-    # three conditions, providing a same-stimulus written data point.
-    FinalDilemma,
-    # PredictionQuestions (the moral-beliefs likert ratings) applies only to
-    # the vocal/written conditions; likert participants already rated them.
-    PredictionQuestions,
+    # Vocal/written see the same FinalDilemma here as a follow-up written
+    # measure, giving us a same-stimulus comparison across conditions.
+    FinalDilemmaFollowup,
     HumanValues,
     Demographics,
     ThankYou,
