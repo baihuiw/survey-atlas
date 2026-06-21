@@ -19,7 +19,11 @@
 </div>
 
 <div class="survey-card">
-  <div class="survey-prompt">{{ prompt }}</div>
+  <div class="survey-prompt">
+    {% for line in prompt_parts %}
+      <p class="prompt-line">{{ line }}</p>
+    {% endfor %}
+  </div>
 
   <div class="survey-instruction">
     <strong>Please write at least four sentences.</strong>

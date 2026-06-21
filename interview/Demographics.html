@@ -40,23 +40,30 @@
   </div>
 
   <div class="demo-q">
-    <span class="demo-label">How would you describe your ethnicity?
-      <span class="demo-hint">You can select more than one ethnic group.</span></span>
+    <span class="demo-label">Which of these best describes your race or ethnicity?
+      <span class="demo-hint">Select all that apply.</span></span>
     <div class="opt-list" id="race-list">
-      <label><input type="checkbox" class="race-cb" value="Arabic or Central Asian"> Arabic or Central Asian</label>
-      <label><input type="checkbox" class="race-cb" value="Black or African"> Black or African</label>
-      <label><input type="checkbox" class="race-cb" value="East Asian"> East Asian</label>
-      <label><input type="checkbox" class="race-cb" value="Latino or Latina"> Latino or Latina</label>
-      <label><input type="checkbox" class="race-cb" value="Native American"> Native American</label>
-      <label><input type="checkbox" class="race-cb" value="South Asian"> South Asian</label>
+      <label><input type="checkbox" class="race-cb" value="American Indian or Alaska Native"> American Indian or Alaska Native</label>
+      <label><input type="checkbox" class="race-cb" value="Asian"> Asian</label>
+      <label><input type="checkbox" class="race-cb" value="Black or African American"> Black or African American</label>
+      <label><input type="checkbox" class="race-cb" value="Hispanic or Latino"> Hispanic or Latino</label>
+      <label><input type="checkbox" class="race-cb" value="Middle Eastern or North African"> Middle Eastern or North African</label>
+      <label><input type="checkbox" class="race-cb" value="Native Hawaiian or Other Pacific Islander"> Native Hawaiian or Other Pacific Islander</label>
       <label><input type="checkbox" class="race-cb" value="White"> White</label>
-      <label><input type="checkbox" class="race-cb" value="Multi-racial"> Multi-racial</label>
-      <label><input type="checkbox" class="race-cb" data-other="1" value="Another racial group"> Another racial group (please specify)</label>
+      <label><input type="checkbox" class="race-cb" data-other="1" value="Some other race or ethnicity"> Some other race or ethnicity (please specify)</label>
       <label><input type="checkbox" class="race-cb" data-exclusive="1" value="Prefer not to answer"> Prefer not to answer</label>
     </div>
     <input type="text" name="race_other_text" id="id_race_other_text" class="other-input"
       placeholder="Please specify" style="display:none;">
     <input type="hidden" name="race" id="id_race">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">How would you describe your ethnic or cultural background?
+      <span class="demo-hint">Optional — share as much or as little as you like.</span></span>
+    <textarea name="ethnic_cultural_background" id="id_ethnic_cultural_background"
+      class="survey-textarea" style="min-height: 90px;"
+      placeholder="For example: family heritage, languages spoken at home, traditions, communities you identify with..."></textarea>
   </div>
 
   <div class="demo-q">
@@ -78,9 +85,12 @@
       <label><input type="radio" name="pop_size" value="Under 1,000" required> Under 1,000</label>
       <label><input type="radio" name="pop_size" value="1,000 to 9,999" required> 1,000 to 9,999</label>
       <label><input type="radio" name="pop_size" value="10,000 to 49,999" required> 10,000 to 49,999</label>
-      <label><input type="radio" name="pop_size" value="50,000 to 249,999" required> 50,000 to 249,999</label>
-      <label><input type="radio" name="pop_size" value="250,000 to 999,999" required> 250,000 to 999,999</label>
-      <label><input type="radio" name="pop_size" value="1 million or more" required> 1 million or more</label>
+      <label><input type="radio" name="pop_size" value="50,000 to 99,999" required> 50,000 to 99,999</label>
+      <label><input type="radio" name="pop_size" value="100,000 to 249,999" required> 100,000 to 249,999</label>
+      <label><input type="radio" name="pop_size" value="250,000 to 499,999" required> 250,000 to 499,999</label>
+      <label><input type="radio" name="pop_size" value="500,000 to 999,999" required> 500,000 to 999,999</label>
+      <label><input type="radio" name="pop_size" value="1 million to 4,999,999" required> 1 million to 4,999,999</label>
+      <label><input type="radio" name="pop_size" value="5 million or more" required> 5 million or more</label>
       <label><input type="radio" name="pop_size" value="Prefer not to answer" required> Prefer not to answer</label>
     </div>
   </div>
@@ -142,6 +152,9 @@
   <div class="demo-q">
     <span class="demo-label">What is the highest degree you earned?</span>
     <div class="opt-list">
+      <label><input type="radio" name="degree" value="Less than primary school" class="degree-radio" required> Less than primary school</label>
+      <label><input type="radio" name="degree" value="Primary school" class="degree-radio" required> Primary school</label>
+      <label><input type="radio" name="degree" value="Some high school" class="degree-radio" required> Some high school</label>
       <label><input type="radio" name="degree" value="High school diploma or equivalency (GED)" class="degree-radio" required> High school diploma or equivalency (GED)</label>
       <label><input type="radio" name="degree" value="Associate degree (junior college)" class="degree-radio" required> Associate degree (junior college)</label>
       <label><input type="radio" name="degree" value="Bachelor's degree" class="degree-radio" required> Bachelor's degree</label>
@@ -149,7 +162,7 @@
       <label><input type="radio" name="degree" value="Doctorate" class="degree-radio" required> Doctorate</label>
       <label><input type="radio" name="degree" value="Professional (MD, JD, DDS, etc.)" class="degree-radio" required> Professional (MD, JD, DDS, etc.)</label>
       <label><input type="radio" name="degree" value="Other" class="degree-radio" data-other="1" required> Other (specify)</label>
-      <label><input type="radio" name="degree" value="None of the above (less than high school)" class="degree-radio" required> None of the above (less than high school)</label>
+      <label><input type="radio" name="degree" value="None of the above" class="degree-radio" required> None of the above</label>
       <label><input type="radio" name="degree" value="Prefer not to answer" class="degree-radio" required> Prefer not to answer</label>
     </div>
     <input type="text" name="degree_other" id="id_degree_other" class="other-input"

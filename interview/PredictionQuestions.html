@@ -25,7 +25,10 @@
 <div class="likert-item">
   <div style="display: flex; align-items: flex-start; gap: 0;">
     <span class="scenario-num">{{ s.index }}</span>
-    <span class="scenario-text">{{ s.scenario }}</span>
+    <div style="flex:1;">
+      {% if s.setup %}<p class="scenario-text scenario-setup">{{ s.setup }}</p>{% endif %}
+      <p class="scenario-text scenario-question"><strong>{{ s.question }}</strong></p>
+    </div>
   </div>
 
   <div class="likert-scale">

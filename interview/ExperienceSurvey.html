@@ -27,16 +27,15 @@
   <div class="scenario-text">{{ q.text }}</div>
 
   <div class="likert-scale">
-    <span class="pole-label left">Not at all</span>
-    <div class="likert-options">
-      {% for val in "1234567" %}
-      <label>
-        <input type="radio" name="exp_{{ q.index }}" value="{{ val }}" required>
-        <span class="scale-num">{{ val }}</span>
+    <div class="likert-options pvq-options">
+      {% for s in scale %}
+      <label class="pvq-option">
+        <input type="radio" name="exp_{{ q.index }}" value="{{ s.value }}" required>
+        <span class="scale-num">{{ s.value }}</span>
+        <span class="pvq-mini">{{ s.label }}</span>
       </label>
       {% endfor %}
     </div>
-    <span class="pole-label right">Very much</span>
   </div>
 </div>
 {% endfor %}

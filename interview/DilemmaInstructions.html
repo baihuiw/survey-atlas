@@ -22,7 +22,9 @@
   <h2>What we would like you to do</h2>
 
   <div class="survey-prompt">
-    {{ prompt }}
+    {% for line in prompt_parts %}
+      <p class="prompt-line">{{ line }}</p>
+    {% endfor %}
   </div>
 
   {% if condition == "vocal" %}

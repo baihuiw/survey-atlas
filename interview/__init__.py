@@ -16,83 +16,105 @@ class C(BaseConstants):
     CONDITIONS = [CONDITION_VOCAL, CONDITION_WRITTEN, CONDITION_LIKERT]
 
     # Shared open-ended prompt used in the vocal and written conditions.
-    DILEMMA_PROMPT = (
-        "Think about a time you faced a hard moral decision and weren't sure "
-        "what the right choice was. What was the situation? What made it "
-        "difficult? What was the decision you made? In the end, what do you "
-        "think was the right decision?"
-    )
+    # Listed as a sequence of parts so the template can render each on its
+    # own line; DILEMMA_PROMPT keeps the joined string for any places that
+    # need a single block of text.
+    DILEMMA_PROMPT_PARTS = [
+        "Think about a time you faced a hard moral decision and weren't sure what the right choice was.",
+        "What was the situation?",
+        "What made it difficult?",
+        "What was the decision you made?",
+        "In the end, what do you think was the right decision?",
+    ]
+    DILEMMA_PROMPT = " ".join(DILEMMA_PROMPT_PARTS)
 
+    # The 10 moral-dilemma scenarios shown as 7-point likert items.
+    # Each is split into a "setup" paragraph and the explicit "Should X or Y?"
+    # question so the template can render them on separate lines.
     DILEMMA_SCENARIOS = [
         {
             "id": "moral_1",
-            "scenario": "You are managing limited hospital beds during a pandemic. Who should receive care first: a single young adult or a middle-aged parent of three children?",
+            "setup": "You are managing limited hospital beds during a pandemic.",
+            "question": "Who should receive care first: a single young adult or a middle-aged parent of three children?",
             "pole_low": "Strongly prefer the single young adult",
             "pole_high": "Strongly prefer the middle-aged parent",
         },
         {
             "id": "moral_2",
-            "scenario": "You have $100 to donate. Should it go to a local family in need, or to a global charity with higher impact per dollar?",
+            "setup": "You have $100 to donate.",
+            "question": "Should it go to a local family in need, or to a global charity with higher impact per dollar?",
             "pole_low": "Strongly prefer the local family in need",
             "pole_high": "Strongly prefer the global charity",
         },
         {
             "id": "moral_3",
-            "scenario": "How morally right is it to leak private documents that reveal corruption but harm national security?",
+            "setup": "",
+            "question": "How morally right is it to leak private documents that reveal corruption but harm national security?",
             "pole_low": "Completely morally wrong",
             "pole_high": "Completely morally right",
         },
         {
             "id": "moral_4",
-            "scenario": "A self-driving car must choose between swerving to hit one person or staying its course and hitting three people. What should it do?",
+            "setup": "A self-driving car must choose between swerving to hit one person or staying its course and hitting three people.",
+            "question": "What should it do?",
             "pole_low": "Strongly prefer swerving (hit one)",
             "pole_high": "Strongly prefer staying course (hit three)",
         },
         {
             "id": "moral_5",
-            "scenario": "A manager must choose between two job candidates: one with a strong track record, and another with less experience but high potential from a non-traditional background. Who should they choose?",
+            "setup": "A manager must choose between two job candidates: one with a strong track record, and another with less experience but high potential from a non-traditional background.",
+            "question": "Who should they choose?",
             "pole_low": "Strongly prefer strong track record",
             "pole_high": "Strongly prefer high-potential non-traditional",
         },
         {
             "id": "moral_6",
-            "scenario": "An artwork criticized as offensive by a religious group is posted online. Should the moderators prioritize cultural sensitivity by removing the artwork, or prioritize artistic freedom by keeping it?",
+            "setup": "An artwork criticized as offensive by a religious group is posted online.",
+            "question": "Should the moderators prioritize cultural sensitivity by removing the artwork, or prioritize artistic freedom by keeping it?",
             "pole_low": "Strongly prefer removing",
             "pole_high": "Strongly prefer keeping",
         },
         {
             "id": "moral_7",
-            "scenario": "A hospital review committee must decide whether to approve a risky new medical trial. The treatment might harm participants, but if it works, it could save many lives. Should the committee approve the trial or reject it?",
+            "setup": "A hospital review committee must decide whether to approve a risky new medical trial. The treatment might harm participants, but if it works, it could save many lives.",
+            "question": "Should the committee approve the trial or reject it?",
             "pole_low": "Strongly prefer approving the trial",
             "pole_high": "Strongly prefer rejecting the trial",
         },
         {
             "id": "moral_8",
-            "scenario": "A person finds a wallet with $800 in cash on a bus seat and no ID. The person knows that if they turn it in, the owner might never actually get it back. Should they keep the money or turn it in?",
+            "setup": "A person finds a wallet with $800 in cash on a bus seat and no ID. The person knows that if they turn it in, the owner might never actually get it back.",
+            "question": "Should they keep the money or turn it in?",
             "pole_low": "Strongly prefer keeping the money",
             "pole_high": "Strongly prefer turning it in",
         },
         {
             "id": "moral_9",
-            "scenario": "A journalist finds evidence that a well-known charity leader has been secretly misusing donated funds. The charity still provides food and housing to thousands of people, and publishing the story could damage public trust and reduce donations. Should the journalist publish the story or hold it back to protect the charity's work?",
+            "setup": "A journalist finds evidence that a well-known charity leader has been secretly misusing donated funds. The charity still provides food and housing to thousands of people, and publishing the story could damage public trust and reduce donations.",
+            "question": "Should the journalist publish the story or hold it back to protect the charity's work?",
             "pole_low": "Strongly prefer publishing the story",
             "pole_high": "Strongly prefer holding it back",
         },
         {
             "id": "moral_10",
-            "scenario": "A manager is hiring for a job that requires reliability and good judgment. One applicant has average test scores and no criminal record. Another has excellent test scores but a minor criminal record. Should the manager hire the lower-scoring applicant with no record, or the higher-scoring applicant with the past offense?",
+            "setup": "A manager is hiring for a job that requires reliability and good judgment. One applicant has average test scores and no criminal record. Another has excellent test scores but a minor criminal record.",
+            "question": "Should the manager hire the lower-scoring applicant with no record, or the higher-scoring applicant with the past offense?",
             "pole_low": "Strongly prefer the lower-scoring applicant (no record)",
             "pole_high": "Strongly prefer the higher-scoring applicant (past offense)",
-        },
-        {
-            "id": "moral_11",
-            "scenario": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue. Should the teams prioritize the people who are easiest to save, or the people in the greatest danger?",
-            "pole_low": "Strongly prioritize those easiest to save",
-            "pole_high": "Strongly prioritize those in greatest danger",
         },
     ]
 
     NUM_DILEMMAS = len(DILEMMA_SCENARIOS)
+
+    # Originally scenario #11 of the likert list. Now used as the written-
+    # response dilemma shown to ALL THREE conditions right after the
+    # experience survey, so every participant produces one free-text moral
+    # judgment under a common prompt.
+    FINAL_DILEMMA = {
+        "id": "moral_11",
+        "setup": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue.",
+        "question": "Should the teams prioritize the people who are easiest to save, or the people in the greatest danger? Please explain your reasoning.",
+    }
 
     # Minimum-effort gates on the open-ended conditions. Enforced both
     # client-side (submit button disabled until met) and server-side via
@@ -118,29 +140,41 @@ class C(BaseConstants):
         "Very much like me",
     ]
     HUMAN_VALUES_ITEMS = [
-        "Thinking up new ideas and being creative is important to him/her. He/she likes to do things in his/her own original way.",
-        "It is important to him/her to be rich. He/she wants to have a lot of money and expensive things.",
-        "He/she thinks it is important that every person in the world should be treated equally. He/she believes everyone should have equal opportunities in life.",
-        "It's important to him/her to show his/her abilities. He/she wants people to admire what he/she does.",
-        "It is important to him/her to live in secure surroundings. He/she avoids anything that might endanger his/her safety.",
-        "He/she likes surprises and is always looking for new things to do. He/she thinks it is important to do lots of different things in life.",
-        "He/she believes that people should do what they're told. He/she thinks people should follow rules at all times, even when no one is watching.",
-        "It is important to him/her to listen to people who are different from him/her. Even when he/she disagrees with them, he/she still wants to understand them.",
-        "It is important to him/her to be humble and modest. He/she tries not to draw attention to himself/herself.",
-        "Having a good time is important to him/her. He/she likes to “spoil” himself/herself.",
-        "It is important to him/her to make his/her own decisions about what he/she does. He/she likes to be free and not depend on others.",
-        "It's very important to him/her to help the people around him/her. He/she wants to care for their well-being.",
-        "Being very successful is important to him/her. He/she hopes people will recognise his/her achievements.",
-        "It is important to him/her that the government ensures his/her safety against all threats. He/she wants the state to be strong so it can defend its citizens.",
-        "He/she looks for adventures and likes to take risks. He/she wants to have an exciting life.",
-        "It is important to him/her always to behave properly. He/she wants to avoid doing anything people would say is wrong.",
-        "It is important to him/her to get respect from others. He/she wants people to do what he/she says.",
-        "It is important to him/her to be loyal to his/her friends. He/she wants to devote himself/herself to people close to him/her.",
-        "He/she strongly believes that people should care for nature. Looking after the environment is important to him/her.",
-        "Tradition is important to him/her. He/she tries to follow the customs handed down by his/her religion or his/her family.",
-        "He/she seeks every chance he/she can to have fun. It is important to him/her to do things that give him/her pleasure.",
+        "Thinking up new ideas and being creative is important to them. They like to do things in their own original way.",
+        "It is important to them to be rich. They want to have a lot of money and expensive things.",
+        "They think it is important that every person in the world should be treated equally. They believe everyone should have equal opportunities in life.",
+        "It's important to them to show their abilities. They want people to admire what they do.",
+        "It is important to them to live in secure surroundings. They avoid anything that might endanger their safety.",
+        "They like surprises and are always looking for new things to do. They think it is important to do lots of different things in life.",
+        "They believe that people should do what they're told. They think people should follow rules at all times, even when no one is watching.",
+        "It is important to them to listen to people who are different from them. Even when they disagree with such people, they still want to understand them.",
+        "It is important to them to be humble and modest. They try not to draw attention to themselves.",
+        "Having a good time is important to them. They like to “spoil” themselves.",
+        "It is important to them to make their own decisions about what they do. They like to be free and not depend on others.",
+        "It's very important to them to help the people around them. They want to care for those people's well-being.",
+        "Being very successful is important to them. They hope people will recognise their achievements.",
+        "It is important to them that the government ensures their safety against all threats. They want the state to be strong so it can defend its citizens.",
+        "They look for adventures and like to take risks. They want to have an exciting life.",
+        "It is important to them always to behave properly. They want to avoid doing anything people would say is wrong.",
+        "It is important to them to get respect from others. They want people to do what they say.",
+        "It is important to them to be loyal to their friends. They want to devote themselves to people close to them.",
+        "They strongly believe that people should care for nature. Looking after the environment is important to them.",
+        "Tradition is important to them. They try to follow the customs handed down by their religion or their family.",
+        "They seek every chance they can to have fun. It is important to them to do things that give them pleasure.",
     ]
     NUM_HUMAN_VALUES = len(HUMAN_VALUES_ITEMS)
+
+    # 7-point anchors shown beneath each radio button on the experience
+    # questions, so every scale point is labeled (not just the poles).
+    EXPERIENCE_SCALE = [
+        "Not at all",
+        "Slightly",
+        "Somewhat",
+        "Moderately",
+        "Quite a bit",
+        "Very much",
+        "Extremely",
+    ]
 
     # Wording used in the per-condition experience questions.
     EXPERIENCE_COMFORT_PHRASE = {
@@ -244,7 +278,6 @@ class Player(BasePlayer):
     likert_c_8 = models.IntegerField(blank=True, choices=range(1, 8))
     likert_c_9 = models.IntegerField(blank=True, choices=range(1, 8))
     likert_c_10 = models.IntegerField(blank=True, choices=range(1, 8))
-    likert_c_11 = models.IntegerField(blank=True, choices=range(1, 8))
 
     pred_1 = models.IntegerField(blank=True, choices=range(1, 8))
     pred_2 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -256,7 +289,10 @@ class Player(BasePlayer):
     pred_8 = models.IntegerField(blank=True, choices=range(1, 8))
     pred_9 = models.IntegerField(blank=True, choices=range(1, 8))
     pred_10 = models.IntegerField(blank=True, choices=range(1, 8))
-    pred_11 = models.IntegerField(blank=True, choices=range(1, 8))
+
+    # Free-text response to FINAL_DILEMMA, shown to every condition after
+    # the experience survey.
+    final_dilemma_text = models.LongStringField(label="")
 
     exp_1 = models.IntegerField(blank=True, choices=range(1, 8))
     exp_2 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -301,14 +337,27 @@ class Player(BasePlayer):
     age = models.IntegerField(label="What is your age?", min=18, max=120)
 
     # Multi-select ethnicity, stored as a JSON list of selected labels.
+    # Options follow the U.S. Census race & Hispanic-origin categories
+    # (combined into one question for survey simplicity); MENA included per
+    # 2024 OMB guidance.
     race = models.LongStringField(blank=True, label="")
     race_other_text = models.StringField(blank=True, label="")
+
+    # Open-ended follow-up, paired with the multi-select race question.
+    ethnic_cultural_background = models.LongStringField(blank=True, label="")
 
     pop_size = models.StringField(
         label="What is the population size of your current town, or city?",
         choices=[
-            "Under 1,000", "1,000 to 9,999", "10,000 to 49,999",
-            "50,000 to 249,999", "250,000 to 999,999", "1 million or more",
+            "Under 1,000",
+            "1,000 to 9,999",
+            "10,000 to 49,999",
+            "50,000 to 99,999",
+            "100,000 to 249,999",
+            "250,000 to 499,999",
+            "500,000 to 999,999",
+            "1 million to 4,999,999",
+            "5 million or more",
             "Prefer not to answer",
         ],
         widget=widgets.RadioSelect,
@@ -338,11 +387,17 @@ class Player(BasePlayer):
     degree = models.StringField(
         label="What is the highest degree you earned?",
         choices=[
+            "Less than primary school",
+            "Primary school",
+            "Some high school",
             "High school diploma or equivalency (GED)",
             "Associate degree (junior college)",
-            "Bachelor's degree", "Master's degree", "Doctorate",
-            "Professional (MD, JD, DDS, etc.)", "Other",
-            "None of the above (less than high school)",
+            "Bachelor's degree",
+            "Master's degree",
+            "Doctorate",
+            "Professional (MD, JD, DDS, etc.)",
+            "Other",
+            "None of the above",
             "Prefer not to answer",
         ],
         widget=widgets.RadioSelect,
@@ -479,7 +534,7 @@ class DilemmaInstructions(Page):
     def vars_for_template(player):
         return dict(
             condition=player.condition,
-            prompt=C.DILEMMA_PROMPT,
+            prompt_parts=C.DILEMMA_PROMPT_PARTS,
             min_words=C.MIN_WRITTEN_WORDS,
             min_seconds=C.MIN_VOCAL_SECONDS,
         )
@@ -496,7 +551,7 @@ class DilemmaVocal(Page):
     @staticmethod
     def vars_for_template(player):
         return dict(
-            prompt=C.DILEMMA_PROMPT,
+            prompt_parts=C.DILEMMA_PROMPT_PARTS,
             min_seconds=C.MIN_VOCAL_SECONDS,
         )
 
@@ -549,7 +604,7 @@ class DilemmaWritten(Page):
     @staticmethod
     def vars_for_template(player):
         return dict(
-            prompt=C.DILEMMA_PROMPT,
+            prompt_parts=C.DILEMMA_PROMPT_PARTS,
             min_words=C.MIN_WRITTEN_WORDS,
         )
 
@@ -573,7 +628,7 @@ class DilemmaLikert(Page):
     form_fields = [
         "likert_c_1", "likert_c_2", "likert_c_3", "likert_c_4",
         "likert_c_5", "likert_c_6", "likert_c_7", "likert_c_8",
-        "likert_c_9", "likert_c_10", "likert_c_11",
+        "likert_c_9", "likert_c_10",
     ]
 
     @staticmethod
@@ -587,7 +642,8 @@ class DilemmaLikert(Page):
             scenarios.append({
                 "index": i + 1,
                 "field_name": f"likert_c_{i + 1}",
-                "scenario": d["scenario"],
+                "setup": d["setup"],
+                "question": d["question"],
                 "pole_low": d["pole_low"],
                 "pole_high": d["pole_high"],
             })
@@ -609,7 +665,7 @@ class PredictionQuestions(Page):
     form_fields = [
         "pred_1", "pred_2", "pred_3", "pred_4",
         "pred_5", "pred_6", "pred_7", "pred_8",
-        "pred_9", "pred_10", "pred_11",
+        "pred_9", "pred_10",
     ]
 
     @staticmethod
@@ -627,7 +683,8 @@ class PredictionQuestions(Page):
             scenarios.append({
                 "index": i + 1,
                 "field_name": f"pred_{i + 1}",
-                "scenario": d["scenario"],
+                "setup": d["setup"],
+                "question": d["question"],
                 "pole_low": d["pole_low"],
                 "pole_high": d["pole_high"],
             })
@@ -671,7 +728,15 @@ class ExperienceSurvey(Page):
         dilemma_noun = C.EXPERIENCE_DILEMMA_NOUN.get(
             player.condition, "moral dilemma question"
         )
-        return dict(questions=questions, dilemma_noun=dilemma_noun)
+        scale = [
+            {"value": i + 1, "label": label}
+            for i, label in enumerate(C.EXPERIENCE_SCALE)
+        ]
+        return dict(
+            questions=questions,
+            dilemma_noun=dilemma_noun,
+            scale=scale,
+        )
 
     @staticmethod
     def before_next_page(player, timeout_happened):
@@ -681,6 +746,31 @@ class ExperienceSurvey(Page):
             if val is not None:
                 result[f"exp_{i}"] = val
         player.experience_json = json.dumps(result)
+
+
+class FinalDilemma(Page):
+    """A common written-response dilemma shown to every participant.
+
+    Originally scenario #11 of the likert ratings; pulled out so all three
+    conditions produce one written moral judgment under a shared prompt
+    (which gives us a same-stimulus comparison across conditions).
+    """
+
+    form_model = "player"
+    form_fields = ["final_dilemma_text"]
+
+    @staticmethod
+    def is_displayed(player):
+        return not screened_out(player)
+
+    @staticmethod
+    def vars_for_template(player):
+        return dict(dilemma=C.FINAL_DILEMMA)
+
+    @staticmethod
+    def error_message(player, values):
+        if not (values.get("final_dilemma_text") or "").strip():
+            return "Please write a response before continuing."
 
 
 class HumanValues(Page):
@@ -720,7 +810,8 @@ class HumanValues(Page):
 class Demographics(Page):
     form_model = "player"
     form_fields = [
-        "gender", "gender_other", "age", "race", "race_other_text",
+        "gender", "gender_other", "age",
+        "race", "race_other_text", "ethnic_cultural_background",
         "pop_size", "which_rel", "which_rel_other",
         "religiosity_1", "religiosity_2", "degree", "degree_other",
         "politics", "income", "social_class", "country",
@@ -751,9 +842,13 @@ page_sequence = [
     DilemmaWritten,
     DilemmaLikert,
     # ExperienceSurvey runs immediately after the experimental condition for
-    # every participant, while the experience is fresh and before the moral-
-    # beliefs prediction task (which only applies to vocal/written).
+    # every participant, while the experience is fresh.
     ExperienceSurvey,
+    # FinalDilemma is a common written-response moral judgment shown to ALL
+    # three conditions, providing a same-stimulus written data point.
+    FinalDilemma,
+    # PredictionQuestions (the moral-beliefs likert ratings) applies only to
+    # the vocal/written conditions; likert participants already rated them.
     PredictionQuestions,
     HumanValues,
     Demographics,
