@@ -1,0 +1,9 @@
+{# Renders a "Go back" button that uses oTree's built-in back_button() JS
+   (auto-included via the global Page template). Clicking it submits a
+   hidden `back_button` field which oTree handles by decrementing the
+   participant's page index — so the next request serves the previous
+   page rather than being redirected forward. The page class must set
+   `allow_back_button = True` for this to work. #}
+<button type="button" class="btn-back" onclick="back_button()">
+  &larr; Go back
+</button>

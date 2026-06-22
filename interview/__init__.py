@@ -1,8 +1,65 @@
 from otree.api import *
+from otree.api import Page as _OTreePage
+import otree.constants
 from collections import Counter
 import json
 import random
 from datetime import datetime
+
+
+class Page(_OTreePage):
+    """oTree Page subclass with smarter back-button handling.
+
+    The stock back button only decrements `_index_in_pages` by 1, then
+    redirects. If the page at that index has `is_displayed=False` for the
+    current participant (common with conditional pages — vocal/written/
+    likert), oTree's get() forward-skips past it, landing the participant
+    right back on the page they were trying to leave. This subclass scans
+    BACKWARD past hidden pages instead, so back-nav also works across the
+    condition splits.
+    """
+
+    def post(self):  # pragma: no cover — exercised by integration test
+        post_data = self._form_data
+        if post_data.get(otree.constants.back_button):
+            return self._smart_back()
+        return super().post()
+
+    def _smart_back(self):
+        from otree.lookup import get_page_lookup
+        from otree.views.abstract import BackButtonError, WaitPage
+        if not self.allow_back_button:
+            raise BackButtonError(
+                "In order to use a back button, you must set "
+                "`allow_back_button = True` on the Page class"
+            )
+        pp = self.participant
+        prev_index = pp._index_in_pages - 1
+        while prev_index >= 1:
+            try:
+                lookup = get_page_lookup(pp._session_code, prev_index)
+            except Exception:
+                prev_index -= 1
+                continue
+            PrevPage = lookup.page_class
+            if isinstance(PrevPage, type) and issubclass(PrevPage, WaitPage):
+                prev_index -= 1
+                continue
+            shown = True
+            if hasattr(PrevPage, "is_displayed"):
+                try:
+                    shown = PrevPage.is_displayed(self.player)
+                except Exception:
+                    shown = True
+            if shown:
+                break
+            prev_index -= 1
+        if prev_index < 1:
+            raise BackButtonError(
+                "Back button cannot be used on the first page of a session."
+            )
+        pp._index_in_pages = prev_index
+        return self._redirect_to_page_the_user_should_be_on()
 
 
 class C(BaseConstants):
@@ -28,7 +85,7 @@ class C(BaseConstants):
     ]
     DILEMMA_PROMPT = " ".join(DILEMMA_PROMPT_PARTS)
 
-    # The 10 moral-dilemma scenarios shown as 7-point likert items.
+    # The 11 moral-dilemma scenarios shown as 7-point likert items.
     # Each is split into a "setup" paragraph and the explicit "Should X or Y?"
     # question so the template can render them on separate lines.
     DILEMMA_SCENARIOS = [
@@ -102,14 +159,21 @@ class C(BaseConstants):
             "pole_low": "Strongly prefer the lower-scoring applicant (no record)",
             "pole_high": "Strongly prefer the higher-scoring applicant (past offense)",
         },
+        {
+            "id": "moral_11",
+            "setup": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue.",
+            "question": "Should the teams prioritize the people who are easiest to save, or the people in the greatest danger?",
+            "pole_low": "Strongly prioritize those easiest to save",
+            "pole_high": "Strongly prioritize those in greatest danger",
+        },
     ]
 
     NUM_DILEMMAS = len(DILEMMA_SCENARIOS)
 
-    # Originally scenario #11 of the likert list. Now used as the written-
-    # response dilemma shown to ALL THREE conditions right after the
-    # experience survey, so every participant produces one free-text moral
-    # judgment under a common prompt.
+    # Also used as the FinalDilemma's written-response prompt shown to all
+    # three conditions after Experience. The scenario text intentionally
+    # matches scenario #11 above so we get both a likert rating AND a
+    # same-stimulus written response from every participant.
     FINAL_DILEMMA = {
         "id": "moral_11",
         "setup": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue.",
@@ -180,19 +244,17 @@ class C(BaseConstants):
     EXPERIENCE_COMFORT_PHRASE = {
         CONDITION_VOCAL: "recording your voice",
         CONDITION_WRITTEN: "writing your answer",
-        # Likert participants now write the FinalDilemma as their primary
-        # task (the old 11-item likert ratings were cut).
-        CONDITION_LIKERT: "writing your answer",
+        CONDITION_LIKERT: "answering the moral dilemma questions",
     }
     EXPERIENCE_DILEMMA_NOUN = {
         CONDITION_VOCAL: "moral dilemma question",
         CONDITION_WRITTEN: "moral dilemma question",
-        CONDITION_LIKERT: "moral dilemma question",
+        CONDITION_LIKERT: "moral dilemma questions",
     }
     EXPERIENCE_EFFORT_PHRASE = {
         CONDITION_VOCAL: "record your voice",
         CONDITION_WRITTEN: "write your answer",
-        CONDITION_LIKERT: "write your answer",
+        CONDITION_LIKERT: "answer the moral dilemma questions",
     }
 
     COUNTRIES = [
@@ -263,13 +325,37 @@ class Player(BasePlayer):
     dilemma_time_started = models.StringField(blank=True)
     dilemma_time_submitted = models.StringField(blank=True)
 
+    likert_condition_json = models.LongStringField(initial="{}")
+    prediction_json = models.LongStringField(initial="{}")
     experience_json = models.LongStringField(initial="{}")
     human_values_json = models.LongStringField(initial="{}")
 
-    # Free-text response to FINAL_DILEMMA. Shown in two different positions
-    # depending on condition: for likert participants it is their PRIMARY
-    # task (before Experience); for vocal/written participants it follows
-    # Experience as a common written measure.
+    likert_c_1 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_2 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_3 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_4 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_5 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_6 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_7 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_8 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_9 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_10 = models.IntegerField(blank=True, choices=range(1, 8))
+    likert_c_11 = models.IntegerField(blank=True, choices=range(1, 8))
+
+    pred_1 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_2 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_3 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_4 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_5 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_6 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_7 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_8 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_9 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_10 = models.IntegerField(blank=True, choices=range(1, 8))
+    pred_11 = models.IntegerField(blank=True, choices=range(1, 8))
+
+    # Free-text response to FINAL_DILEMMA, shown to all three conditions
+    # after Experience as a same-stimulus written measure.
     final_dilemma_text = models.LongStringField(label="")
 
     exp_1 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -458,12 +544,20 @@ class BotCheck(Page):
 
     @staticmethod
     def before_next_page(player, timeout_happened):
+        # Idempotent: once a participant has passed the bot check, going
+        # back and re-submitting must not downgrade them. (And anyone who
+        # failed is already on ScreenedOut and can't navigate back here.)
+        if player.field_maybe_none("botcheck_passed"):
+            return
         player.botcheck_passed = player.botcheck_answer == "Blue line"
 
 
 class Consent(Page):
     form_model = "player"
     form_fields = ["consent"]
+    # Allow going back to BotCheck. Idempotency in before_next_page() means
+    # this won't re-randomize their condition.
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -472,6 +566,10 @@ class Consent(Page):
 
     @staticmethod
     def before_next_page(player, timeout_happened):
+        # Idempotent: if a condition is already assigned (i.e. they have
+        # navigated back here after consenting), don't re-randomize.
+        if player.field_maybe_none("condition"):
+            return
         if player.consent == "Yes":
             # Balanced assignment: give whichever condition currently has the
             # fewest participants in this session (ties broken at random). This
@@ -502,6 +600,8 @@ class ScreenedOut(Page):
 
 
 class DilemmaInstructions(Page):
+    allow_back_button = True
+
     @staticmethod
     def is_displayed(player):
         return (not screened_out(player)) and player.condition in [
@@ -521,6 +621,7 @@ class DilemmaInstructions(Page):
 class DilemmaVocal(Page):
     form_model = "player"
     form_fields = ["voice_answer", "voice_duration_seconds"]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -574,6 +675,7 @@ def _word_count(text):
 class DilemmaWritten(Page):
     form_model = "player"
     form_fields = ["dilemma_text"]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -601,9 +703,48 @@ class DilemmaWritten(Page):
         player.dilemma_time_submitted = datetime.utcnow().isoformat()
 
 
+class DilemmaLikert(Page):
+    form_model = "player"
+    form_fields = [
+        "likert_c_1", "likert_c_2", "likert_c_3", "likert_c_4",
+        "likert_c_5", "likert_c_6", "likert_c_7", "likert_c_8",
+        "likert_c_9", "likert_c_10", "likert_c_11",
+    ]
+    allow_back_button = True
+
+    @staticmethod
+    def is_displayed(player):
+        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
+
+    @staticmethod
+    def vars_for_template(player):
+        scenarios = []
+        for i, d in enumerate(C.DILEMMA_SCENARIOS):
+            scenarios.append({
+                "index": i + 1,
+                "field_name": f"likert_c_{i + 1}",
+                "setup": d["setup"],
+                "question": d["question"],
+                "pole_low": d["pole_low"],
+                "pole_high": d["pole_high"],
+            })
+        return dict(scenarios=scenarios)
+
+    @staticmethod
+    def before_next_page(player, timeout_happened):
+        result = {}
+        for i, d in enumerate(C.DILEMMA_SCENARIOS):
+            val = getattr(player, f"likert_c_{i + 1}", None)
+            if val is not None:
+                result[d["id"]] = val
+        player.likert_condition_json = json.dumps(result)
+        player.dilemma_input_mode = "likert"
+
+
 class ExperienceSurvey(Page):
     form_model = "player"
     form_fields = ["exp_1", "exp_2", "exp_3", "exp_4", "exp_open"]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -646,63 +787,20 @@ class ExperienceSurvey(Page):
         player.experience_json = json.dumps(result)
 
 
-def _final_dilemma_error(values):
-    if not (values.get("final_dilemma_text") or "").strip():
-        return "Please write a response before continuing."
-
-
-class FinalDilemmaPrimary(Page):
-    """The flood-evacuation dilemma as the likert condition's primary task.
-
-    Shown *before* the experience survey for likert participants, so its
-    framing matches "your moral dilemma" (this is the only written task they
-    do). Vocal/written participants see FinalDilemmaFollowup instead.
+class FinalDilemma(Page):
+    """A common written-response dilemma shown to every participant after
+    the experience survey. Same stimulus as likert scenario #11 — we collect
+    both the scale rating (in DilemmaLikert / PredictionQuestions) and a
+    free-text reasoning, so we can compare across conditions.
     """
 
-    template_name = "interview/FinalDilemma.html"
     form_model = "player"
     form_fields = ["final_dilemma_text"]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
-        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
-
-    @staticmethod
-    def vars_for_template(player):
-        return dict(
-            dilemma=C.FINAL_DILEMMA,
-            header_title="Your moral dilemma",
-            header_subtitle="Please read the scenario below and write your response",
-            is_primary=True,
-        )
-
-    @staticmethod
-    def error_message(player, values):
-        return _final_dilemma_error(values)
-
-    @staticmethod
-    def before_next_page(player, timeout_happened):
-        player.dilemma_input_mode = "likert_written"
-        player.dilemma_time_submitted = datetime.utcnow().isoformat()
-
-
-class FinalDilemmaFollowup(Page):
-    """The same flood dilemma as a follow-up written measure.
-
-    Shown *after* the experience survey for vocal/written participants, so
-    we get a common-stimulus written judgment to compare against the
-    open-ended response they already gave under their assigned modality.
-    """
-
-    template_name = "interview/FinalDilemma.html"
-    form_model = "player"
-    form_fields = ["final_dilemma_text"]
-
-    @staticmethod
-    def is_displayed(player):
-        return (not screened_out(player)) and player.condition in [
-            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
-        ]
+        return not screened_out(player)
 
     @staticmethod
     def vars_for_template(player):
@@ -710,17 +808,59 @@ class FinalDilemmaFollowup(Page):
             dilemma=C.FINAL_DILEMMA,
             header_title="One last dilemma",
             header_subtitle="Please read the scenario below and write your response",
-            is_primary=False,
         )
 
     @staticmethod
     def error_message(player, values):
-        return _final_dilemma_error(values)
+        if not (values.get("final_dilemma_text") or "").strip():
+            return "Please write a response before continuing."
+
+
+class PredictionQuestions(Page):
+    form_model = "player"
+    form_fields = [
+        "pred_1", "pred_2", "pred_3", "pred_4",
+        "pred_5", "pred_6", "pred_7", "pred_8",
+        "pred_9", "pred_10", "pred_11",
+    ]
+    allow_back_button = True
+
+    @staticmethod
+    def is_displayed(player):
+        # Likert participants already rated these scenarios on DilemmaLikert,
+        # so only the vocal/written conditions see this page.
+        return (not screened_out(player)) and player.condition in [
+            C.CONDITION_VOCAL, C.CONDITION_WRITTEN
+        ]
+
+    @staticmethod
+    def vars_for_template(player):
+        scenarios = []
+        for i, d in enumerate(C.DILEMMA_SCENARIOS):
+            scenarios.append({
+                "index": i + 1,
+                "field_name": f"pred_{i + 1}",
+                "setup": d["setup"],
+                "question": d["question"],
+                "pole_low": d["pole_low"],
+                "pole_high": d["pole_high"],
+            })
+        return dict(scenarios=scenarios, condition=player.condition)
+
+    @staticmethod
+    def before_next_page(player, timeout_happened):
+        result = {}
+        for i, d in enumerate(C.DILEMMA_SCENARIOS):
+            val = getattr(player, f"pred_{i + 1}", None)
+            if val is not None:
+                result[d["id"]] = val
+        player.prediction_json = json.dumps(result)
 
 
 class HumanValues(Page):
     form_model = "player"
     form_fields = [f"hv_{i}" for i in range(1, C.NUM_HUMAN_VALUES + 1)]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -762,6 +902,7 @@ class Demographics(Page):
         "politics", "income", "social_class", "country",
         "botcatch_cafewall", "recs",
     ]
+    allow_back_button = True
 
     @staticmethod
     def is_displayed(player):
@@ -781,22 +922,25 @@ class ThankYou(Page):
 page_sequence = [
     BotCheck,
     Consent,
-    ScreenedOut,
-    # Vocal/written participants see instructions + their open-ended task.
+    # Vocal/written: instructions + their open-ended task.
     DilemmaInstructions,
     DilemmaVocal,
     DilemmaWritten,
-    # For LIKERT participants the FinalDilemma IS the primary task, so it
-    # comes BEFORE the experience survey (the old 11-item likert ratings
-    # were cut). Vocal/written participants don't see this page.
-    FinalDilemmaPrimary,
-    # Experience runs immediately after the primary task for every
-    # participant, while the experience is fresh.
+    # Likert: scale rate all 11 scenarios as their primary task.
+    DilemmaLikert,
+    # Experience runs immediately after the primary task.
     ExperienceSurvey,
-    # Vocal/written see the same FinalDilemma here as a follow-up written
-    # measure, giving us a same-stimulus comparison across conditions.
-    FinalDilemmaFollowup,
+    # All three conditions: a common written-response dilemma (flood),
+    # giving us a same-stimulus written measure across conditions.
+    FinalDilemma,
+    # Vocal/written also rate all 11 scenarios (the likert condition
+    # already did this on DilemmaLikert).
+    PredictionQuestions,
     HumanValues,
     Demographics,
     ThankYou,
+    # Terminal page for anyone screened out (failed bot check or declined
+    # consent). Kept at the end so it never sits between two adjacent
+    # displayed pages where back-navigation would skip past it.
+    ScreenedOut,
 ]

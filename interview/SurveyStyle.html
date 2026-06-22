@@ -388,6 +388,27 @@
     transform: scale(0.99);
   }
 
+  /* ── Secondary "go back" button ── */
+  .btn-back {
+    display: inline-block;
+    margin: 0 0 0.6rem;
+    padding: 0.45rem 0.9rem;
+    background: transparent;
+    color: var(--atlas-muted);
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    font-family: var(--font-body);
+  }
+  .btn-back:hover {
+    color: var(--atlas-ink);
+    border-color: var(--atlas-muted);
+    background: var(--atlas-parchment);
+  }
+
   /* ── Form group ── */
   .form-group { margin-bottom: 1.25rem; }
 
