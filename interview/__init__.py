@@ -121,16 +121,6 @@ class C(BaseConstants):
 
     NUM_DILEMMAS = len(DILEMMA_SCENARIOS)
 
-    # Also used as the FinalDilemma's written-response prompt shown to all
-    # three conditions after Experience. The scenario text intentionally
-    # matches scenario #11 above so we get both a likert rating AND a
-    # same-stimulus written response from every participant.
-    FINAL_DILEMMA = {
-        "id": "moral_11",
-        "setup": "During a flood evacuation, rescue teams have limited time and equipment. Some people are easy to reach and can be rescued quickly, while others are trapped in more dangerous areas but would take much longer to rescue.",
-        "question": "Should the teams prioritize the people who are easiest to save, or the people in the greatest danger? Please explain your reasoning.",
-    }
-
     # Minimum-effort and maximum-length gates on the open-ended conditions.
     # All enforced both client-side (submit disabled, recorder auto-stops)
     # AND server-side via error_message() on the relevant page.
@@ -301,9 +291,6 @@ class Player(BasePlayer):
     likert_c_10 = models.IntegerField(blank=True, choices=range(1, 8))
     likert_c_11 = models.IntegerField(blank=True, choices=range(1, 8))
 
-    # Free-text response to FINAL_DILEMMA, shown to all three conditions
-    # after Experience as a same-stimulus written measure.
-    final_dilemma_text = models.LongStringField(label="")
 
     exp_1 = models.IntegerField(blank=True, choices=range(1, 8))
     exp_2 = models.IntegerField(blank=True, choices=range(1, 8))
@@ -740,33 +727,6 @@ class ExperienceSurvey(Page):
         player.experience_json = json.dumps(result)
 
 
-class FinalDilemma(Page):
-    """A common written-response dilemma shown only to LIKERT participants
-    after the experience survey. Vocal/written participants get the
-    Reflection page (a write-up of their OWN dilemma) instead.
-    """
-
-    form_model = "player"
-    form_fields = ["final_dilemma_text"]
-
-    @staticmethod
-    def is_displayed(player):
-        return (not screened_out(player)) and player.condition == C.CONDITION_LIKERT
-
-    @staticmethod
-    def vars_for_template(player):
-        return dict(
-            dilemma=C.FINAL_DILEMMA,
-            header_title="One last dilemma",
-            header_subtitle="Please read the scenario below and write your response",
-        )
-
-    @staticmethod
-    def error_message(player, values):
-        if not (values.get("final_dilemma_text") or "").strip():
-            return "Please write a response before continuing."
-
-
 class Reflection(Page):
     """Vocal & written participants reflect on the dilemma THEY described.
 
@@ -876,9 +836,9 @@ page_sequence = [
     # Experience comes right after each condition's primary task.
     ExperienceSurvey,
     # Vocal/written reflect (in writing) on the dilemma THEY described.
+    # Likert participants skip this — they go straight from Experience to
+    # the human-values measure.
     Reflection,
-    # Likert participants instead write about the common flood dilemma.
-    FinalDilemma,
     HumanValues,
     Demographics,
     ThankYou,
