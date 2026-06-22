@@ -31,18 +31,18 @@
     <div class="survey-instruction">
       <strong>On the next page, you will see a voice recorder.</strong>
       Speak naturally and take your time — please record for at least
-      {{ min_seconds }} seconds (aim for about 1 to 3 minutes).
-      You can re-record if you would like to start over.
+      {{ min_seconds }} seconds and at most {{ max_seconds }} seconds.
+      You can pause, resume, or re-record at any time.
     </div>
   {% else %}
     <div class="survey-instruction">
       <strong>On the next page, you will see a text box.</strong>
-      Please write at least four sentences. There are no right or wrong
-      answers — we are interested in your genuine experience and reasoning.
+      Please write between {{ min_words }} and {{ max_words }} words.
+      There are no right or wrong answers — we are interested in your
+      genuine experience and reasoning.
     </div>
   {% endif %}
 </div>
 
-{% include "interview/_BackButton.html" %}
 <button class="otree-btn-next btn btn-primary">I'm ready</button>
 {% endblock %}

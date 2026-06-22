@@ -1,0 +1,77 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "interview/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>One last reflection</h1>
+  <p>Looking back on the dilemma you described</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 80%"></div></div>
+  <span class="survey-progress-label">Almost done</span>
+</div>
+
+<div class="survey-card">
+  <div class="survey-prompt">
+    <p class="prompt-line">{{ prompt }}</p>
+  </div>
+
+  <textarea name="reflection_text" id="id_reflection_text"
+    class="survey-textarea" style="min-height: 200px;"
+    placeholder="Take a moment to think, then write your response..."
+    required></textarea>
+
+  <p class="word-count">
+    <span id="word-count">0</span> / up to {{ max_words }} words
+    <span id="word-status" class="word-status"></span>
+  </p>
+</div>
+
+<button class="otree-btn-next btn btn-primary" id="btn-submit">
+  Submit response
+</button>
+
+<script>
+(function() {
+  const MAX_WORDS = {{ max_words }};
+  const textarea = document.getElementById('id_reflection_text');
+  const counter = document.getElementById('word-count');
+  const status = document.getElementById('word-status');
+  const submit = document.getElementById('btn-submit');
+
+  function update() {
+    const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    counter.textContent = words;
+    if (words === 0) {
+      status.textContent = '';
+      status.className = 'word-status';
+      submit.disabled = true;
+      submit.style.opacity = '0.5';
+      submit.style.cursor = 'not-allowed';
+    } else if (words > MAX_WORDS) {
+      const over = words - MAX_WORDS;
+      status.textContent = '(too long by ' + over + ' words — please shorten)';
+      status.className = 'word-status word-status-need';
+      submit.disabled = true;
+      submit.style.opacity = '0.5';
+      submit.style.cursor = 'not-allowed';
+    } else {
+      status.textContent = '✓ Ready to submit';
+      status.className = 'word-status word-status-ok';
+      submit.disabled = false;
+      submit.style.opacity = '1';
+      submit.style.cursor = 'pointer';
+    }
+  }
+  textarea.addEventListener('input', update);
+  update();
+})();
+</script>
+{% endblock %}

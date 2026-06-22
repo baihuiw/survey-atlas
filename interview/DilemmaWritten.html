@@ -36,12 +36,11 @@
     required></textarea>
 
   <p class="word-count">
-    <span id="word-count">0</span> / {{ min_words }} words
+    <span id="word-count">0</span> / {{ min_words }}–{{ max_words }} words
     <span id="word-status" class="word-status"></span>
   </p>
 </div>
 
-{% include "interview/_BackButton.html" %}
 <button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
   style="opacity: 0.5; cursor: not-allowed;">
   Submit response
@@ -50,6 +49,7 @@
 <script>
 (function() {
   const MIN_WORDS = {{ min_words }};
+  const MAX_WORDS = {{ max_words }};
   const textarea = document.getElementById('id_dilemma_text');
   const counter = document.getElementById('word-count');
   const status = document.getElementById('word-status');
@@ -58,19 +58,26 @@
   function update() {
     const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
     counter.textContent = words;
-    if (words >= MIN_WORDS) {
-      status.textContent = '✓ Ready to submit';
-      status.className = 'word-status word-status-ok';
-      submit.disabled = false;
-      submit.style.opacity = '1';
-      submit.style.cursor = 'pointer';
-    } else {
+    if (words < MIN_WORDS) {
       const left = MIN_WORDS - words;
       status.textContent = '(' + left + ' more to go)';
       status.className = 'word-status word-status-need';
       submit.disabled = true;
       submit.style.opacity = '0.5';
       submit.style.cursor = 'not-allowed';
+    } else if (words > MAX_WORDS) {
+      const over = words - MAX_WORDS;
+      status.textContent = '(too long by ' + over + ' words — please shorten)';
+      status.className = 'word-status word-status-need';
+      submit.disabled = true;
+      submit.style.opacity = '0.5';
+      submit.style.cursor = 'not-allowed';
+    } else {
+      status.textContent = '✓ Ready to submit';
+      status.className = 'word-status word-status-ok';
+      submit.disabled = false;
+      submit.style.opacity = '1';
+      submit.style.cursor = 'pointer';
     }
   }
   textarea.addEventListener('input', update);

@@ -28,9 +28,9 @@
   <div class="survey-instruction">
     <strong>Press the button below to start recording.</strong>
     Speak naturally, as if you were telling a friend about this experience.
-    Please record for at least {{ min_seconds }} seconds (aim for about 1 to 3
-    minutes). You can pause and resume at any time, or re-record from
-    scratch.
+    Please record for at least {{ min_seconds }} seconds and at most
+    {{ max_seconds }} seconds — recording stops automatically at the maximum.
+    You can pause and resume at any time, or re-record from scratch.
   </div>
 
   <div class="recorder-box" id="recorder-box">
@@ -50,7 +50,7 @@
         &nbsp;<span id="rec-status-text">Recording...</span>
       </p>
       <p class="rec-min" id="rec-min">
-        Minimum: {{ min_seconds }} seconds
+        {{ min_seconds }}s minimum · {{ max_seconds }}s maximum
         <span class="rec-min-status rec-min-need" id="rec-min-status">
           ({{ min_seconds }}s to go)
         </span>
@@ -91,7 +91,6 @@
   {{ form.voice_duration_seconds }}
 </div>
 
-{% include "interview/_BackButton.html" %}
 <button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
   style="opacity: 0.5; cursor: not-allowed;">
   Submit recording
@@ -100,6 +99,7 @@
 <script>
 (function() {
   const MIN_SECONDS = {{ min_seconds }};
+  const MAX_SECONDS = {{ max_seconds }};
 
   const $ = id => document.getElementById(id);
   const btnStart = $('btn-start'); const btnPause = $('btn-pause');
@@ -157,8 +157,16 @@
   function updateTimer() {
     const elapsed = elapsedSec();
     timerEl.textContent = fmt(elapsed);
+    if (elapsed >= MAX_SECONDS) {
+      // Auto-stop at the maximum allowed duration.
+      minStatus.textContent = '✓ maximum reached — saving recording';
+      minStatus.className = 'rec-min-status rec-min-ok';
+      stopRecording();
+      return;
+    }
     if (elapsed >= MIN_SECONDS) {
-      minStatus.textContent = '✓ minimum reached';
+      const remaining = Math.floor(MAX_SECONDS - elapsed);
+      minStatus.textContent = '✓ minimum reached (' + remaining + 's remaining)';
       minStatus.className = 'rec-min-status rec-min-ok';
     } else {
       const left = Math.ceil(MIN_SECONDS - elapsed);
