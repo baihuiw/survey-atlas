@@ -34,10 +34,11 @@
   <div class="likert-scale">
     <span class="pole-label left">{{ s.pole_low }}</span>
     <div class="likert-options">
-      {% for val in "1234567" %}
+      {% for label in s.scale_labels %}
       <label>
-        <input type="radio" name="likert_c_{{ s.index }}" value="{{ val }}" required>
-        <span class="scale-num">{{ val }}</span>
+        <input type="radio" name="likert_c_{{ s.index }}" value="{{ forloop.counter }}" required>
+        <span class="scale-num">{{ forloop.counter }}</span>
+        <span class="scale-vertical-label">{{ label }}</span>
       </label>
       {% endfor %}
     </div>
