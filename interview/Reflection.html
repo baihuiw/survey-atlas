@@ -71,6 +71,18 @@
     }
   }
   textarea.addEventListener('input', update);
+  // Discourage LLM-pasted answers: block paste and drop on the textarea.
+  function flash(msg) {
+    status.textContent = msg;
+    status.className = 'word-status word-status-need';
+    setTimeout(update, 2500);
+  }
+  ['paste', 'drop'].forEach(function(evt) {
+    textarea.addEventListener(evt, function(e) {
+      e.preventDefault();
+      flash('Pasting is disabled — please type your own response.');
+    });
+  });
   update();
 })();
 </script>

@@ -28,9 +28,8 @@
   <div class="survey-instruction">
     <strong>Press the button below to start recording.</strong>
     Speak naturally, as if you were telling a friend about this experience.
-    Please record for at least {{ min_seconds }} seconds and at most
-    {{ max_seconds }} seconds — recording stops automatically at the maximum.
-    You can pause and resume at any time, or re-record from scratch.
+    Aim for about 1 minute. You can pause and resume at any time, or
+    re-record from scratch.
   </div>
 
   <div class="recorder-box" id="recorder-box">
@@ -50,9 +49,8 @@
         &nbsp;<span id="rec-status-text">Recording...</span>
       </p>
       <p class="rec-min" id="rec-min">
-        {{ min_seconds }}s minimum · {{ max_seconds }}s maximum
         <span class="rec-min-status rec-min-need" id="rec-min-status">
-          ({{ min_seconds }}s to go)
+          keep going…
         </span>
       </p>
       <div class="recorder-controls">
@@ -89,6 +87,7 @@
 <div style="display:none;">
   {{ form.voice_answer }}
   {{ form.voice_duration_seconds }}
+  {{ form.voice_mime }}
 </div>
 
 <button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
@@ -101,6 +100,34 @@
   const MIN_SECONDS = {{ min_seconds }};
   const MAX_SECONDS = {{ max_seconds }};
 
+  // Pick a MIME type the browser can both RECORD and PLAY BACK. iOS Safari
+  // can record webm/opus on some versions but cannot decode the resulting
+  // <audio> playback — preferring audio/mp4 first means iOS users get an
+  // m4a/aac file they can preview. Desktop Chrome/Firefox don't support
+  // recording audio/mp4 so they fall through to webm/opus, which they do
+  // play back fine. Whisper accepts both formats for transcription.
+  const REC_MIME = (function() {
+    const mr = window.MediaRecorder;
+    if (!mr || !mr.isTypeSupported) return '';
+    const candidates = [
+      'audio/mp4',
+      'audio/mp4;codecs=mp4a.40.2',
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/ogg;codecs=opus',
+    ];
+    for (const mt of candidates) {
+      try { if (mr.isTypeSupported(mt)) return mt; } catch (e) {}
+    }
+    return '';
+  })();
+  function recExt(mime) {
+    if (!mime) return 'webm';
+    if (mime.indexOf('mp4') !== -1) return 'm4a';
+    if (mime.indexOf('ogg') !== -1) return 'ogg';
+    return 'webm';
+  }
+
   const $ = id => document.getElementById(id);
   const btnStart = $('btn-start'); const btnPause = $('btn-pause');
   const btnResume = $('btn-resume'); const btnStop = $('btn-stop');
@@ -111,6 +138,7 @@
   const timerEl = $('timer'); const playback = $('playback');
   const voiceInput = $('id_voice_answer');
   const durInput = $('id_voice_duration_seconds');
+  const mimeInput = $('id_voice_mime');
   const minStatus = $('rec-min-status'); const doneDur = $('done-duration');
   const recError = $('rec-error');
   const statusText = $('rec-status-text'); const pulse = $('rec-pulse');
@@ -158,19 +186,15 @@
     const elapsed = elapsedSec();
     timerEl.textContent = fmt(elapsed);
     if (elapsed >= MAX_SECONDS) {
-      // Auto-stop at the maximum allowed duration.
-      minStatus.textContent = '✓ maximum reached — saving recording';
-      minStatus.className = 'rec-min-status rec-min-ok';
+      // Silent auto-stop at the maximum allowed duration.
       stopRecording();
       return;
     }
     if (elapsed >= MIN_SECONDS) {
-      const remaining = Math.floor(MAX_SECONDS - elapsed);
-      minStatus.textContent = '✓ minimum reached (' + remaining + 's remaining)';
+      minStatus.textContent = '✓ you can stop whenever you are ready';
       minStatus.className = 'rec-min-status rec-min-ok';
     } else {
-      const left = Math.ceil(MIN_SECONDS - elapsed);
-      minStatus.textContent = '(' + left + 's to go)';
+      minStatus.textContent = 'keep going…';
       minStatus.className = 'rec-min-status rec-min-need';
     }
   }
@@ -195,7 +219,8 @@
     segmentStart = null;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder = new MediaRecorder(stream, REC_MIME ? { mimeType: REC_MIME } : undefined);
+      const recMime = (mediaRecorder.mimeType || REC_MIME || 'audio/webm').split(';')[0];
       mediaRecorder.ondataavailable = e => {
         if (e.data.size > 0) audioChunks.push(e.data);
       };
@@ -209,7 +234,8 @@
         const elapsed = totalRecordedMs / 1000;
         if (durInput) durInput.value = elapsed.toFixed(1);
 
-        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+        const blob = new Blob(audioChunks, { type: recMime });
+        if (mimeInput) mimeInput.value = recMime;
 
         if (elapsed < MIN_SECONDS) {
           recError.textContent =

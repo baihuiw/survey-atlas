@@ -26,7 +26,7 @@
   </div>
 
   <div class="survey-instruction">
-    <strong>Please write at least four sentences.</strong>
+    <strong>Please write about 5–8 sentences.</strong>
     There are no right or wrong answers — we are interested in your
     genuine experience and reasoning.
   </div>
@@ -36,7 +36,7 @@
     required></textarea>
 
   <p class="word-count">
-    <span id="word-count">0</span> / {{ min_words }}–{{ max_words }} words
+    <span id="word-count">0</span> words
     <span id="word-status" class="word-status"></span>
   </p>
 </div>
@@ -59,15 +59,13 @@
     const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
     counter.textContent = words;
     if (words < MIN_WORDS) {
-      const left = MIN_WORDS - words;
-      status.textContent = '(' + left + ' more to go)';
+      status.textContent = '(keep going…)';
       status.className = 'word-status word-status-need';
       submit.disabled = true;
       submit.style.opacity = '0.5';
       submit.style.cursor = 'not-allowed';
     } else if (words > MAX_WORDS) {
-      const over = words - MAX_WORDS;
-      status.textContent = '(too long by ' + over + ' words — please shorten)';
+      status.textContent = '(please shorten your response)';
       status.className = 'word-status word-status-need';
       submit.disabled = true;
       submit.style.opacity = '0.5';
@@ -81,6 +79,21 @@
     }
   }
   textarea.addEventListener('input', update);
+  // Discourage LLM-pasted answers: block paste and drop on the textarea.
+  // Not a security mechanism — easy to bypass with browser devtools — but
+  // it stops the common case where a participant copy-pastes a chatbot
+  // reply, and shows an explanation if they try.
+  function flash(msg) {
+    status.textContent = msg;
+    status.className = 'word-status word-status-need';
+    setTimeout(update, 2500);
+  }
+  ['paste', 'drop'].forEach(function(evt) {
+    textarea.addEventListener(evt, function(e) {
+      e.preventDefault();
+      flash('Pasting is disabled — please type your own response.');
+    });
+  });
   update();
 })();
 </script>

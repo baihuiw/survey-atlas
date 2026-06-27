@@ -57,14 +57,39 @@ if locale.getpreferredencoding(False).lower() not in ("utf-8", "utf8"):
 CSV_FIELD_SIZE_BYTES = 200_000_000  # base64 audio can be huge
 pd.set_option("display.width", 200)
 
-VOCAL_COL = "interview.1.player.condition"
-AUDIO_COL = "interview.1.player.audio_json"
-DURATION_COL = "interview.1.player.voice_duration_seconds"
-PCODE_COL = "participant.code"
 OUTPUT_COL = "vocal_transcription"
 LANG_COL = "vocal_language"  # language Whisper detected for the recording
 
 WHISPER_FILE_LIMIT_BYTES = 25 * 1024 * 1024
+
+# Two oTree export formats we can read:
+# ──────────────────────────────────────────────────────────────────────
+# 1. "all-apps wide" CSV (every column from every page; audio JSON-wrapped
+#    in `interview.1.player.audio_json`). This is what /api/export_wide
+#    delivers and what most analyses start from.
+ALL_APPS_FMT = "all_apps"
+ALL_APPS_COND = "interview.1.player.condition"
+ALL_APPS_AUDIO = "interview.1.player.audio_json"
+ALL_APPS_DURATION = "interview.1.player.voice_duration_seconds"
+ALL_APPS_PCODE = "participant.code"
+
+# 2. Custom audio export (the `custom_export` function defined in
+#    interview/__init__.py). One row per audio entry, flat columns:
+#    session_code, participant_code, condition, mime_type, base64_data.
+#    There is no per-row duration in this format.
+CUSTOM_FMT = "custom_audio"
+CUSTOM_COND = "condition"
+CUSTOM_PCODE = "participant_code"
+CUSTOM_MIME = "mime_type"
+CUSTOM_B64 = "base64_data"
+
+
+def _detect_format(df) -> str:
+    if ALL_APPS_COND in df.columns:
+        return ALL_APPS_FMT
+    if CUSTOM_B64 in df.columns and CUSTOM_PCODE in df.columns:
+        return CUSTOM_FMT
+    return ""
 
 
 def _transcribe_bytes(audio_bytes: bytes, mime: str, model: str, language: str | None) -> tuple[str, str]:
@@ -108,9 +133,22 @@ def _transcribe_bytes(audio_bytes: bytes, mime: str, model: str, language: str |
     return text, detected
 
 
-def _extract_audio(row: pd.Series) -> tuple[bytes | None, str]:
-    """Return (audio_bytes, mime_type) for a vocal row, or (None, '')."""
-    raw = row.get(AUDIO_COL, "") or "[]"
+def _extract_audio(row, fmt: str) -> tuple[bytes | None, str]:
+    """Return (audio_bytes, mime_type) for a vocal row, or (None, '').
+
+    Works on both the all-apps export (audio JSON-wrapped in audio_json)
+    and the custom audio export (direct base64_data + mime_type columns).
+    """
+    if fmt == CUSTOM_FMT:
+        b64 = (row.get(CUSTOM_B64) or "").strip()
+        if not b64:
+            return None, ""
+        try:
+            return base64.b64decode(b64), (row.get(CUSTOM_MIME) or "audio/webm")
+        except Exception:
+            return None, ""
+    # all-apps format: audio is JSON-wrapped
+    raw = row.get(ALL_APPS_AUDIO, "") or "[]"
     try:
         entries = json.loads(raw)
     except Exception:
@@ -125,6 +163,19 @@ def _extract_audio(row: pd.Series) -> tuple[bytes | None, str]:
         return base64.b64decode(b64), entry.get("mime_type", "audio/webm")
     except Exception:
         return None, ""
+
+
+def _estimate_duration_seconds(audio_bytes: bytes, fallback: float = 0) -> float:
+    """Rough duration estimate from audio byte size.
+
+    Browser WebM/Opus typically lands around 10-15 KB per second of speech.
+    We use 12 KB/s as a middle-of-the-road estimate. Only used when no
+    explicit voice_duration_seconds column is present (e.g. the custom
+    audio export). Off by 20-30% in either direction is fine for budgeting.
+    """
+    if not audio_bytes:
+        return fallback
+    return len(audio_bytes) / 12_000.0
 
 
 def main() -> int:
@@ -171,40 +222,44 @@ def main() -> int:
     n_total = len(df)
     print(f"Loaded {n_total} rows from {args.input}")
 
+    fmt = _detect_format(df)
+    if not fmt:
+        print(
+            "Could not recognize the input CSV format. Expected either\n"
+            "  • the all-apps wide export (has 'interview.1.player.condition'), or\n"
+            "  • the custom audio export (has 'participant_code' + 'base64_data').",
+            file=sys.stderr,
+        )
+        return 3
+    pcode_col = ALL_APPS_PCODE if fmt == ALL_APPS_FMT else CUSTOM_PCODE
+    cond_col = ALL_APPS_COND if fmt == ALL_APPS_FMT else CUSTOM_COND
+    print(f"Detected format: {fmt}  (vocal column: {cond_col!r}, id column: {pcode_col!r})")
+
     # Existing transcriptions (resume mode)
     existing: dict[str, str] = {}
-    if args.output.exists():
-        old = pd.read_csv(args.output, dtype=str, keep_default_na=False)
-        if OUTPUT_COL in old.columns and PCODE_COL in old.columns:
-            for _, r in old.iterrows():
-                t = (r.get(OUTPUT_COL) or "").strip()
-                pcode = r.get(PCODE_COL, "")
-                if pcode and t and not t.startswith("[error"):
-                    existing[pcode] = t
-            print(f"Resume: found {len(existing)} already-transcribed participants in {args.output}")
-
-    if VOCAL_COL not in df.columns:
-        print(f"Could not find column {VOCAL_COL!r} in input — is this an oTree 'all apps' export?", file=sys.stderr)
-        return 3
-
-    df[OUTPUT_COL] = ""
-    df[LANG_COL] = ""
-    # Bring forward already-detected languages from a previous run.
     existing_lang: dict[str, str] = {}
     if args.output.exists():
         old = pd.read_csv(args.output, dtype=str, keep_default_na=False)
-        if LANG_COL in old.columns and PCODE_COL in old.columns:
+        if OUTPUT_COL in old.columns and pcode_col in old.columns:
             for _, r in old.iterrows():
-                pcode = r.get(PCODE_COL, "")
-                lang = (r.get(LANG_COL) or "").strip()
-                if pcode and lang:
-                    existing_lang[pcode] = lang
+                t = (r.get(OUTPUT_COL) or "").strip()
+                pcode = r.get(pcode_col, "")
+                if pcode and t and not t.startswith("[error"):
+                    existing[pcode] = t
+                if LANG_COL in old.columns:
+                    lang = (r.get(LANG_COL) or "").strip()
+                    if pcode and lang:
+                        existing_lang[pcode] = lang
+            print(f"Resume: found {len(existing)} already-transcribed rows in {args.output}")
+
+    df[OUTPUT_COL] = ""
+    df[LANG_COL] = ""
 
     todo: list[int] = []
     for idx, row in df.iterrows():
-        if row.get(VOCAL_COL) != "vocal":
+        if row.get(cond_col) != "vocal":
             continue
-        pcode = row.get(PCODE_COL, "")
+        pcode = row.get(pcode_col, "")
         if pcode in existing:
             df.at[idx, OUTPUT_COL] = existing[pcode]
             if pcode in existing_lang:
@@ -212,32 +267,53 @@ def main() -> int:
             continue
         todo.append(idx)
 
-    print(f"Vocal participants to transcribe: {len(todo)}  (skipping {len(existing)} already done)")
+    print(f"Vocal rows to transcribe: {len(todo)}  (skipping {len(existing)} already done)")
 
     if args.dry_run:
+        total_sec = 0.0
+        n_with_audio = 0
         for idx in todo:
             r = df.iloc[idx]
-            audio_bytes, mime = _extract_audio(r)
-            size = f"{len(audio_bytes)/1024:.1f} KB" if audio_bytes else "no audio"
-            dur = r.get(DURATION_COL, "?")
-            print(f"  - {r.get(PCODE_COL, '?'):>10}  ({size}, ~{dur}s, {mime or 'n/a'})")
-        # Rough cost estimate
-        total_sec = 0.0
-        for idx in todo:
-            try:
-                total_sec += float(df.iloc[idx].get(DURATION_COL) or 0)
-            except ValueError:
-                pass
+            audio_bytes, mime = _extract_audio(r, fmt)
+            if audio_bytes:
+                n_with_audio += 1
+                size_kb = len(audio_bytes) / 1024
+                # Duration: explicit column if available, else estimate from byte size.
+                if fmt == ALL_APPS_FMT:
+                    try:
+                        dur_val = float(r.get(ALL_APPS_DURATION) or 0)
+                    except ValueError:
+                        dur_val = 0
+                    if dur_val == 0:
+                        dur_val = _estimate_duration_seconds(audio_bytes)
+                        dur_src = "est"
+                    else:
+                        dur_src = "exact"
+                else:
+                    dur_val = _estimate_duration_seconds(audio_bytes)
+                    dur_src = "est"
+                total_sec += dur_val
+                print(f"  - {r.get(pcode_col, '?'):>14}  ({size_kb:>6.1f} KB, ~{dur_val:>5.1f}s {dur_src}, {mime or 'n/a'})")
+            else:
+                print(f"  - {r.get(pcode_col, '?'):>14}  (no audio)")
         if total_sec:
-            print(f"\nEst. duration: {total_sec/60:.1f} min  →  whisper-1 cost ≈ ${total_sec/60*0.006:.2f}")
+            print(
+                f"\nEst. total audio: {total_sec/60:.1f} min from {n_with_audio} clips"
+                f"  →  whisper-1 cost ≈ ${total_sec/60*0.006:.2f}"
+            )
+            if fmt == CUSTOM_FMT:
+                print(
+                    "  (duration estimated from base64 byte size — typically ±25%; "
+                    "for the exact figure run dry-run against the all-apps export instead.)"
+                )
         return 0
 
     # ---- transcribe ----
     started = time.time()
     for n, idx in enumerate(todo, 1):
         row = df.iloc[idx]
-        pcode = row.get(PCODE_COL, "?")
-        audio_bytes, mime = _extract_audio(row)
+        pcode = row.get(pcode_col, "?")
+        audio_bytes, mime = _extract_audio(row, fmt)
         if audio_bytes is None:
             df.at[idx, OUTPUT_COL] = "[no audio]"
             print(f"  [{n}/{len(todo)}] {pcode}: no audio in audio_json")

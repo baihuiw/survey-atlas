@@ -19,7 +19,7 @@
 </div>
 
 <div class="survey-card">
-  <h2>What we would like you to do</h2>
+  <h2>Instructions</h2>
 
   <div class="survey-prompt">
     {% for line in prompt_parts %}
@@ -30,16 +30,14 @@
   {% if condition == "vocal" %}
     <div class="survey-instruction">
       <strong>On the next page, you will see a voice recorder.</strong>
-      Speak naturally and take your time — please record for at least
-      {{ min_seconds }} seconds and at most {{ max_seconds }} seconds.
+      Speak naturally and take your time — aim for about 1 minute.
       You can pause, resume, or re-record at any time.
     </div>
   {% else %}
     <div class="survey-instruction">
       <strong>On the next page, you will see a text box.</strong>
-      Please write between {{ min_words }} and {{ max_words }} words.
-      There are no right or wrong answers — we are interested in your
-      genuine experience and reasoning.
+      Please write about 5–8 sentences. There are no right or wrong
+      answers — we are interested in your genuine experience and reasoning.
     </div>
   {% endif %}
 </div>

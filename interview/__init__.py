@@ -264,6 +264,9 @@ class Player(BasePlayer):
     dilemma_text = models.LongStringField(blank=True, label="")
     voice_answer = models.LongStringField(blank=True)
     voice_duration_seconds = models.FloatField(blank=True, initial=0)
+    # MediaRecorder MIME type the browser actually recorded with — varies
+    # by browser (Chrome/Firefox: audio/webm, iOS Safari: audio/mp4).
+    voice_mime = models.StringField(blank=True)
     audio_json = models.LongStringField(initial="[]")
     dilemma_input_mode = models.StringField(blank=True)
     dilemma_time_started = models.StringField(blank=True)
@@ -551,7 +554,7 @@ class DilemmaInstructions(Page):
 
 class DilemmaVocal(Page):
     form_model = "player"
-    form_fields = ["voice_answer", "voice_duration_seconds"]
+    form_fields = ["voice_answer", "voice_duration_seconds", "voice_mime"]
 
     @staticmethod
     def is_displayed(player):
@@ -599,7 +602,7 @@ class DilemmaVocal(Page):
             except json.JSONDecodeError:
                 audio_list = []
             audio_list.append({
-                "mime_type": "audio/webm",
+                "mime_type": (player.voice_mime or "audio/webm"),
                 "base64_data": voice_resp,
             })
             player.audio_json = json.dumps(audio_list)
@@ -694,8 +697,11 @@ class ExperienceSurvey(Page):
     def vars_for_template(player):
         comfort = C.EXPERIENCE_COMFORT_PHRASE.get(player.condition, "your response")
         effort = C.EXPERIENCE_EFFORT_PHRASE.get(player.condition, "give your response")
+        # Singular "question" for vocal/written (one prompt), plural for
+        # likert (11 scenarios).
+        prev_q = "previous questions" if player.condition == C.CONDITION_LIKERT else "previous question"
         texts = [
-            "How easy was it to express your moral views in the previous question?",
+            f"How easy was it to express your moral views in the {prev_q}?",
             "How much did you feel you were able to convey your moral reasoning?",
             f"How comfortable were you with {comfort}?",
             f"How much mental effort did it take to {effort}?",
