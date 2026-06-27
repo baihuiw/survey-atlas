@@ -660,4 +660,106 @@
     color: var(--atlas-terracotta);
     margin: 0 0 0.5rem;
   }
+  /* ──────────────────────────────────────────────────────────────────────
+     Mobile / narrow-viewport adjustments
+     The desktop likert layout has poles on the left/right and 7 radios in
+     the middle, which gets crushed below ~640px. On narrow screens we:
+       - tighten the container/card padding so content gets real estate
+       - stack the likert pole labels above/below the radio row
+       - shrink the radio buttons and headings slightly
+     ────────────────────────────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    /* Defensive: ensure padding doesn't blow box widths if Bootstrap's
+       reset doesn't apply for any reason. */
+    .otree-body, .container, .survey-card, .survey-prompt,
+    .survey-instruction, .likert-item, .likert-scale {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .otree-body, .container {
+      padding: 0 0.5rem !important;
+    }
+    .survey-header { padding: 1.75rem 0 1.25rem; }
+    .survey-header h1 { font-size: 1.45rem; }
+    .survey-header p { font-size: 0.88rem; }
+
+    .survey-card {
+      padding: 1.25rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .survey-prompt {
+      padding: 1rem 1.1rem;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .survey-instruction {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* ── Likert items: stack labels above/below the radio row ── */
+    .likert-item {
+      padding: 1.1rem 1rem;
+    }
+    .likert-item .scenario-text { font-size: 0.96rem; }
+    .likert-item .scenario-setup,
+    .likert-item .scenario-question { font-size: 0.95rem; }
+
+    .likert-scale {
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: stretch;
+    }
+    .likert-scale .pole-label {
+      max-width: 100%;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--atlas-muted);
+    }
+    .likert-scale .pole-label.left,
+    .likert-scale .pole-label.right {
+      text-align: center;
+    }
+    /* Subtle arrow cue so participants still know which pole is "low" vs "high". */
+    .likert-scale .pole-label.left::before  { content: "← "; opacity: 0.7; }
+    .likert-scale .pole-label.right::after  { content: " →"; opacity: 0.7; }
+
+    .likert-options {
+      justify-content: space-around;
+      gap: 0;
+      padding: 0.25rem 0;
+    }
+    .likert-options input[type="radio"] {
+      width: 26px;
+      height: 26px;
+    }
+    .likert-options .scale-num {
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    /* ── PVQ: shrink the per-option mini labels ── */
+    .pvq-option { max-width: none; }
+    .pvq-option .pvq-mini {
+      font-size: 0.62rem;
+      min-height: 2.6em;
+    }
+
+    /* ── Option lists (radios/checkboxes): keep them readable ── */
+    .opt-list label {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.92rem;
+    }
+    .demo-q .demo-label { font-size: 0.95rem; }
+
+    /* ── Recorder UI: comfortable tap targets ── */
+    .recorder-box { padding: 1.5rem 1rem; }
+    .btn-record { padding: 0.7rem 1.3rem; font-size: 0.92rem; }
+    .recording-timer { font-size: 1.6rem; }
+
+    /* ── Submit + back buttons ── */
+    .otree-btn-next, .btn-next { padding: 0.95rem; font-size: 0.95rem; }
+  }
 </style>
