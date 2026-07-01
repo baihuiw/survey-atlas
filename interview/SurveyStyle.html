@@ -698,9 +698,10 @@
       font-size: 0.9rem;
     }
 
-    /* ── Likert items: stack pole anchors above/below the horizontal radio
-       row so the labels get full-width instead of being crushed into
-       4-char columns on the sides. Endpoints-only, matching desktop. ── */
+    /* ── Likert on mobile: vertical layout, endpoints only ──
+       pole_low sits as a full-width anchor above the stack of 7 radio rows,
+       and pole_high sits below it. Only these two pole labels are shown —
+       the middle five values are numbers only, matching the desktop scale. */
     .likert-item { padding: 1.1rem 1rem; }
     .likert-item .scenario-text { font-size: 0.96rem; }
     .likert-item .scenario-setup,
@@ -708,32 +709,56 @@
 
     .likert-scale {
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.55rem;
       align-items: stretch;
     }
     .likert-scale .pole-label {
       max-width: 100%;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.83rem;
       line-height: 1.35;
-      color: var(--atlas-muted);
+      color: var(--atlas-deep);
+      font-weight: 500;
+      padding: 0.25rem 0.4rem;
     }
-    /* Subtle arrow cue so participants still know which pole is "low" vs "high". */
-    .likert-scale .pole-label.left::before  { content: "← "; opacity: 0.7; }
-    .likert-scale .pole-label.right::after  { content: " →"; opacity: 0.7; }
+    /* No arrows on mobile — the top/bottom placement already anchors the
+       scale visually. */
 
+    /* Radios stack vertically as tappable row cards. */
     .likert-options {
-      justify-content: space-around;
-      gap: 0;
-      padding: 0.25rem 0;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.15rem 0;
+      align-items: stretch;
+    }
+    .likert-options label {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--atlas-border);
+      border-radius: var(--atlas-radius);
+      background: var(--atlas-ivory);
+      cursor: pointer;
+      width: 100%;
+      max-width: 100%;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .likert-options label:active {
+      background: var(--atlas-accent-light);
     }
     .likert-options input[type="radio"] {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      flex-shrink: 0;
     }
     .likert-options .scale-num {
-      font-size: 0.7rem;
-      margin-top: 2px;
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--atlas-ink);
     }
 
     /* ── PVQ: shrink the per-option mini labels ── */
