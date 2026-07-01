@@ -660,11 +660,6 @@
     color: var(--atlas-terracotta);
     margin: 0 0 0.5rem;
   }
-  /* Per-option text label rendered inside every likert/PVQ choice. Hidden
-     by default — desktop keeps the compact "radios in a row" layout with
-     pole labels on the sides. Shown only on mobile (see media query). */
-  .scale-vertical-label { display: none; }
-
   /* ──────────────────────────────────────────────────────────────────────
      Mobile / narrow-viewport adjustments
      The desktop likert layout has poles on the left/right and 7 radios in
@@ -703,89 +698,49 @@
       font-size: 0.9rem;
     }
 
-    /* ── Likert items: Qualtrics-style vertical layout on mobile ── */
+    /* ── Likert items: stack pole anchors above/below the horizontal radio
+       row so the labels get full-width instead of being crushed into
+       4-char columns on the sides. Endpoints-only, matching desktop. ── */
     .likert-item { padding: 1.1rem 1rem; }
     .likert-item .scenario-text { font-size: 0.96rem; }
     .likert-item .scenario-setup,
     .likert-item .scenario-question { font-size: 0.95rem; }
 
-    /* The pole-label-on-each-side row collapses to a simple column; we hide
-       the side anchors because every option now carries its own descriptive
-       label (Strongly prefer X, Moderately prefer X, Slightly prefer X,
-       Neither, Slightly prefer Y, Moderately prefer Y, Strongly prefer Y). */
     .likert-scale {
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.6rem;
       align-items: stretch;
     }
-    .likert-scale .pole-label { display: none; }
-
-    /* Show the per-option descriptive label. */
-    .scale-vertical-label {
-      display: inline;
-      flex: 1;
-      font-size: 0.92rem;
-      line-height: 1.35;
-      color: var(--atlas-ink);
-    }
-
-    /* Each radio choice becomes a full-width row card. Tapping anywhere
-       on the row selects it. */
-    .likert-options,
-    .pvq-options {
-      flex-direction: column;
-      gap: 0.45rem;
-      padding: 0.25rem 0;
-      align-items: stretch;
-    }
-    .likert-options label,
-    .pvq-options label {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--atlas-border);
-      border-radius: var(--atlas-radius);
-      background: var(--atlas-ivory);
-      cursor: pointer;
-      width: 100%;
+    .likert-scale .pole-label {
       max-width: 100%;
-      text-align: left;
-      transition: border-color 0.15s, background 0.15s;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--atlas-muted);
     }
-    .likert-options label:active,
-    .pvq-options label:active {
-      background: var(--atlas-accent-light);
+    /* Subtle arrow cue so participants still know which pole is "low" vs "high". */
+    .likert-scale .pole-label.left::before  { content: "← "; opacity: 0.7; }
+    .likert-scale .pole-label.right::after  { content: " →"; opacity: 0.7; }
+
+    .likert-options {
+      justify-content: space-around;
+      gap: 0;
+      padding: 0.25rem 0;
     }
-    .likert-options input[type="radio"],
-    .pvq-options input[type="radio"] {
-      width: 22px;
-      height: 22px;
-      margin: 0;
-      flex-shrink: 0;
+    .likert-options input[type="radio"] {
+      width: 26px;
+      height: 26px;
     }
-    .likert-options .scale-num,
-    .pvq-options .scale-num {
-      min-width: 1.1rem;
-      margin: 0;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--atlas-ink);
+    .likert-options .scale-num {
+      font-size: 0.7rem;
+      margin-top: 2px;
     }
 
-    /* The PVQ already emits its own per-option label via .pvq-mini. Reuse
-       it as the row label on mobile rather than introducing a second one. */
-    .pvq-option { max-width: none; padding: 0; }
+    /* ── PVQ: shrink the per-option mini labels ── */
+    .pvq-option { max-width: none; }
     .pvq-option .pvq-mini {
-      display: inline;
-      flex: 1;
-      font-size: 0.92rem;
-      line-height: 1.35;
-      color: var(--atlas-ink);
-      text-align: left;
-      margin-top: 0;
-      min-height: 0;
+      font-size: 0.62rem;
+      min-height: 2.6em;
     }
 
     /* ── Option lists (radios/checkboxes): keep them readable ── */

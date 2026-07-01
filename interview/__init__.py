@@ -612,46 +612,6 @@ def _word_count(text):
     return len([w for w in (text or "").split() if w.strip()])
 
 
-def _derive_mobile_scale_labels(pole_low: str, pole_high: str) -> list:
-    """Build 7 gradated labels from the two pole anchors of a likert item.
-
-    Used to render Qualtrics-style vertical likerts on narrow viewports
-    (where the desktop "label-on-left, radios-in-middle, label-on-right"
-    pattern gets crushed into unreadable 4-character columns).
-
-    The pole anchors today all start with either "Strongly" (e.g.
-    "Strongly prefer X") or "Completely" (e.g. "Completely morally
-    wrong"). We split on the first space, look up an intensity ladder
-    for the leading adverb, and rebuild three intensity steps on each
-    side plus a centered "Neither".
-    """
-    GRADATIONS = {
-        "Strongly":   ("Strongly", "Moderately", "Slightly"),
-        "Completely": ("Completely", "Mostly", "Slightly"),
-    }
-    DEFAULT = ("Strongly", "Moderately", "Slightly")
-
-    def split(s):
-        s = s.strip()
-        parts = s.split(" ", 1)
-        return parts[0], (parts[1] if len(parts) > 1 else "")
-
-    intensity_low, body_low = split(pole_low)
-    intensity_high, body_high = split(pole_high)
-    g_low = GRADATIONS.get(intensity_low, DEFAULT)
-    g_high = GRADATIONS.get(intensity_high, DEFAULT)
-
-    return [
-        f"{g_low[0]} {body_low}".strip(),    # 1 — strongest toward pole_low
-        f"{g_low[1]} {body_low}".strip(),    # 2 — moderately toward pole_low
-        f"{g_low[2]} {body_low}".strip(),    # 3 — slightly toward pole_low
-        "Neither",                            # 4 — midpoint
-        f"{g_high[2]} {body_high}".strip(),  # 5 — slightly toward pole_high
-        f"{g_high[1]} {body_high}".strip(),  # 6 — moderately toward pole_high
-        f"{g_high[0]} {body_high}".strip(),  # 7 — strongest toward pole_high
-    ]
-
-
 class DilemmaWritten(Page):
     form_model = "player"
     form_fields = ["dilemma_text"]
@@ -711,10 +671,6 @@ class DilemmaLikert(Page):
                 "question": d["question"],
                 "pole_low": d["pole_low"],
                 "pole_high": d["pole_high"],
-                # 7 per-option labels for the mobile vertical layout.
-                "scale_labels": _derive_mobile_scale_labels(
-                    d["pole_low"], d["pole_high"]
-                ),
             })
         return dict(scenarios=scenarios)
 
