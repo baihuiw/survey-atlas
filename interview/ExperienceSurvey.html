@@ -10,16 +10,12 @@
 
 <div class="survey-header">
   <h1>Your experience</h1>
-  <p style="font-family: var(--font-display); font-size: 1.2rem; color: var(--atlas-ink); margin-top: 0.5rem;">A few questions about how you found this exercise</p>
+  <p style="font-family: var(--font-display); font-size: 1.2rem; color: var(--atlas-ink); margin-top: 0.5rem;">A few questions about how you found this task</p>
 </div>
 
 <div class="survey-progress">
   <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 70%"></div></div>
   <span class="survey-progress-label">Step 4 of 5</span>
-</div>
-
-<div class="survey-instruction" style="margin-bottom: 1.5rem;">
-  <strong>Please rate the following on a 1–7 scale.</strong>
 </div>
 
 {% for q in questions %}
@@ -28,7 +24,7 @@
 
   <div class="likert-scale">
     <div class="likert-options pvq-options">
-      {% for s in scale %}
+      {% for s in q.scale %}
       <label class="pvq-option">
         <input type="radio" name="exp_{{ q.index }}" value="{{ s.value }}" required>
         <span class="scale-num">{{ s.value }}</span>
@@ -42,8 +38,7 @@
 
 <div class="likert-item">
   <div class="scenario-text">
-    Is there anything else you'd like to share about your experience with the
-    {{ dilemma_noun }}?
+    Is there anything else you'd like to share about your experience with the task?
   </div>
   <textarea name="exp_open" id="id_exp_open" class="survey-textarea"
     style="min-height: 120px;"

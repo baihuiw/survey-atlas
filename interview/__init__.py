@@ -57,7 +57,7 @@ class C(BaseConstants):
         {
             "id": "moral_3",
             "setup": "",
-            "question": "How morally right is it to leak private documents that reveal corruption but harm national security?",
+            "question": "How morally right or wrong is it to leak private documents that reveal corruption but harm national security?",
             "pole_low": "Completely morally wrong",
             "pole_high": "Completely morally right",
         },
@@ -66,7 +66,7 @@ class C(BaseConstants):
             "setup": "A self-driving car must choose between swerving to hit one person or staying its course and hitting three people.",
             "question": "What should it do?",
             "pole_low": "Strongly prefer swerving (hit one)",
-            "pole_high": "Strongly prefer staying course (hit three)",
+            "pole_high": "Strongly prefer staying its course (hit three)",
         },
         {
             "id": "moral_5",
@@ -174,6 +174,7 @@ class C(BaseConstants):
 
     # 7-point anchors shown beneath each radio button on the experience
     # questions, so every scale point is labeled (not just the poles).
+    # Used for the ease / conveyance / comfort items.
     EXPERIENCE_SCALE = [
         "Not at all",
         "Slightly",
@@ -183,17 +184,23 @@ class C(BaseConstants):
         "Very much",
         "Extremely",
     ]
+    # Dedicated anchors for the mental-effort item, which reads oddly against
+    # the "Not at all … Extremely" scale.
+    EXPERIENCE_EFFORT_SCALE = [
+        "No effort at all",
+        "Slight effort",
+        "Some effort",
+        "Moderate effort",
+        "Quite a bit of effort",
+        "A lot of effort",
+        "Extreme effort",
+    ]
 
     # Wording used in the per-condition experience questions.
     EXPERIENCE_COMFORT_PHRASE = {
         CONDITION_VOCAL: "recording your voice",
         CONDITION_WRITTEN: "writing your answer",
         CONDITION_LIKERT: "answering the moral dilemma questions",
-    }
-    EXPERIENCE_DILEMMA_NOUN = {
-        CONDITION_VOCAL: "moral dilemma question",
-        CONDITION_WRITTEN: "moral dilemma question",
-        CONDITION_LIKERT: "moral dilemma questions",
     }
     EXPERIENCE_EFFORT_PHRASE = {
         CONDITION_VOCAL: "record your voice",
@@ -368,9 +375,9 @@ class Player(BasePlayer):
         label="What is your religious orientation?",
         choices=[
             "Agnostic", "Atheist", "Baha'i", "Buddhist", "Catholic",
-            "Christian (non-denominational)", "Hindu", "Jewish", "Muslim",
-            "Protestant", "Sikh", "Spiritual or folk religion",
-            "Other religion", "Prefer not to answer",
+            "Christian (non-denominational)", "Eastern Orthodox", "Hindu",
+            "Jewish", "Muslim", "Protestant", "Sikh",
+            "Spiritual or folk religion", "Other religion", "Prefer not to answer",
         ],
         widget=widgets.RadioSelect,
     )
@@ -386,7 +393,7 @@ class Player(BasePlayer):
     )
 
     degree = models.StringField(
-        label="What is the highest degree you earned?",
+        label="What is the highest level of education you have completed?",
         choices=[
             "Less than primary school",
             "Primary school",
@@ -429,7 +436,7 @@ class Player(BasePlayer):
         widget=widgets.RadioSelect,
     )
 
-    # Open feedback box; doubles as a hidden "CHEESE" attention check.
+    # Open feedback box (final "anything unclear / recommendations?" question).
     recs = models.LongStringField(blank=True, label="")
 
 
@@ -697,31 +704,33 @@ class ExperienceSurvey(Page):
     def vars_for_template(player):
         comfort = C.EXPERIENCE_COMFORT_PHRASE.get(player.condition, "your response")
         effort = C.EXPERIENCE_EFFORT_PHRASE.get(player.condition, "give your response")
-        # Singular "question" for vocal/written (one prompt), plural for
-        # likert (11 scenarios).
-        prev_q = "previous questions" if player.condition == C.CONDITION_LIKERT else "previous question"
-        texts = [
-            f"How easy was it to express your moral views in the {prev_q}?",
-            "How much did you feel you were able to convey your moral reasoning?",
-            f"How comfortable were you with {comfort}?",
-            f"How much mental effort did it take to {effort}?",
+        # Plural "questions" for the likert condition (11 scenarios),
+        # singular for vocal/written (one prompt).
+        prev_q = (
+            "previous moral dilemma questions"
+            if player.condition == C.CONDITION_LIKERT
+            else "previous moral dilemma question"
+        )
+
+        def scale_of(labels):
+            return [{"value": i + 1, "label": lb} for i, lb in enumerate(labels)]
+
+        std_scale = scale_of(C.EXPERIENCE_SCALE)
+        effort_scale = scale_of(C.EXPERIENCE_EFFORT_SCALE)
+
+        # (text, scale) per question — the mental-effort item gets its own
+        # effort-worded anchors.
+        items = [
+            (f"How easy was it to express your moral views in the {prev_q}?", std_scale),
+            ("How much did you feel you were able to convey your moral reasoning?", std_scale),
+            (f"How comfortable were you with {comfort}?", std_scale),
+            (f"How much mental effort did it take to {effort}?", effort_scale),
         ]
         questions = [
-            {"index": i + 1, "field_name": f"exp_{i + 1}", "text": t}
-            for i, t in enumerate(texts)
+            {"index": i + 1, "field_name": f"exp_{i + 1}", "text": t, "scale": sc}
+            for i, (t, sc) in enumerate(items)
         ]
-        dilemma_noun = C.EXPERIENCE_DILEMMA_NOUN.get(
-            player.condition, "moral dilemma question"
-        )
-        scale = [
-            {"value": i + 1, "label": label}
-            for i, label in enumerate(C.EXPERIENCE_SCALE)
-        ]
-        return dict(
-            questions=questions,
-            dilemma_noun=dilemma_noun,
-            scale=scale,
-        )
+        return dict(questions=questions)
 
     @staticmethod
     def before_next_page(player, timeout_happened):
