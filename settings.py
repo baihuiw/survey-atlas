@@ -6,6 +6,11 @@ SESSION_CONFIGS = [
         display_name='Moral Dilemma Survey',
         app_sequence=['interview'],
         num_demo_participants=3,
+        # Where finishing participants are sent so the recruitment platform
+        # credits their submission. Editable per session in the admin
+        # "configure session" panel, so a future project can use a different
+        # completion URL without redeploying. Set to '' to disable.
+        completion_url='https://connect.cloudresearch.com/participant/project/29BBF52892/complete',
     ),
 ]
 

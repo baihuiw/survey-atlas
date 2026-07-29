@@ -31,4 +31,48 @@
     If you have any questions about this study, please contact the research team.
   </p>
 </div>
+
+{% if completion_url %}
+<div class="survey-card" style="text-align: center;" id="completion-box"
+     data-completion-url="{{ completion_url }}">
+  <p class="survey-body" style="margin-bottom: 0.9rem;">
+    <strong>You are being returned to the study platform</strong> so your
+    completion can be recorded. <span id="redirect-countdown"></span>
+  </p>
+  <a href="{{ completion_url }}" class="otree-btn-next btn btn-primary"
+     style="display: inline-block; width: auto; padding: 0.85rem 1.75rem; text-decoration: none;">
+    Click here if you are not redirected
+  </a>
+</div>
+
+<script>
+(function() {
+  var box = document.getElementById('completion-box');
+  if (!box) return;
+  var url = box.getAttribute('data-completion-url');
+  if (!url) return;
+
+  // Give participants a moment to see the debrief, then send them to the
+  // recruitment platform so their submission is credited. The button above
+  // stays visible as a fallback if this redirect is blocked.
+  var seconds = 3;
+  var el = document.getElementById('redirect-countdown');
+  function tick() {
+    if (el) {
+      el.textContent = seconds > 0
+        ? 'Redirecting in ' + seconds + '…'
+        : 'Redirecting…';
+    }
+    if (seconds <= 0) {
+      // replace() so the browser Back button cannot re-enter the survey.
+      window.location.replace(url);
+      return;
+    }
+    seconds -= 1;
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+{% endif %}
 {% endblock %}

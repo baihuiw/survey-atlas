@@ -838,6 +838,15 @@ class ThankYou(Page):
     def is_displayed(player):
         return not screened_out(player)
 
+    @staticmethod
+    def vars_for_template(player):
+        # Recruitment-platform completion link. Only participants who
+        # actually finish reach this page (screened-out participants land on
+        # ScreenedOut instead and are deliberately not credited).
+        return dict(
+            completion_url=player.session.config.get("completion_url", "")
+        )
+
 
 page_sequence = [
     BotCheck,
