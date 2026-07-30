@@ -109,11 +109,17 @@
   const REC_MIME = (function() {
     const mr = window.MediaRecorder;
     if (!mr || !mr.isTypeSupported) return '';
+    // Order matters. Bare 'audio/mp4' must come AFTER webm: Chrome now
+    // reports it as supported but muxes Opus into the MP4 container, and
+    // Opus-in-MP4 will not open in QuickTime/Safari (ffmpeg reads it, so
+    // transcription survives, but the research team can't play the files).
+    // AAC-in-MP4 first (Safari/iOS, universally playable), then WebM/Opus
+    // for Chrome/Firefox, with bare mp4 as the iOS fallback.
     const candidates = [
-      'audio/mp4',
       'audio/mp4;codecs=mp4a.40.2',
       'audio/webm;codecs=opus',
       'audio/webm',
+      'audio/mp4',
       'audio/ogg;codecs=opus',
     ];
     for (const mt of candidates) {
