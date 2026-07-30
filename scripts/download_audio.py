@@ -71,6 +71,17 @@ CUSTOM_B64 = "base64_data"
 CUSTOM_MIME = "mime_type"
 CUSTOM_PCODE = "participant_code"
 
+# Columns holding raw base64 audio. A single one of these cells can exceed
+# four million characters, which is ~127x Excel's 32,767-per-cell limit, so
+# a spreadsheet renders the whole export as garbage. --data-csv drops them.
+# (voice_answer is the raw form field and audio_json the stored copy, so the
+# same recording is present twice — dropping both also halves the file size.)
+AUDIO_COLUMNS = {
+    WIDE_AUDIO,
+    "interview.1.player.voice_answer",
+    CUSTOM_B64,
+}
+
 
 def ext_for(mime: str) -> str:
     m = (mime or "").lower()
@@ -115,6 +126,9 @@ def main() -> int:
     ap.add_argument("input", type=Path, help="Path to an oTree CSV export")
     ap.add_argument("-o", "--outdir", type=Path, required=True,
                     help="Folder to write audio files into (created if needed)")
+    ap.add_argument("--data-csv", type=Path, default=None,
+                    help="Also write a copy of the CSV with the base64 audio "
+                         "columns removed, so it opens correctly in Excel")
     ap.add_argument("--dry-run", action="store_true",
                     help="List what would be written, without writing files")
     args = ap.parse_args()
@@ -123,46 +137,72 @@ def main() -> int:
         print(f"Input not found: {args.input}", file=sys.stderr)
         return 2
 
-    with open(args.input, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-
-    fmt = "custom audio" if (rows and CUSTOM_B64 in rows[0]) else "all-apps wide"
-    print(f"Loaded {len(rows)} rows from {args.input}  (format: {fmt})")
-
     if not args.dry_run:
         args.outdir.mkdir(parents=True, exist_ok=True)
 
     seen: dict[str, int] = {}
-    written = total_bytes = 0
+    written = total_bytes = n_rows = 0
+    data_writer = data_fh = None
+    keep_idx: list[int] | None = None
 
-    for row in rows:
-        pcode = (row.get(WIDE_PCODE) or row.get(CUSTOM_PCODE) or "unknown").strip()
-        for b64, mime in clips_from_row(row):
-            try:
-                audio = base64.b64decode(b64)
-            except Exception as e:
-                print(f"  !! {pcode}: could not decode base64 ({e})")
-                continue
-            if not audio:
-                continue
+    # Stream row by row: these exports reach hundreds of MB once recordings
+    # accumulate, and holding them all in memory is needless risk.
+    with open(args.input, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or []
+        fmt = "custom audio" if CUSTOM_B64 in fieldnames else "all-apps wide"
+        print(f"Reading {args.input}  (format: {fmt})")
 
-            seen[pcode] = seen.get(pcode, 0) + 1
-            suffix = "" if seen[pcode] == 1 else f"_{seen[pcode]}"
-            path = args.outdir / f"{pcode}{suffix}.{ext_for(mime)}"
+        if args.data_csv and not args.dry_run:
+            dropped = [c for c in fieldnames if c in AUDIO_COLUMNS]
+            keep = [c for c in fieldnames if c not in AUDIO_COLUMNS]
+            keep_idx = keep
+            data_fh = open(args.data_csv, "w", encoding="utf-8-sig", newline="")
+            data_writer = csv.DictWriter(data_fh, fieldnames=keep)
+            data_writer.writeheader()
+            print(f"  data CSV will drop {len(dropped)} audio column(s): "
+                  + ", ".join(dropped))
 
-            dur = (row.get(WIDE_DURATION) or "").strip()
-            dur_note = f", ~{float(dur):.0f}s" if dur.replace(".", "", 1).isdigit() else ""
-            print(f"  {path.name:28} {len(audio)/1024:8.1f} KB{dur_note}  [{mime}]")
+        for row in reader:
+            n_rows += 1
+            pcode = (row.get(WIDE_PCODE) or row.get(CUSTOM_PCODE) or "unknown").strip()
 
-            if not args.dry_run:
-                path.write_bytes(audio)
-            written += 1
-            total_bytes += len(audio)
+            for b64, mime in clips_from_row(row):
+                try:
+                    audio = base64.b64decode(b64)
+                except Exception as e:
+                    print(f"  !! {pcode}: could not decode base64 ({e})")
+                    continue
+                if not audio:
+                    continue
+
+                seen[pcode] = seen.get(pcode, 0) + 1
+                suffix = "" if seen[pcode] == 1 else f"_{seen[pcode]}"
+                path = args.outdir / f"{pcode}{suffix}.{ext_for(mime)}"
+
+                dur = (row.get(WIDE_DURATION) or "").strip()
+                dur_note = f", ~{float(dur):.0f}s" if dur.replace(".", "", 1).isdigit() else ""
+                print(f"  {path.name:28} {len(audio)/1024:8.1f} KB{dur_note}  [{mime}]")
+
+                if not args.dry_run:
+                    path.write_bytes(audio)
+                written += 1
+                total_bytes += len(audio)
+
+            if data_writer is not None:
+                data_writer.writerow({k: row.get(k, "") for k in keep_idx})
+
+    if data_fh is not None:
+        data_fh.close()
 
     verb = "Would write" if args.dry_run else "Wrote"
-    print(f"\n{verb} {written} audio file(s), {total_bytes/1_048_576:.1f} MB total")
+    print(f"\nRead {n_rows} rows.")
+    print(f"{verb} {written} audio file(s), {total_bytes/1_048_576:.1f} MB total")
     if written and not args.dry_run:
-        print(f"Folder: {args.outdir}")
+        print(f"Audio folder: {args.outdir}")
+    if args.data_csv and not args.dry_run:
+        mb = args.data_csv.stat().st_size / 1_048_576
+        print(f"Data CSV:     {args.data_csv}  ({mb:.1f} MB, opens in Excel)")
     if not written:
         print("No audio found. Vocal-condition participants are the only ones "
               "with recordings — check that the export contains completed sessions.")
