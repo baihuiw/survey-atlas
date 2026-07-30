@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconnecting — Moral Beliefs Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2a3a; --muted:#6b7b8d; --sand:#f5f0e8; --ivory:#fff;
+    --border:#ddd6c8; --accent:#2a6b5a; --accent-light:#e8f2ef;
+    --earth:#8b6f47; --terracotta:#c0724a; --radius:6px;
+    --display:'Source Serif 4',Georgia,serif; --body:'DM Sans',-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--sand);font-family:var(--body);color:var(--ink);
+       margin:0;padding:0 1rem;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:620px;margin:0 auto}
+  .bar{height:3px;background:linear-gradient(90deg,var(--earth),var(--terracotta),var(--accent),var(--earth))}
+  header{text-align:center;padding:2.5rem 0 1.25rem}
+  header h1{font-family:var(--display);font-size:1.6rem;margin:0 0 .4rem}
+  header p{color:var(--muted);margin:0;font-size:.95rem}
+  header::after{content:'';display:block;width:60px;height:2px;
+                background:var(--earth);margin:1.2rem auto 0}
+  .card{background:var(--ivory);border:1px solid var(--border);
+        border-radius:var(--radius);padding:1.75rem 1.75rem;margin-bottom:1.25rem}
+  .note{background:var(--accent-light);border:1px solid #c4ddd6;
+        border-radius:var(--radius);padding:1rem 1.15rem;margin:1.1rem 0;
+        font-size:.95rem;line-height:1.55}
+  p{line-height:1.6;font-size:.97rem}
+  .btn{display:block;width:100%;padding:.9rem;background:var(--ink);color:#fff;
+       border:none;border-radius:var(--radius);font-size:.97rem;font-weight:500;
+       font-family:var(--body);cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:#0f1c28}
+  .count{color:var(--muted);font-size:.88rem;text-align:center;margin:.85rem 0 0}
+  .small{color:var(--muted);font-size:.85rem;line-height:1.55}
+  @media(max-width:640px){.card{padding:1.25rem 1rem}header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap">
+
+  <header>
+    <h1>Reconnecting…</h1>
+    <p>The study is briefly unavailable</p>
+  </header>
+
+  <div class="card">
+    <p>
+      The study server is restarting. This usually takes less than a minute,
+      and this page will retry on its own.
+    </p>
+
+    <div class="note">
+      <strong>Your completed answers are saved.</strong> Everything you have
+      already submitted is stored safely. If you were partway through a page
+      when this happened, you may need to enter that page's answers again —
+      including re-recording, if you were on the recording page. We're sorry
+      for the inconvenience.
+    </div>
+
+    <button class="btn" id="retry">Try again now</button>
+    <p class="count" id="count">Retrying automatically in 15 seconds…</p>
+  </div>
+
+  <div class="card">
+    <p class="small">
+      If you still see this message after a few minutes, please don't keep
+      retrying — return to the study platform and contact the research team,
+      and we will make sure you are compensated for your time. You do not
+      need to start over.
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var secs = 15;
+  var el = document.getElementById('count');
+  var btn = document.getElementById('retry');
+  function go(){ window.location.reload(); }
+  btn.addEventListener('click', go);
+  (function tick(){
+    el.textContent = secs > 0
+      ? 'Retrying automatically in ' + secs + ' second' + (secs === 1 ? '' : 's') + '…'
+      : 'Retrying…';
+    if (secs <= 0) { go(); return; }
+    secs -= 1;
+    setTimeout(tick, 1000);
+  })();
+})();
+</script>
+</body>
+</html>
