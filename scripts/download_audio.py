@@ -13,15 +13,33 @@ It accepts either oTree export format:
   2. custom audio    (/api/export_app_custom?app=interview)
      audio lives in flat `base64_data` + `mime_type` columns
 
-Quick start
------------
-    # Fetch the audio-only export (smaller and faster than the wide one)
+The format is detected automatically, so the only thing that changes between
+the two is which URL you download.
+
+Option A — everything at once (recommended)
+-------------------------------------------
+One CSV holding all survey responses *and* the audio. The same file feeds
+the audio decoder and the transcriber, so you only download once.
+
+    curl -H "otree-rest-key: YOUR_REST_KEY" \
+      "https://YOUR-APP.herokuapp.com/api/export_wide?format=csv_bom" \
+      -o ~/Downloads/atlas-all.csv
+
+    python download_audio.py ~/Downloads/atlas-all.csv -o ~/Downloads/atlas-audio
+    python transcribe.py     ~/Downloads/atlas-all.csv -o ~/Downloads/atlas-transcribed.csv
+
+Option B — audio only
+---------------------
+Smaller and faster to download when you just want the recordings and don't
+need the survey responses in the same file.
+
     curl -H "otree-rest-key: YOUR_REST_KEY" \
       "https://YOUR-APP.herokuapp.com/api/export_app_custom?app=interview" \
       -o ~/Downloads/atlas-audio.csv
 
-    # Decode it into a folder of playable files
     python download_audio.py ~/Downloads/atlas-audio.csv -o ~/Downloads/atlas-audio
+
+Add --dry-run to either to preview what would be written without writing it.
 
 File naming
 -----------
