@@ -614,6 +614,16 @@ class DilemmaVocal(Page):
             })
             player.audio_json = json.dumps(audio_list)
 
+            # Release the upload field now that the recording is safely in
+            # audio_json. voice_answer is only ever a transport buffer — the
+            # validator reads the submitted value, and every export reads
+            # audio_json — so keeping it meant carrying a second copy of a
+            # multi-megabyte base64 blob in both the row and in memory on
+            # every subsequent load of this player. Dropping it roughly
+            # halves per-participant memory and database growth, which is
+            # what pushed the dyno past its limit.
+            player.voice_answer = ""
+
 
 def _word_count(text):
     return len([w for w in (text or "").split() if w.strip()])
