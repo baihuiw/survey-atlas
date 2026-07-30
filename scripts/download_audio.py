@@ -60,6 +60,10 @@ import json
 import sys
 from pathlib import Path
 
+# Printed on every run so it's obvious whether a copied-around file is the
+# current one. Bump when behaviour changes.
+SCRIPT_VERSION = "2026-07-30 (adds --data-csv)"
+
 csv.field_size_limit(200_000_000)  # base64 audio cells are large
 
 WIDE_AUDIO = "interview.1.player.audio_json"
@@ -140,10 +144,13 @@ def main() -> int:
     if not args.dry_run:
         args.outdir.mkdir(parents=True, exist_ok=True)
 
-    seen: dict[str, int] = {}
+    # Plain assignments, no annotations: this script gets copied between
+    # machines running different Python versions, and unannotated locals
+    # work identically everywhere back to 3.6.
+    seen = {}
     written = total_bytes = n_rows = 0
     data_writer = data_fh = None
-    keep_idx: list[int] | None = None
+    keep_cols = None
 
     # Stream row by row: these exports reach hundreds of MB once recordings
     # accumulate, and holding them all in memory is needless risk.
@@ -151,12 +158,13 @@ def main() -> int:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
         fmt = "custom audio" if CUSTOM_B64 in fieldnames else "all-apps wide"
+        print(f"download_audio.py version {SCRIPT_VERSION}")
         print(f"Reading {args.input}  (format: {fmt})")
 
         if args.data_csv and not args.dry_run:
             dropped = [c for c in fieldnames if c in AUDIO_COLUMNS]
             keep = [c for c in fieldnames if c not in AUDIO_COLUMNS]
-            keep_idx = keep
+            keep_cols = keep
             data_fh = open(args.data_csv, "w", encoding="utf-8-sig", newline="")
             data_writer = csv.DictWriter(data_fh, fieldnames=keep)
             data_writer.writeheader()
@@ -190,7 +198,7 @@ def main() -> int:
                 total_bytes += len(audio)
 
             if data_writer is not None:
-                data_writer.writerow({k: row.get(k, "") for k in keep_idx})
+                data_writer.writerow({k: row.get(k, "") for k in keep_cols})
 
     if data_fh is not None:
         data_fh.close()
