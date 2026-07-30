@@ -53,18 +53,30 @@ VOICE_PATH_RE = re.compile(r'path="[^"]*DilemmaVocal[^"]*"')
 TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})")
 
 
-def heroku(args: list, timeout: int = 60) -> str:
+def heroku(args: list, timeout: int = 60):
+    """Run a heroku command. Returns (stdout, ok).
+
+    ok is False when the command could not produce usable output — expired
+    login, network trouble, timeout. Callers must not read silence as good
+    news: a monitor that reports "healthy" because it failed to look is
+    worse than no monitor at all.
+    """
     try:
         out = subprocess.run(
             ["heroku"] + args, capture_output=True, text=True, timeout=timeout
         )
-        return out.stdout
     except FileNotFoundError:
         print("Heroku CLI not found. Install it or run this where `heroku` works.",
               file=sys.stderr)
         sys.exit(2)
     except subprocess.TimeoutExpired:
-        return ""
+        return "", False
+
+    combined = (out.stdout or "") + (out.stderr or "")
+    if out.returncode != 0 or re.search(r"unauthorized|not logged in|Invalid credentials",
+                                        combined, re.I):
+        return out.stdout or "", False
+    return out.stdout or "", True
 
 
 def parse_ts(line: str):
@@ -81,8 +93,13 @@ def parse_ts(line: str):
 
 def snapshot(app: str, lookback_lines: int = 400) -> dict:
     """Read recent logs and summarise pressure + activity. Read-only."""
-    raw = heroku(["logs", "-a", app, "-n", str(lookback_lines)])
+    raw, ok = heroku(["logs", "-a", app, "-n", str(lookback_lines)])
     lines = [l for l in raw.splitlines() if not l.lstrip().startswith("›")]
+    if not ok or not lines:
+        # We could not see the app. Report that loudly rather than implying
+        # everything is fine.
+        return {"ok": False, "r14": 0, "r15": 0, "errors": 0,
+                "quiet_for": None, "last_voice": None}
     now = datetime.now(timezone.utc)
 
     def within(line, seconds):
@@ -100,6 +117,7 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
     quiet_for = (now - last_voice).total_seconds() if last_voice else None
 
     return {
+        "ok": True,
         "r14": len(r14_recent),
         "r15": len(r15_recent),
         "errors": len(errors_recent),
@@ -109,10 +127,15 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
 
 
 def describe(s: dict) -> str:
+    stamp = datetime.now().strftime("%H:%M:%S")
+    if not s.get("ok"):
+        return (f"[{stamp}] !! CANNOT SEE THE APP — could not read logs "
+                f"(expired `heroku login`? network?). Status unknown, NOT healthy. "
+                f"Re-run `heroku login`.")
     q = s["quiet_for"]
     quiet = "no voice traffic seen in this window" if q is None else f"{q:.0f}s since last voice request"
     health = "PRESSURE" if (s["r14"] or s["r15"]) else "healthy"
-    return (f"[{datetime.now().strftime('%H:%M:%S')}] {health}  "
+    return (f"[{stamp}] {health}  "
             f"R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}  ({quiet})")
 
 
@@ -137,7 +160,8 @@ def main() -> int:
         s = snapshot(args.app)
         print(describe(s))
 
-        under_pressure = bool(s["r14"] or s["r15"] or s["errors"])
+        # Never act on a reading we could not actually take.
+        under_pressure = bool(s.get("ok") and (s["r14"] or s["r15"] or s["errors"]))
         if args.auto_restart and under_pressure:
             q = s["quiet_for"]
             gap_ok = (
@@ -155,11 +179,19 @@ def main() -> int:
                       f"loses a recording")
             else:
                 print("   under pressure and traffic is quiet -> restarting now")
-                heroku(["restart", "-a", args.app], timeout=180)
-                last_restart = datetime.now(timezone.utc)
-                print("   restart issued")
+                _, restarted = heroku(["restart", "-a", args.app], timeout=180)
+                if restarted:
+                    last_restart = datetime.now(timezone.utc)
+                    print("   restart issued")
+                else:
+                    print("   !! RESTART FAILED (check `heroku login`) — "
+                          "app still under pressure")
 
         if not args.watch:
+            if not s.get("ok"):
+                print("\nCould not read the app's logs, so its health is UNKNOWN.")
+                print("Run `heroku login`, then try again.")
+                return 3
             if under_pressure:
                 print("\nUnder memory pressure. Safe options:")
                 print("  * pause recruitment, then restart")
