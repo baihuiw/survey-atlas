@@ -19,6 +19,15 @@ DEFAULT_APP = "moral-survey-pilot"
 VOICE_PATH_RE = re.compile(r'path="[^"]*DilemmaVocal[^"]*"')
 TS_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})")
 
+# Actual memory use. Heroku reports it two ways depending on whether
+# log-runtime-metrics is active:
+#   Process running mem=600M(117.2%)              <- companion to R14
+#   sample#memory_total=600.00MB ...              <- periodic, needs the
+#                                                    labs feature + a restart
+MEM_PCT_RE = re.compile(r"mem=(\d+)M\(([\d.]+)%\)")
+MEM_SAMPLE_RE = re.compile(r"sample#memory_total=([\d.]+)MB")
+MEM_QUOTA_RE = re.compile(r"sample#memory_quota=([\d.]+)MB")
+
 
 def heroku(args: list, timeout: int = 60):
     """Run a heroku command. Returns (stdout, ok).
@@ -83,6 +92,21 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
     last_voice = max((parse_ts(l) for l in voice_lines if parse_ts(l)), default=None)
     quiet_for = (now - last_voice).total_seconds() if last_voice else None
 
+    # Most recent memory reading, whichever format is available.
+    mem_pct = mem_mb = None
+    for l in reversed(lines):
+        m = MEM_PCT_RE.search(l)
+        if m:
+            mem_mb, mem_pct = int(m.group(1)), float(m.group(2))
+            break
+        m = MEM_SAMPLE_RE.search(l)
+        if m:
+            mem_mb = float(m.group(1))
+            qm = MEM_QUOTA_RE.search(l)
+            quota = float(qm.group(1)) if qm else 512.0
+            mem_pct = (mem_mb / quota) * 100 if quota else None
+            break
+
     return {
         "ok": True,
         "r14": len(r14_recent),
@@ -90,6 +114,8 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
         "errors": len(errors_recent),
         "quiet_for": quiet_for,
         "last_voice": last_voice,
+        "mem_pct": mem_pct,
+        "mem_mb": mem_mb,
     }
 
 
@@ -122,7 +148,9 @@ def describe(s: dict, app: str) -> str:
     q = s["quiet_for"]
     quiet = ("no voice traffic visible" if q is None
              else f"{q:.0f}s since last voice request")
-    counts = f"R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}"
+    mem = ("mem=?" if s.get("mem_pct") is None
+           else f"mem={s['mem_pct']:.0f}%")
+    counts = f"{mem}  R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}"
 
     if sev == "critical":
         return (f"{BELL}\n{'='*64}\n"
@@ -153,6 +181,10 @@ def main() -> int:
     ap.add_argument("--interval", type=int, default=60)
     ap.add_argument("--quiet-seconds", type=int, default=90)
     ap.add_argument("--min-gap-minutes", type=int, default=30)
+    ap.add_argument("--restart-at-percent", type=float, default=90.0,
+                    help="Memory %% of quota that counts as pressure "
+                         "(default: 90). Only meaningful once the dyno has "
+                         "headroom to sit below it.")
     ap.add_argument("--min-r14", type=int, default=5,
                     help="Sustained R14 lines required before a restart is "
                          "considered (default: 5). One R14 is noise.")
@@ -189,7 +221,10 @@ def main() -> int:
             quiet_ok = q is not None and q >= args.quiet_seconds
 
             # One R14 line is noise, not a crisis. Require sustained pressure.
-            sustained = (s["r14"] >= args.min_r14) or s["r15"] or s["errors"]
+            over_mem = (s.get("mem_pct") is not None
+                        and s["mem_pct"] >= args.restart_at_percent)
+            sustained = ((s["r14"] >= args.min_r14) or s["r15"]
+                         or s["errors"] or over_mem)
 
             if not sustained:
                 print(f"   pressure seen (R14={s['r14']}) but below the "
