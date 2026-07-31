@@ -1,39 +1,6 @@
 """
 watch_memory.py — Watch the Heroku dyno for memory pressure and restart it
 only when doing so will not interrupt a participant.
-
-Why not just auto-restart on R14
---------------------------------
-Restarting drops every in-flight request. A voice participant is mid-request
-for several seconds while a multi-megabyte recording uploads, so a blind
-restart lands on exactly the people it hurts most — they are told to record
-their story again. This script therefore refuses to restart while voice
-traffic is in flight, and waits for a quiet moment instead.
-
-It reads Heroku's router logs only. It never queries the survey database and
-never pulls a data export, because those are themselves memory-expensive on
-the dyno we are trying to protect.
-
-Usage
------
-    # Report status once and exit (safe, does nothing else)
-    python watch_memory.py
-
-    # Watch continuously, reporting every 60s, still never restarting
-    python watch_memory.py --watch
-
-    # Watch and restart automatically, but only during a quiet window
-    python watch_memory.py --watch --auto-restart
-
-Options
--------
-    --app NAME          Heroku app (default: moral-survey-pilot)
-    --interval SECONDS  Poll interval when watching (default: 60)
-    --quiet-seconds N   Require N seconds with no voice upload before a
-                        restart is considered safe (default: 90)
-    --min-gap-minutes N Never restart more often than this (default: 30)
-
-Requires the Heroku CLI, logged in.
 """
 
 from __future__ import annotations
@@ -150,11 +117,20 @@ def main() -> int:
     ap.add_argument("--interval", type=int, default=60)
     ap.add_argument("--quiet-seconds", type=int, default=90)
     ap.add_argument("--min-gap-minutes", type=int, default=30)
+    ap.add_argument("--min-r14", type=int, default=5,
+                    help="Sustained R14 lines required before a restart is "
+                         "considered (default: 5). One R14 is noise.")
     args = ap.parse_args()
 
     last_restart = None
-    print(f"Watching {args.app}"
-          + ("  (auto-restart ON)" if args.auto_restart else "  (report only)"))
+    if args.auto_restart:
+        print(f"Watching {args.app}  (auto-restart ON)")
+        print("  A restart drops in-flight requests. This will only fire on\n"
+              f"  sustained pressure (>={args.min_r14} R14) AND a confirmed quiet\n"
+              f"  window (>={args.quiet_seconds}s since an observed voice request).\n"
+              "  It will NOT restart when it cannot confirm quiet.")
+    else:
+        print(f"Watching {args.app}  (report only)")
 
     while True:
         s = snapshot(args.app)
@@ -169,14 +145,30 @@ def main() -> int:
                 or datetime.now(timezone.utc) - last_restart
                 > timedelta(minutes=args.min_gap_minutes)
             )
-            quiet_ok = q is None or q >= args.quiet_seconds
+            # "No voice request seen in the log window" is NOT evidence of
+            # quiet — during busy periods the window simply does not reach
+            # back far enough. Treating that as safe is how this script
+            # restarted the app on top of active participants. Only an
+            # observed, old-enough voice request counts as quiet.
+            quiet_ok = q is not None and q >= args.quiet_seconds
 
-            if not gap_ok:
+            # One R14 line is noise, not a crisis. Require sustained pressure.
+            sustained = (s["r14"] >= args.min_r14) or s["r15"] or s["errors"]
+
+            if not sustained:
+                print(f"   pressure seen (R14={s['r14']}) but below the "
+                      f"restart threshold of {args.min_r14} — watching")
+            elif not gap_ok:
                 print("   under pressure, but restarted recently — holding off")
             elif not quiet_ok:
-                print(f"   under pressure, but a voice upload was {q:.0f}s ago "
-                      f"(need {args.quiet_seconds}s quiet) — waiting so nobody "
-                      f"loses a recording")
+                if q is None:
+                    print("   under pressure, but cannot confirm traffic is "
+                          "quiet (no voice request visible in the log window) "
+                          "— NOT restarting")
+                else:
+                    print(f"   under pressure, but a voice upload was {q:.0f}s ago "
+                          f"(need {args.quiet_seconds}s quiet) — waiting so nobody "
+                          f"loses a recording")
             else:
                 print("   under pressure and traffic is quiet -> restarting now")
                 _, restarted = heroku(["restart", "-a", args.app], timeout=180)
