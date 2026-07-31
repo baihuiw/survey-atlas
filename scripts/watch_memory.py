@@ -122,14 +122,21 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
 BELL = "\a"  # audible terminal bell, so an unattended run still gets noticed
 
 
+# A single 5xx over a 5-minute window is normal internet noise (a dropped
+# mobile connection, a closed tab mid-request). Alarming on one of those
+# trains the operator to ignore the alert. Require a cluster.
+CRITICAL_ERROR_COUNT = 4
+
+
 def severity(s: dict) -> str:
     """blind | critical | pressure | ok"""
     if not s.get("ok"):
         return "blind"
-    # Participants are actually being turned away, or the dyno is being killed.
-    if s["r15"] or s["errors"]:
+    # Participants are actually being turned away in numbers, or the dyno
+    # is being killed outright.
+    if s["r15"] or s["errors"] >= CRITICAL_ERROR_COUNT:
         return "critical"
-    if s["r14"]:
+    if s["r14"] or s["errors"]:
         return "pressure"
     return "ok"
 
@@ -163,6 +170,11 @@ def describe(s: dict, app: str) -> str:
                 f"{'='*64}")
 
     if sev == "pressure":
+        if s["errors"] and not s["r14"]:
+            return (f"[{stamp}]  ~ NOTE       {counts}   ({quiet})\n"
+                    f"            ({s['errors']} isolated failed request(s) — "
+                    f"usually a dropped connection, not a fault. "
+                    f"Watch for a cluster.)")
         return (f"[{stamp}]  ~ PRESSURE   {counts}   ({quiet})\n"
                 f"            (over memory quota but still serving; "
                 f"no participant errors yet)")
