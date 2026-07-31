@@ -86,8 +86,20 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
     r15_recent = [l for l in lines if "R15" in l and within(l, 300)]
     errors_recent = [
         l for l in lines
-        if within(l, 300) and re.search(r"status=50[0-9]|H12|H13", l)
+        if within(l, 300) and re.search(r"status=50[0-9]|code=H1[238]", l)
     ]
+    # Record WHICH failure and where. "H12 on DilemmaVocal" (slow upload)
+    # and "500 on Demographics" (application bug) demand different responses,
+    # and Heroku's log buffer is short enough that the evidence is gone
+    # within the hour if it is not captured at the time.
+    error_detail = []
+    for l in errors_recent:
+        code = re.search(r"code=(H\d+)", l)
+        st = re.search(r"status=(\d+)", l)
+        pth = re.search(r'path="/p/[^/]+/interview/(\w+)', l) or re.search(r'path="([^"?]*)', l)
+        error_detail.append("{} {}".format(
+            code.group(1) if code else (("status=" + st.group(1)) if st else "?"),
+            pth.group(1) if pth else "?"))
     voice_lines = [l for l in lines if VOICE_PATH_RE.search(l)]
     last_voice = max((parse_ts(l) for l in voice_lines if parse_ts(l)), default=None)
     quiet_for = (now - last_voice).total_seconds() if last_voice else None
@@ -114,6 +126,7 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
         "errors": len(errors_recent),
         "quiet_for": quiet_for,
         "last_voice": last_voice,
+        "error_detail": error_detail,
         "mem_pct": mem_pct,
         "mem_mb": mem_mb,
     }
@@ -163,6 +176,7 @@ def describe(s: dict, app: str) -> str:
         return (f"{BELL}\n{'='*64}\n"
                 f"[{stamp}]  *** PARTICIPANTS ARE HITTING ERRORS ***\n"
                 f"  {counts}   ({quiet})\n"
+                f"  failures: {', '.join(s.get('error_detail') or []) or 'no detail'}\n"
                 f"  This is the state that turns people away. Consider:\n"
                 f"    1. pause recruitment on the recruitment platform\n"
                 f"    2. wait for voice uploads to finish, then:\n"
@@ -171,10 +185,11 @@ def describe(s: dict, app: str) -> str:
 
     if sev == "pressure":
         if s["errors"] and not s["r14"]:
+            det = ", ".join(s.get("error_detail") or []) or "no detail"
             return (f"[{stamp}]  ~ NOTE       {counts}   ({quiet})\n"
-                    f"            ({s['errors']} isolated failed request(s) — "
-                    f"usually a dropped connection, not a fault. "
-                    f"Watch for a cluster.)")
+                    f"            {s['errors']} isolated failure(s): {det}\n"
+                    f"            (H27/H12 = participant connection; "
+                    f"H13/500 = server-side, tell Claude)")
         return (f"[{stamp}]  ~ PRESSURE   {counts}   ({quiet})\n"
                 f"            (over memory quota but still serving; "
                 f"no participant errors yet)")
