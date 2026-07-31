@@ -93,17 +93,53 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
     }
 
 
-def describe(s: dict) -> str:
-    stamp = datetime.now().strftime("%H:%M:%S")
+BELL = "\a"  # audible terminal bell, so an unattended run still gets noticed
+
+
+def severity(s: dict) -> str:
+    """blind | critical | pressure | ok"""
     if not s.get("ok"):
-        return (f"[{stamp}] !! CANNOT SEE THE APP — could not read logs "
-                f"(expired `heroku login`? network?). Status unknown, NOT healthy. "
-                f"Re-run `heroku login`.")
+        return "blind"
+    # Participants are actually being turned away, or the dyno is being killed.
+    if s["r15"] or s["errors"]:
+        return "critical"
+    if s["r14"]:
+        return "pressure"
+    return "ok"
+
+
+def describe(s: dict, app: str) -> str:
+    stamp = datetime.now().strftime("%H:%M:%S")
+    sev = severity(s)
+
+    if sev == "blind":
+        return (f"{BELL}\n{'!'*64}\n"
+                f"[{stamp}]  CANNOT SEE THE APP — status UNKNOWN, not healthy.\n"
+                f"  Could not read logs (expired `heroku login`? network?).\n"
+                f"  Fix with:  heroku login\n"
+                f"{'!'*64}")
+
     q = s["quiet_for"]
-    quiet = "no voice traffic seen in this window" if q is None else f"{q:.0f}s since last voice request"
-    health = "PRESSURE" if (s["r14"] or s["r15"]) else "healthy"
-    return (f"[{stamp}] {health}  "
-            f"R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}  ({quiet})")
+    quiet = ("no voice traffic visible" if q is None
+             else f"{q:.0f}s since last voice request")
+    counts = f"R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}"
+
+    if sev == "critical":
+        return (f"{BELL}\n{'='*64}\n"
+                f"[{stamp}]  *** PARTICIPANTS ARE HITTING ERRORS ***\n"
+                f"  {counts}   ({quiet})\n"
+                f"  This is the state that turns people away. Consider:\n"
+                f"    1. pause recruitment on the recruitment platform\n"
+                f"    2. wait for voice uploads to finish, then:\n"
+                f"       heroku restart -a {app}\n"
+                f"{'='*64}")
+
+    if sev == "pressure":
+        return (f"[{stamp}]  ~ PRESSURE   {counts}   ({quiet})\n"
+                f"            (over memory quota but still serving; "
+                f"no participant errors yet)")
+
+    return f"[{stamp}]    healthy    {counts}   ({quiet})"
 
 
 def main() -> int:
@@ -134,7 +170,7 @@ def main() -> int:
 
     while True:
         s = snapshot(args.app)
-        print(describe(s))
+        print(describe(s, args.app))
 
         # Never act on a reading we could not actually take.
         under_pressure = bool(s.get("ok") and (s["r14"] or s["r15"] or s["errors"]))
