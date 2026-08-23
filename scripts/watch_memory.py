@@ -6,6 +6,7 @@ only when doing so will not interrupt a participant.
 from __future__ import annotations
 
 import argparse
+import base64
 import re
 import subprocess
 import sys
@@ -28,6 +29,29 @@ MEM_PCT_RE = re.compile(r"mem=(\d+)M\(([\d.]+)%\)")
 MEM_SAMPLE_RE = re.compile(r"sample#memory_total=([\d.]+)MB")
 MEM_QUOTA_RE = re.compile(r"sample#memory_quota=([\d.]+)MB")
 
+# The participant link. Pressing Start on the welcome page requests
+# /room/<name>?welcome_page_ok=1… and oTree answers 302 (a slot was issued)
+# or 404 with the bare text "Session is full." (no slots left). The 404 is
+# the exact thing a turned-away participant sees, so it is the one signal
+# that cannot be explained away as network noise.
+ROOM_START_RE = re.compile(r'path="/room/[^"]*welcome_page_ok')
+ROOM_NAME = "survey_main"
+
+# Slot count, read straight from the database on a one-off dyno (the REST
+# API does not expose which slots are used). Slow (~15s) but only runs
+# every --slots-every seconds.
+SLOT_SQL = r"""
+import os, psycopg2
+c = psycopg2.connect(os.environ['DATABASE_URL']); cur = c.cursor()
+cur.execute('''SELECT s.code, count(*) FILTER (WHERE p.visited), count(*)
+               FROM otree_participant p
+               JOIN otree_session s ON s.id = p.session_id
+               JOIN otree_roomtosession r ON r.session_id = s.id
+               WHERE r.room_name = %s GROUP BY s.code''', (os.environ['ROOM'],))
+for code, used, total in cur.fetchall():
+    print('SLOTS', code, used, total)
+"""
+
 
 def heroku(args: list, timeout: int = 60):
     """Run a heroku command. Returns (stdout, ok).
@@ -38,8 +62,11 @@ def heroku(args: list, timeout: int = 60):
     worse than no monitor at all.
     """
     try:
+        # stdin closed on purpose: with a piped stdin the Heroku CLI reads it
+        # and fails with "Couldn't find that app".
         out = subprocess.run(
-            ["heroku"] + args, capture_output=True, text=True, timeout=timeout
+            ["heroku"] + args, capture_output=True, text=True, timeout=timeout,
+            stdin=subprocess.DEVNULL,
         )
     except FileNotFoundError:
         print("Heroku CLI not found. Install it or run this where `heroku` works.",
@@ -104,6 +131,12 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
     last_voice = max((parse_ts(l) for l in voice_lines if parse_ts(l)), default=None)
     quiet_for = (now - last_voice).total_seconds() if last_voice else None
 
+    # Start-button clicks on the participant link in the last 5 minutes:
+    # how many got in (302) and how many were refused "Session is full" (404).
+    room_lines = [l for l in lines if ROOM_START_RE.search(l) and within(l, 300)]
+    starts = sum(1 for l in room_lines if "status=302" in l)
+    full_refusals = sum(1 for l in room_lines if "status=404" in l)
+
     # Most recent memory reading, whichever format is available.
     mem_pct = mem_mb = None
     for l in reversed(lines):
@@ -129,7 +162,49 @@ def snapshot(app: str, lookback_lines: int = 400) -> dict:
         "error_detail": error_detail,
         "mem_pct": mem_pct,
         "mem_mb": mem_mb,
+        "starts": starts,
+        "full": full_refusals,
     }
+
+
+def slot_counts(app: str, room: str = ROOM_NAME):
+    """(session_code, used, total) for the session in the room, or None.
+
+    None means "could not read it" (expired login, no session in the room,
+    one-off dyno failed) — never "zero slots".
+    """
+    b64 = base64.b64encode(SLOT_SQL.encode()).decode()
+    out, ok = heroku(["run", "--no-tty", "-a", app, "-e", "ROOM=" + room, "--",
+                      "bash", "-c", "echo {} | base64 -d | python".format(b64)],
+                     timeout=240)
+    if not ok:
+        return None
+    for line in out.splitlines():
+        m = re.search(r"SLOTS (\w+) (\d+) (\d+)", line)
+        if m:
+            return m.group(1), int(m.group(2)), int(m.group(3))
+    return None
+
+
+def describe_slots(slots, warn_free: int) -> str:
+    stamp = datetime.now().strftime("%H:%M:%S")
+    if slots is None:
+        return (f"[{stamp}]  ~ NOTE       slot count unavailable (no session in the "
+                f"room, or `heroku run` failed) — check {ROOM_NAME} in the admin Rooms page")
+    code, used, total = slots
+    free = total - used
+    line = f"[{stamp}]    slots      {code}  {used}/{total} used, {free} free"
+    if free <= 0:
+        return (f"{BELL}\n{'='*64}\n"
+                f"[{stamp}]  *** SESSION {code} IS FULL — every click on the link is refused ***\n"
+                f"  Fix (same link, ~1 minute):\n"
+                f"    python scripts/new_room_session.py --yes\n"
+                f"{'='*64}")
+    if free <= warn_free:
+        return (f"{BELL}\n{line}\n"
+                f"            !! only {free} slots left — add a new session BEFORE it fills:\n"
+                f"               python scripts/new_room_session.py --yes")
+    return line
 
 
 BELL = "\a"  # audible terminal bell, so an unattended run still gets noticed
@@ -142,9 +217,14 @@ CRITICAL_ERROR_COUNT = 4
 
 
 def severity(s: dict) -> str:
-    """blind | critical | pressure | ok"""
+    """blind | full | critical | pressure | ok"""
     if not s.get("ok"):
         return "blind"
+    # "Session is full." — no memory problem at all, the session simply has
+    # no slots left. Every participant is refused until a new session is
+    # created in the room.
+    if s.get("full"):
+        return "full"
     # Participants are actually being turned away in numbers, or the dyno
     # is being killed outright.
     if s["r15"] or s["errors"] >= CRITICAL_ERROR_COUNT:
@@ -170,7 +250,18 @@ def describe(s: dict, app: str) -> str:
              else f"{q:.0f}s since last voice request")
     mem = ("mem=?" if s.get("mem_pct") is None
            else f"mem={s['mem_pct']:.0f}%")
-    counts = f"{mem}  R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}"
+    counts = (f"{mem}  R14={s['r14']} R15={s['r15']} 5xx/timeouts={s['errors']}"
+              f"  starts(5m)={s.get('starts', 0)}")
+
+    if sev == "full":
+        return (f"{BELL}\n{'='*64}\n"
+                f"[{stamp}]  *** SESSION IS FULL — {s['full']} participant(s) refused in the last 5 min ***\n"
+                f"  {counts}\n"
+                f"  Not a memory problem: the session has no participant slots left,\n"
+                f"  so every click on the link gets the text \"Session is full.\"\n"
+                f"  Fix (keeps the same link, ~1 minute):\n"
+                f"    python scripts/new_room_session.py --yes\n"
+                f"{'='*64}")
 
     if sev == "critical":
         return (f"{BELL}\n{'='*64}\n"
@@ -215,6 +306,12 @@ def main() -> int:
     ap.add_argument("--min-r14", type=int, default=5,
                     help="Sustained R14 lines required before a restart is "
                          "considered (default: 5). One R14 is noise.")
+    ap.add_argument("--slots-every", type=int, default=600,
+                    help="Seconds between participant-slot counts (default: "
+                         "600). Each count runs a one-off dyno for ~15s.")
+    ap.add_argument("--slots-warn", type=int, default=100,
+                    help="Ring the bell when this many slots or fewer remain "
+                         "(default: 100 — about two busy hours).")
     args = ap.parse_args()
 
     last_restart = None
@@ -226,10 +323,20 @@ def main() -> int:
               "  It will NOT restart when it cannot confirm quiet.")
     else:
         print(f"Watching {args.app}  (report only)")
+    print(f"  Participant slots are counted every {args.slots_every}s; "
+          f"bell at <={args.slots_warn} free.")
 
+    last_slots_check = None
     while True:
         s = snapshot(args.app)
         print(describe(s, args.app))
+
+        # Slot count: slow (one-off dyno), so only every --slots-every seconds,
+        # and always on the first pass so a one-shot run shows it too.
+        now = time.monotonic()
+        if last_slots_check is None or now - last_slots_check >= args.slots_every:
+            print(describe_slots(slot_counts(args.app), args.slots_warn))
+            last_slots_check = now
 
         # Never act on a reading we could not actually take.
         under_pressure = bool(s.get("ok") and (s["r14"] or s["r15"] or s["errors"]))
@@ -282,6 +389,10 @@ def main() -> int:
                 print("\nCould not read the app's logs, so its health is UNKNOWN.")
                 print("Run `heroku login`, then try again.")
                 return 3
+            if s.get("full"):
+                print("\nThe session is FULL. Participants cannot enter until you run:")
+                print("  python scripts/new_room_session.py --yes")
+                return 4
             if under_pressure:
                 print("\nUnder memory pressure. Safe options:")
                 print("  * pause recruitment, then restart")
