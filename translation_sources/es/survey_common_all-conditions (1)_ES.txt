@@ -1,0 +1,649 @@
+Antes de empezar
+
+¿Cuál es más larga, la línea azul o la roja?
+
+Línea azul
+
+Línea roja
+
+Ninguna (tienen el mismo tamaño)
+
+Continuar
+
+Consentimiento para participar en una investigación
+
+Universidad Estatal de Ohio
+
+Título del estudio: Encuesta sobre creencias morales. Número de protocolo: STUDY20251931. Investigador: Kurt Gray, gray.1750@osu.edu. Promotor: Universidad Estatal de Ohio
+
+Este es un formulario de consentimiento para participar en una investigación. Contiene información importante sobre este estudio y sobre lo que puede esperar si decide participar. Su participación es voluntaria.
+
+Le rogamos que analice detenidamente la información. No dude en plantear cualquier pregunta antes de decidir si desea participar o no.
+
+Objetivo
+
+El objetivo de este estudio es analizar cómo abordan las cuestiones morales complejas personas procedentes de distintos entornos culturales, políticos y morales. Mediante la recopilación de respuestas abiertas y juicios morales, nuestro objetivo es comprender mejor los valores que determinan la toma de decisiones éticas en las distintas regiones. Los datos se utilizarán para entrenar modelos de lenguaje a gran escala (LLM) con el fin de reflejar mejor la diversidad moral a nivel mundial y las preferencias individuales. Este estudio contribuye a la investigación científica sobre el razonamiento moral mediante el uso de los datos recopilados para modelar los procesos de toma de decisiones morales.
+
+Procedimientos/Tareas
+
+Este estudio consistirá en responder a preguntas de opción múltiple y, posiblemente, en redactar o grabar respuestas breves sobre dilemas morales.
+
+La información que nos facilite se utilizará para ayudar a los investigadores a comprender mejor cómo piensan las personas de distintos orígenes sobre cuestiones morales y sociales. Estas respuestas también pueden utilizarse para entrenar y evaluar programas informáticos conocidos como «modelos de lenguaje a gran escala» (LLM), que son sistemas de inteligencia artificial capaces de generar texto y responder a preguntas utilizando el lenguaje humano. Sus datos podrían utilizarse para ayudar a que estos modelos reflejen mejor la diversidad moral global y las preferencias individuales, para comprobar en qué medida comprenden las perspectivas morales a partir de información diferente, y para mejorar su precisión y equidad en todas las culturas. En sus respuestas, le rogamos que no incluya ninguna información que permita identificarle, como su nombre, datos de contacto o referencias a personas o lugares concretos que puedan revelar su identidad.
+
+Duración
+
+Su participación en este estudio le llevará aproximadamente 12 minutos. Puede abandonar el estudio en cualquier momento. Si decide dejar de participar en el estudio, no se le impondrá ninguna sanción y no perderá ninguna de las prestaciones a las que, de otro modo, tendría derecho. Su decisión no afectará a su relación futura con la Universidad Estatal de Ohio.
+
+Riesgos y beneficios
+
+Existe un riesgo mínimo de que se produzca una violación de la confidencialidad, ya que su identificación de empleado está vinculada a su identidad a través de la plataforma Connect. Para minimizar este riesgo, su ID de trabajador se recopilará inicialmente únicamente para garantizar que reciba el pago correspondiente y, posteriormente, se eliminará del conjunto de datos.
+
+Puede que existan riesgos poco frecuentes o hasta ahora desconocidos. Debería comunicar cualquier problema al investigador.
+
+La investigación tiene por objeto beneficiar a la sociedad mediante la adquisición de nuevos conocimientos. Su participación en este estudio de investigación no le reportará ningún beneficio personal.
+
+Confidencialidad
+
+Nos esforzaremos por garantizar que nadie pueda ver sus respuestas en línea sin su autorización. Sin embargo, dado que utilizamos Internet, existe la posibilidad de que alguien pueda acceder a sus respuestas en línea sin su permiso. En algunos casos, esta información podría utilizarse para identificarle.
+
+Asimismo, pueden darse circunstancias en las que sea necesario divulgar esta información. Por ejemplo, la información personal relativa a su participación en este estudio podría divulgarse si así lo exige la legislación estatal. Asimismo, sus registros podrían ser revisados por los siguientes grupos (según sea aplicable a la investigación):
+
+La Oficina de Protección de los Sujetos de Investigación u otros organismos reguladores federales, estatales o internacionales.
+
+El Comité de Ética de Investigación de la Universidad Estatal de Ohio o la Oficina de Prácticas de Investigación Responsables.
+
+Es posible que el personal autorizado de la Universidad Estatal de Ohio que no participe en el estudio tenga conocimiento de que usted está participando en un estudio de investigación y tenga acceso a su información.
+
+El patrocinador, si lo hubiera, o el organismo (incluida la Administración de Alimentos y Medicamentos, en el caso de investigaciones reguladas por la FDA) que respalde el estudio.
+
+Si nos envía una respuesta en formato de audio o por escrito, es posible que la grabación de audio o la respuesta escrita se transcriban o traduzcan mediante herramientas automáticas de transcripción o traducción, como Whisper, y/o por traductores humanos o personal de investigación. Le rogamos que no incluya información que permita identificarle en las respuestas de audio o escritas. Podemos compartir datos anonimizados, incluidas las transcripciones de las grabaciones de audio, en un repositorio de datos abierto. No obstante, los datos que se pongan a disposición del público no incluirán grabaciones de audio sin editar ni información que permita identificar a las personas.
+
+Investigaciones futuras
+
+Su información anonimizada podrá utilizarse o compartirse con otros investigadores sin necesidad de que usted dé su consentimiento informado adicional.
+
+Incentivos
+
+Recibirá 3,48 dólares por completar esta encuesta. Las respuestas a las encuestas de las que se sospeche que son fraudulentas (por ejemplo, bots o participantes falsos) no recibirán incentivos económicos de forma inmediata y es posible que se les solicite una prueba de identidad adicional.
+
+Por ley, los pagos a los participantes se consideran ingresos sujetos a impuestos.
+
+Derechos de los participantes
+
+Puede negarse a participar en este estudio sin que ello suponga ninguna sanción ni la pérdida de las prestaciones a las que, de otro modo, tendría derecho. Si usted es estudiante o empleado de la Universidad Estatal de Ohio, su decisión no afectará a sus notas ni a su situación laboral.
+
+Si decide participar en el estudio, podrá dejar de hacerlo en cualquier momento sin que ello le suponga ninguna sanción ni la pérdida de prestaciones. Al aceptar participar, no renuncia a ningún derecho legal personal que pueda tener como participante en este estudio.
+
+Se ha determinado que este estudio está exento de la revisión del Comité de Ética en Investigación.
+
+Contacto y preguntas
+
+Si tiene alguna pregunta, duda o reclamación sobre el estudio, puede ponerse en contacto con el investigador principal, Kurt Gray, en la dirección gray.1750@osu.edu.
+
+Si tiene alguna pregunta sobre sus derechos como participante en este estudio o desea comentar otras inquietudes o reclamaciones relacionadas con el mismo con alguien que no forme parte del equipo de investigación, puede ponerse en contacto con la Oficina de Prácticas de Investigación Responsables llamando al 1-800-678-6251 o escribiendo a hsconcerns@osu.edu.
+
+Prestar su consentimiento
+
+He leído (o alguien me ha leído) esta página y soy consciente de que se me está pidiendo que participe en un estudio de investigación. He tenido la oportunidad de formular preguntas y he recibido respuestas que me han satisfecho plenamente. Acepto voluntariamente participar en este estudio. Al aceptar participar, no renuncio a ningún derecho legal.
+
+Para imprimir o guardar una copia de esta página, seleccione el botón de impresión de su navegador web.
+
+¿Da usted su consentimiento para participar en este estudio?
+
+Sí
+
+No
+
+Continuar
+
+Su experiencia
+Unas cuantas preguntas sobre su opinión acerca de esta tarea
+
+¿En qué medida considera que ha podido transmitir su razonamiento moral?
+
+No he podido 
+Ligeramente
+En cierta medida
+Moderadamente
+Bastante
+Muchísimo
+Extremadamente
+
+Sin ningún esfuerzo
+Con un pequeño esfuerzo
+Con algo de esfuerzo
+Con esfuerzo moderado
+Con bastante esfuerzo
+Con mucho esfuerzo
+Con esfuerzo extremo
+
+¿Hay algo más que le gustaría compartir sobre su experiencia con esta tarea?
+
+Ya casi ha terminado
+A continuación describimos brevemente a algunas personas. Por favor, lea cada descripción y díganos en qué medida cada persona se parece o no a usted.
+
+Somos completamente diferentes
+No nos parecemos
+Nos parecemos algo
+Nos parecemos un poco
+Nos parecemos
+Nos parecemos mucho
+
+Para ellos es importante pensar nuevas ideas y ser creativos. Les gusta hacer las cosas a su manera, con un toque original.
+Para ellos es importante ser ricos. Quieren tener mucho dinero y cosas caras.
+Consideran que es importante que todas las personas del mundo reciban un trato igualitario. Consideran que todo el mundo debería tener las mismas oportunidades en la vida.
+Para ellos es importante demostrar sus capacidades. Quieren que la gente admire lo que hacen.
+Para ellos es importante vivir en un entorno seguro. Evitan todo aquello que pueda poner en peligro su seguridad.
+Les gustan las sorpresas y siempre están buscando cosas nuevas que hacer. Consideran que es importante hacer muchas cosas diferentes en la vida.
+Creen que las personas deben hacer lo que se les dice. Consideran que las personas deben cumplir las normas en todo momento, incluso cuando nadie está mirando.
+Para ellos es importante escuchar a personas que son diferentes a ellos. Aunque no estén de acuerdo con esas personas, siguen queriendo comprenderlas.
+Para ellos es importante ser humildes y modestos. Intentan no llamar la atención.
+Para ellos es importante pasarlo bien. Les gusta «darse un capricho».
+Para ellos es importante tomar sus propias decisiones sobre lo que hacen. Les gusta ser libres y no depender de los demás.
+Para ellos es muy importante ayudar a las personas que les rodean. Quieren velar por el bienestar de esas personas.
+Para ellos es importante tener mucho éxito. Esperan que la gente reconozca sus logros.
+Para ellos es importante que el Gobierno garantice su seguridad frente a cualquier amenaza. Quieren que el Estado sea fuerte para que pueda defender a sus ciudadanos.
+Buscan aventuras y les gusta asumir riesgos. Quieren llevar una vida emocionante.
+Para ellos es importante comportarse siempre de forma adecuada. Quieren evitar hacer cualquier cosa que la gente pudiera considerar incorrecta.
+Para ellos es importante ganarse el respeto de los demás. Quieren que la gente haga lo que ellos dicen.
+Para ellos es importante ser leales con sus amigos. Quieren dedicarse a las personas cercanas a ellos.
+Están firmemente convencidos de que las personas deben cuidar la naturaleza. Para ellos es importante cuidar el medio ambiente.
+La tradición es importante para ellos. Intentan seguir las costumbres que les han transmitido su religión o su familia.
+Aprovechan cualquier ocasión que se les presenta para divertirse. Para ellos es importante hacer cosas que les proporcionen placer.
+
+Continuar
+
+Acerca de usted
+
+Ya casi ha terminado, solo queda un poco de información sobre usted
+
+Último paso
+
+¿Cuál es su género?
+
+Hombre
+
+Mujer
+
+No binario
+
+Otro género no especificado aquí (por favor, especifique)
+
+Prefiero no responder
+
+¿Cuántos años tiene?
+
+¿Cuál de estas opciones describe mejor su origen étnico o racial? Seleccione todas las opciones que correspondan.
+
+Nativo americano o nativo de Alaska
+
+Asiático
+
+Negro o afroamericano
+
+Latino/a/x
+
+De Oriente Medio o del norte de África
+
+Nativo de Hawái u otra isla del Pacífico
+
+Blanco
+
+Otra raza o etnia (por favor, especifique)
+
+Prefiero no responder
+
+¿Cómo describiría usted su origen étnico o cultural?
+
+¿En qué país vive usted?
+Selecciónelo...
+
+Afganistán
+
+Albania
+
+Argelia
+
+Andorra
+
+Angola
+
+Argentina
+
+Armenia
+
+Australia
+
+Austria
+
+Azerbaiyán
+
+Bahamas
+
+Bahrein
+
+Bangladesh
+
+Barbados
+
+Bielorrusia
+
+Bélgica
+
+Belice
+
+Benín
+
+Bután
+
+Bolivia
+
+Bosnia y Herzegovina
+
+Botsuana
+
+Brasil
+
+Brunei
+
+Bulgaria
+
+Burkina Faso
+
+Burundi
+
+Camboya
+
+Camerún
+
+Canadá
+
+República Centroafricana
+
+Chad
+
+Chile
+
+China
+
+Colombia
+
+Congo
+
+Costa Rica
+
+Croacia
+
+Cuba
+
+Chipre
+
+República Checa
+
+Dinamarca
+
+República Dominicana
+
+Ecuador
+
+Egipto
+
+El Salvador
+
+Estonia
+
+Etiopía
+
+Fiji
+
+Finlandia
+
+Francia
+
+Gabón
+
+Gambia
+
+Georgia
+
+Alemania
+
+Ghana
+
+Grecia
+
+Guatemala
+
+Guinea
+
+Haití
+
+Honduras
+
+Hungría
+
+Islandia
+
+India
+
+Indonesia
+
+Irán
+
+Irak
+
+Irlanda
+
+Israel
+
+Italia
+
+Jamaica
+
+Japón
+
+Jordania
+
+Kazajistán
+
+Kenia
+
+Kuwait
+
+Kirguistán
+
+Laos
+
+Letonia
+
+Líbano
+
+Libia
+
+Lituania
+
+Luxemburgo
+
+Madagascar
+
+Malaui
+
+Malasia
+
+Malí
+
+Malta
+
+México
+
+Moldavia
+
+Mongolia
+
+Montenegro
+
+Marruecos
+
+Mozambique
+
+Myanmar
+
+Nepal
+
+Países Bajos
+
+Nueva Zelanda
+
+Nicaragua
+
+Níger
+
+Nigeria
+
+Corea del Norte
+
+Macedonia del Norte
+
+Noruega
+
+Omán
+
+Pakistán
+
+Panamá
+
+Paraguay
+
+Perú
+
+Filipinas
+
+Polonia
+
+Portugal
+
+Qatar
+
+Rumanía
+
+Rusia
+
+Ruanda
+
+Arabia Saudí
+
+Senegal
+
+Serbia
+
+Singapur
+
+Eslovaquia
+
+Eslovenia
+
+Somalia
+
+Sudáfrica
+
+Corea del Sur
+
+España
+
+Sri Lanka
+
+Sudán
+
+Suecia
+
+Suiza
+
+Siria
+
+Taiwán
+
+Tayikistán
+
+Tanzania
+
+Tailandia
+
+Togo
+
+Trinidad y Tobago
+
+Túnez
+
+Turquía
+
+Turkmenistán
+
+Uganda
+
+Ucrania
+
+Emiratos Árabes Unidos
+
+Reino Unido
+
+Estados Unidos
+
+Uruguay
+
+Uzbekistán
+
+Venezuela
+
+Vietnam
+
+Yemen
+
+Zambia
+
+Zimbabue
+
+Otro
+
+¿Cuántos habitantes tiene el publo o la ciudad en la que vive actualmente?
+
+Menos de 1.000
+
+De 1.000 a 9.999
+
+De 10.000 a 49.999
+
+De 50.000 a 99.999
+
+De 100.000 a 249.999
+
+De 250.000 a 499.999
+
+De 500.000 a 999.999
+
+De 1 millón a 4.999.999
+
+5 millones o más
+
+Prefiero no responder
+
+¿Cuál es su orientación religiosa?
+
+Agnóstico
+
+Ateo
+
+Bahá'í
+
+Budista
+
+Católico
+
+Cristiano (no confesional)
+
+Ortodoxo oriental
+
+Hindú
+
+Judío
+
+Musulmán
+
+Protestante
+
+Sij
+
+Religión espiritual o popular
+
+Otra religión (por favor, especifique)
+
+Prefiero no responder
+
+¿Qué importancia tiene la religión en su vida?
+No tiene ninguna importancia
+
+Es muy importante
+
+Prefiero no decirlo
+
+¿Qué importancia tienen las creencias religiosas para su identidad?
+No tienen ninguna importancia
+
+Son muy importantes
+
+Prefiero no responder
+
+¿Cuál es el nivel de estudios más alto que ha completado?
+
+Educación primaria incompleta
+
+Educación primaria
+
+Educación secundaria incompleta
+
+Título de educación secundaria o equivalente (GED)
+
+Título universitario de dos años (junior college)
+
+Título de grado universitario
+
+Título de máster
+
+Doctorado
+
+Título profesional (MD, JD, DDS, etc.)
+
+Otro (especifique)
+
+Ninguna de las anteriores
+
+Prefiero no responder
+
+¿En qué punto del espectro político se situaría?
+Muy liberal
+
+Muy conservador
+
+Prefiero no responder
+
+En una escala del 1 al 10, en la que el 1 corresponde al grupo con los ingresos más bajos y el 10 al grupo con los ingresos más altos de su país, ¿en qué grupo situaría su hogar? Le rogamos que tenga en cuenta todas las fuentes de ingresos, incluidos los sueldos, los salarios, las pensiones y otros ingresos.
+Grupo más bajo
+
+Grupo más alto
+
+Prefiero no responder
+
+A veces, las personas se describen a sí mismas como pertenecientes a la clase trabajadora, a la clase media, a la clase alta o a la clase baja. ¿A cuál de ellas diría usted que pertenece?
+
+Clase alta
+
+Clase media-alta
+
+Clase media-baja
+
+Clase trabajadora
+
+Clase baja
+
+Prefiero no responder
+
+¿Son todas las líneas grises PERFECTAMENTE RECTAS/HORIZONTALES o INCLINADAS/DIAGONALES?
+
+Rectas / horizontales
+
+Inclinadas / diagonales
+
+¿Ha habido algún aspecto de esta encuesta que no le haya quedado claro? ¿Tiene alguna sugerencia para mejorarlo?
+
+Continuar
+
+Gracias
+
+Sus respuestas han quedado registradas
+
+Completado
+
+Estudio finalizado
+
+Gracias por participar en el estudio Atlas Moral Beliefs. Sus respuestas nos ayudarán a comprender cómo razonan las personas de diferentes culturas ante los dilemas éticos y contribuirán a la investigación sobre cómo armonizar la inteligencia artificial con los diversos valores humanos.
+
+Si tiene alguna pregunta sobre este estudio, póngase en contacto con el equipo de investigación.

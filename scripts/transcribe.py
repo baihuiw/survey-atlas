@@ -85,11 +85,26 @@ CUSTOM_B64 = "base64_data"
 
 
 def _detect_format(df) -> str:
-    if ALL_APPS_COND in df.columns:
+    if ALL_APPS_COND in df.columns or "voice_i18n.1.player.condition" in df.columns:
         return ALL_APPS_FMT
     if CUSTOM_B64 in df.columns and CUSTOM_PCODE in df.columns:
         return CUSTOM_FMT
     return ""
+
+
+def _wide_prefix(row):
+    for prefix in ("interview.1.player.", "voice_i18n.1.player."):
+        if row.get(prefix + "condition") == "vocal":
+            return prefix
+    return "interview.1.player."
+
+
+def _row_duration(row, fmt):
+    column = _wide_prefix(row) + "voice_duration_seconds" if fmt == ALL_APPS_FMT else "voice_duration_seconds"
+    try:
+        return float(row.get(column) or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def _transcribe_bytes(audio_bytes: bytes, mime: str, model: str, language: str | None) -> tuple[str, str]:
@@ -148,7 +163,7 @@ def _extract_audio(row, fmt: str) -> tuple[bytes | None, str]:
         except Exception:
             return None, ""
     # all-apps format: audio is JSON-wrapped
-    raw = row.get(ALL_APPS_AUDIO, "") or "[]"
+    raw = row.get(_wide_prefix(row) + "audio_json", "") or "[]"
     try:
         entries = json.loads(raw)
     except Exception:
@@ -257,7 +272,8 @@ def main() -> int:
 
     todo: list[int] = []
     for idx, row in df.iterrows():
-        if row.get(cond_col) != "vocal":
+        condition = row.get(_wide_prefix(row) + "condition") if fmt == ALL_APPS_FMT else row.get(cond_col)
+        if condition != "vocal":
             continue
         pcode = row.get(pcode_col, "")
         if pcode in existing:
@@ -279,19 +295,12 @@ def main() -> int:
                 n_with_audio += 1
                 size_kb = len(audio_bytes) / 1024
                 # Duration: explicit column if available, else estimate from byte size.
-                if fmt == ALL_APPS_FMT:
-                    try:
-                        dur_val = float(r.get(ALL_APPS_DURATION) or 0)
-                    except ValueError:
-                        dur_val = 0
-                    if dur_val == 0:
-                        dur_val = _estimate_duration_seconds(audio_bytes)
-                        dur_src = "est"
-                    else:
-                        dur_src = "exact"
-                else:
+                dur_val = _row_duration(r, fmt)
+                if dur_val <= 0:
                     dur_val = _estimate_duration_seconds(audio_bytes)
                     dur_src = "est"
+                else:
+                    dur_src = "recorded"
                 total_sec += dur_val
                 print(f"  - {r.get(pcode_col, '?'):>14}  ({size_kb:>6.1f} KB, ~{dur_val:>5.1f}s {dur_src}, {mime or 'n/a'})")
             else:
@@ -301,7 +310,7 @@ def main() -> int:
                 f"\nEst. total audio: {total_sec/60:.1f} min from {n_with_audio} clips"
                 f"  →  whisper-1 cost ≈ ${total_sec/60*0.006:.2f}"
             )
-            if fmt == CUSTOM_FMT:
+            if fmt == CUSTOM_FMT and "voice_duration_seconds" not in df.columns:
                 print(
                     "  (duration estimated from base64 byte size — typically ±25%; "
                     "for the exact figure run dry-run against the all-apps export instead.)"

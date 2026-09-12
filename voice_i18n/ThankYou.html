@@ -1,0 +1,68 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>{{ t.c341 }}</h1>
+  <p>{{ t.c342 }}</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 100%"></div></div>
+  <span class="survey-progress-label">{{ t.c343 }}</span>
+</div>
+
+<div class="survey-card" style="text-align: center;">
+  <p style="font-size: 2rem; margin: 0 0 0.75rem; color: var(--atlas-accent);">&#10003;</p>
+  <h2 style="margin-bottom: 0.75rem;">{{ t.c344 }}</h2>
+  <p class="survey-body" style="color: var(--atlas-muted);">{{ t.c345 }}</p>
+  <p class="survey-body" style="color: var(--atlas-muted); font-size: 0.85rem; margin-top: 1rem;">{{ t.c346 }}</p>
+</div>
+
+{% if completion_url %}
+<div class="survey-card" style="text-align: center;" id="completion-box"
+     data-completion-url="{{ completion_url }}">
+  <p class="survey-body" style="margin-bottom: 0.9rem;">
+    <span>{{ t.ui_redirect_message }}</span> <span id="redirect-countdown"></span>
+  </p>
+  <a href="{{ completion_url }}" class="otree-btn-next btn btn-primary"
+     style="display: inline-block; width: auto; padding: 0.85rem 1.75rem; text-decoration: none;">{{ t.ui_redirect_link }}</a>
+</div>
+
+<script>
+(function() {
+  var box = document.getElementById('completion-box');
+  if (!box) return;
+  var url = box.getAttribute('data-completion-url');
+  if (!url) return;
+
+  // Give participants a moment to see the debrief, then send them to the
+  // recruitment platform so their submission is credited. The button above
+  // stays visible as a fallback if this redirect is blocked.
+  var seconds = 3;
+  var el = document.getElementById('redirect-countdown');
+  function tick() {
+    if (el) {
+      el.textContent = seconds > 0
+        ? atlasText('ui_redirect_count', {seconds: seconds})
+        : atlasText('ui_redirect_now');
+    }
+    if (seconds <= 0) {
+      // replace() so the browser Back button cannot re-enter the survey.
+      window.location.replace(url);
+      return;
+    }
+    seconds -= 1;
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+{% endif %}
+{% endblock %}

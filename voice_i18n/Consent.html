@@ -1,0 +1,82 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>{{ t.c006 }}</h1>
+  <p>{{ t.c007 }}</p>
+</div>
+
+<div class="survey-card">
+  <div class="consent-meta">{{ t.c008 }}</div>
+
+  <div class="consent-doc">
+    <p>{{ t.c009 }}</p>
+    <p>{{ t.c010 }}</p>
+
+    <h2>{{ t.c011 }}</h2>
+    <p>{{ t.c012 }}</p>
+
+    <h2>{{ t.c013 }}</h2>
+    <p>{{ t.c014 }}</p>
+    <p>{{ t.c015 }}</p>
+
+    <h2>{{ t.c016 }}</h2>
+    <p>{{ t.c017 }}</p>
+
+    <h2>{{ t.c018 }}</h2>
+    <p>{{ t.c019 }}</p>
+    <p>{{ t.c020 }}</p>
+    <p>{{ t.c021 }}</p>
+
+    <h2>{{ t.c022 }}</h2>
+    <p>{{ t.c023 }}</p>
+    <p>{{ t.c024 }}</p>
+    <ul>
+      <li>{{ t.c025 }}</li>
+      <li>{{ t.c026 }}</li>
+      <li>{{ t.c027 }}</li>
+      <li>{{ t.c028 }}</li>
+    </ul>
+    <p>{{ t.c029 }}</p>
+
+    <h2>{{ t.c030 }}</h2>
+    <p>{{ t.c031 }}</p>
+
+    <h2>{{ t.c032 }}</h2>
+    <p>{{ t.c033 }}</p>
+    <p>{{ t.c034 }}</p>
+
+    <h2>{{ t.c035 }}</h2>
+    <p>{{ t.c036 }}</p>
+    <p>{{ t.c037 }}</p>
+    <p>{{ t.c038 }}</p>
+
+    <h2>{{ t.c039 }}</h2>
+    <p>{{ t.c040 }}</p>
+    <p>{{ t.c041 }}</p>
+
+    <h2>{{ t.c042 }}</h2>
+    <p>{{ t.c043 }}</p>
+    <p>{{ t.c044 }}</p>
+  </div>
+</div>
+
+<div class="survey-card">
+  <div class="demo-q" style="margin-bottom: 0;">
+    <span class="demo-label">{{ t.c045 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="consent" value="Yes" required> {{ t.c046 }} </label>
+      <label><input type="radio" name="consent" value="No" required> {{ t.c047 }} </label>
+    </div>
+  </div>
+</div>
+
+<button class="otree-btn-next btn btn-primary">{{ t.c005 }}</button>
+{% endblock %}

@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Printed on every run so it's obvious whether a copied-around file is the
 # current one. Bump when behaviour changes.
-SCRIPT_VERSION = "2026-07-30 (adds --data-csv)"
+SCRIPT_VERSION = "2026-09-11 (English and multilingual voice exports)"
 
 csv.field_size_limit(200_000_000)  # base64 audio cells are large
 
@@ -53,20 +53,22 @@ def clips_from_row(row: dict) -> list[tuple[str, str]]:
         b64 = (row.get(CUSTOM_B64) or "").strip()
         return [(b64, row.get(CUSTOM_MIME) or "audio/webm")] if b64 else []
 
-    raw = row.get(WIDE_AUDIO) or "[]"  # wide export — JSON list per row
-    try:
-        entries = json.loads(raw)
-    except Exception:
-        return []
-    if not isinstance(entries, list):
-        return []
     out = []
-    for e in entries:
-        if not isinstance(e, dict):
+    for column, raw in row.items():
+        if not column or not column.endswith(".player.audio_json"):
             continue
-        b64 = (e.get("base64_data") or "").strip()
-        if b64:
-            out.append((b64, e.get("mime_type") or "audio/webm"))
+        try:
+            entries = json.loads(raw or "[]")
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(entries, list):
+            continue
+        for e in entries:
+            if not isinstance(e, dict):
+                continue
+            b64 = (e.get("base64_data") or "").strip()
+            if b64:
+                out.append((b64, e.get("mime_type") or "audio/webm"))
     return out
 
 
@@ -109,8 +111,8 @@ def main() -> int:
         print(f"Reading {args.input}  (format: {fmt})")
 
         if args.data_csv and not args.dry_run:
-            dropped = [c for c in fieldnames if c in AUDIO_COLUMNS]
-            keep = [c for c in fieldnames if c not in AUDIO_COLUMNS]
+            dropped = [c for c in fieldnames if c in AUDIO_COLUMNS or c.endswith((".player.audio_json", ".player.voice_answer"))]
+            keep = [c for c in fieldnames if c not in dropped]
             keep_cols = keep
             data_fh = open(args.data_csv, "w", encoding="utf-8-sig", newline="")
             data_writer = csv.DictWriter(data_fh, fieldnames=keep)
@@ -135,7 +137,7 @@ def main() -> int:
                 suffix = "" if seen[pcode] == 1 else f"_{seen[pcode]}"
                 path = args.outdir / f"{pcode}{suffix}.{ext_for(mime)}"
 
-                dur = (row.get(WIDE_DURATION) or "").strip()
+                dur = (row.get(WIDE_DURATION) or row.get("voice_i18n.1.player.voice_duration_seconds") or row.get("voice_duration_seconds") or "").strip()
                 dur_note = f", ~{float(dur):.0f}s" if dur.replace(".", "", 1).isdigit() else ""
                 print(f"  {path.name:28} {len(audio)/1024:8.1f} KB{dur_note}  [{mime}]")
 

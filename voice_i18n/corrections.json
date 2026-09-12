@@ -1,0 +1,104 @@
+[
+  {
+    "language": "en",
+    "key": "c033",
+    "text": "You will receive $2.00 for completing this survey. Survey responses suspected of being fraudulent (e.g., bots, counterfeit participants) will not receive immediate financial incentives and may need additional proof of identity.",
+    "reason": "Align the payment with the current English consent ($2.00); supplied translations predate that edit."
+  },
+  {
+    "language": "es",
+    "key": "c033",
+    "text": "Recibirá 2,00 dólares por completar esta encuesta. Las respuestas a las encuestas de las que se sospeche que son fraudulentas (por ejemplo, bots o participantes falsos) no recibirán incentivos económicos de forma inmediata y es posible que se les solicite una prueba de identidad adicional.",
+    "reason": "Align the payment with the current English consent ($2.00); supplied translations predate that edit."
+  },
+  {
+    "language": "ar",
+    "key": "c033",
+    "text": "ستحصل على 2.00 دولارًا أمريكيًا مقابل إكمال هذا الاستبيان. لن تحصل الإجابات المشتبه في كونها احتيالية (مثل البرامج الآلية أو المشاركين المزيفين) على حوافز مالية فورية، وقد يُطلب منك تقديم إثبات إضافي للهوية.",
+    "reason": "Align the payment with the current English consent ($2.00); supplied translations predate that edit."
+  },
+  {
+    "language": "ru",
+    "key": "c033",
+    "text": "За прохождение этого опроса предусмотрено вознаграждение в размере 2,00 доллара США. За ответы, которые могут быть признаны мошенническими, например ответы ботов или фиктивных участников, денежное вознаграждение не будет выплачено сразу; также может потребоваться дополнительное подтверждение личности.",
+    "reason": "Align the payment with the current English consent ($2.00); supplied translations predate that edit. Restore the original qualification: suspected fraudulent responses do not receive immediate payment, rather than never receiving payment."
+  },
+  {
+    "language": "kk",
+    "key": "c033",
+    "text": "Бұл сауалнаманы толық аяқтағаныңыз үшін 2,00 АҚШ доллары беріледі. Алаяқтық жолмен берілген деп күдік туғызатын сауалнама жауаптары үшін (мысалы, боттар немесе жалған қатысушылар берген жауаптар) ақшалай сыйақы бірден берілмейді және жеке басты қосымша растау талап етілуі мүмкін.",
+    "reason": "Align the payment with the current English consent ($2.00); supplied translations predate that edit."
+  },
+  {
+    "language": "es",
+    "key": "c071",
+    "text": "Nos parecemos un poco",
+    "reason": "Restore the English order: 3 = a little like me; 4 = somewhat like me."
+  },
+  {
+    "language": "es",
+    "key": "c072",
+    "text": "Nos parecemos algo",
+    "reason": "Restore the English order: 3 = a little like me; 4 = somewhat like me."
+  },
+  {
+    "language": "es",
+    "key": "c052",
+    "text": "En absoluto",
+    "reason": "The same scale is used for ease, conveyance and comfort; the supplied label only described inability to convey."
+  },
+  {
+    "language": "ru",
+    "key": "c052",
+    "text": "Совсем нет",
+    "reason": "Use a general Not at all label for all three experience questions."
+  },
+  {
+    "language": "ru",
+    "key": "c059",
+    "text": "Без усилий",
+    "reason": "No effort at all means no effort, rather than the supplied minimum effort."
+  },
+  {
+    "language": "kk",
+    "key": "c052",
+    "text": "Мүлде емес",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c053",
+    "text": "Аздап",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c054",
+    "text": "Біршама",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c055",
+    "text": "Орташа дәрежеде",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c056",
+    "text": "Айтарлықтай",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c057",
+    "text": "Өте жоғары дәрежеде",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "kk",
+    "key": "c058",
+    "text": "Аса жоғары дәрежеде",
+    "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  }
+]

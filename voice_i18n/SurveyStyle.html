@@ -1,0 +1,19 @@
+{% include "interview/SurveyStyle.html" %}
+<style>
+/* Native system fallbacks cover Arabic and Kazakh as well as Latin/Cyrillic. */
+html[lang="ar"] { --font-body: Tahoma, Arial, sans-serif; --font-display: Tahoma, Arial, sans-serif; }
+html[lang="kk"], html[lang="ru"] { --font-body: Arial, sans-serif; --font-display: Georgia, serif; }
+html[dir="rtl"] .survey-prompt { border-left: 0; border-right: 3px solid var(--atlas-earth); border-radius: var(--atlas-radius) 0 0 var(--atlas-radius); }
+html[dir="rtl"] .survey-card, html[dir="rtl"] .scenario-text { text-align: start; }
+html[dir="rtl"] .opt-list label { text-align: right; }
+html[dir="rtl"] ul { padding-left: 0; padding-right: 1.5rem; }
+html[dir="rtl"] .likert-scale { direction: ltr; }
+html[dir="rtl"] .pvq-mini, html[dir="rtl"] .pole-label { direction: rtl; }
+.recording-timer, audio { direction: ltr; }
+.pvq-mini, .demo-label, .survey-header, .btn-record { overflow-wrap: anywhere; }
+.btn-record { white-space: normal; }
+@media (max-width: 600px) {
+  html[dir="rtl"] .pvq-options .pvq-option { direction: rtl; }
+  html[dir="rtl"] .pvq-mini { text-align: right; }
+}
+</style>

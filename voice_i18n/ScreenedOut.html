@@ -1,0 +1,23 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>{{ t.ui_screen_title }}</h1>
+</div>
+
+<div class="survey-card screenout-card">
+  <p class="mark">&#9888;</p>
+  {% if failed_bot %}
+    <p class="survey-body">{{ t.ui_screen_bot }}</p>
+  {% else %}
+    <p class="survey-body">{{ t.ui_screen_consent }}</p>
+  {% endif %}
+</div>
+{% endblock %}

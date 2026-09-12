@@ -1,0 +1,312 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree static %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>{{ t.c097 }}</h1>
+  <p>{{ t.c098 }}</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 95%"></div></div>
+  <span class="survey-progress-label">{{ t.c099 }}</span>
+</div>
+
+<!-- ── Basic demographics ── -->
+<div class="survey-card">
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c100 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="gender" value="Man" class="gender-radio" required> {{ t.c101 }} </label>
+      <label><input type="radio" name="gender" value="Woman" class="gender-radio" required> {{ t.c102 }} </label>
+      <label><input type="radio" name="gender" value="Non-binary" class="gender-radio" required> {{ t.c103 }} </label>
+      <label><input type="radio" name="gender" value="Other gender not specified here" class="gender-radio" data-other="1" required> {{ t.c104 }} </label>
+      <label><input type="radio" name="gender" value="Prefer not to answer" class="gender-radio" required> {{ t.c105 }} </label>
+    </div>
+    <input type="text" name="gender_other" id="id_gender_other" class="other-input"
+      placeholder="{{ t.ui_specify }}" style="display:none;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c106 }}</span>
+    <input type="number" name="age" id="id_age" class="survey-input" min="18" max="120"
+      required style="max-width: 140px;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c107 }}</span>
+    <div class="opt-list" id="race-list">
+      <label><input type="checkbox" class="race-cb" value="American Indian or Alaska Native"> {{ t.c108 }} </label>
+      <label><input type="checkbox" class="race-cb" value="Asian"> {{ t.c109 }} </label>
+      <label><input type="checkbox" class="race-cb" value="Black or African American"> {{ t.c110 }} </label>
+      <label><input type="checkbox" class="race-cb" value="Latino/a/x"> {{ t.c111 }} </label>
+      <label><input type="checkbox" class="race-cb" value="Middle Eastern or North African"> {{ t.c112 }} </label>
+      <label><input type="checkbox" class="race-cb" value="Native Hawaiian or Other Pacific Islander"> {{ t.c113 }} </label>
+      <label><input type="checkbox" class="race-cb" value="White"> {{ t.c114 }} </label>
+      <label><input type="checkbox" class="race-cb" data-other="1" value="Another race or ethnicity"> {{ t.c115 }} </label>
+      <label><input type="checkbox" class="race-cb" data-exclusive="1" value="Prefer not to answer"> {{ t.c105 }} </label>
+    </div>
+    <input type="text" name="race_other_text" id="id_race_other_text" class="other-input"
+      placeholder="{{ t.ui_specify }}" style="display:none;">
+    <input type="hidden" name="race" id="id_race">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c117 }}</span>
+    <textarea name="ethnic_cultural_background" id="id_ethnic_cultural_background"
+      class="survey-textarea" style="min-height: 90px;"></textarea>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c118 }}</span>
+    <select name="country" id="id_country" class="survey-select" required style="max-width: 320px;">
+      <option value=""> {{ t.c119 }} </option>
+      {% for c in countries %}
+      <option value="{{ c.value }}">{{ c.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+
+<!-- ── Background ── -->
+<div class="survey-card">
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c273 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="pop_size" value="Under 1,000" required> {{ t.c274 }} </label>
+      <label><input type="radio" name="pop_size" value="1,000 to 9,999" required> {{ t.c275 }} </label>
+      <label><input type="radio" name="pop_size" value="10,000 to 49,999" required> {{ t.c276 }} </label>
+      <label><input type="radio" name="pop_size" value="50,000 to 99,999" required> {{ t.c277 }} </label>
+      <label><input type="radio" name="pop_size" value="100,000 to 249,999" required> {{ t.c278 }} </label>
+      <label><input type="radio" name="pop_size" value="250,000 to 499,999" required> {{ t.c279 }} </label>
+      <label><input type="radio" name="pop_size" value="500,000 to 999,999" required> {{ t.c280 }} </label>
+      <label><input type="radio" name="pop_size" value="1 million to 4,999,999" required> {{ t.c281 }} </label>
+      <label><input type="radio" name="pop_size" value="5 million or more" required> {{ t.c282 }} </label>
+      <label><input type="radio" name="pop_size" value="Prefer not to answer" required> {{ t.c105 }} </label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c284 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="which_rel" value="Agnostic" class="rel-radio" required> {{ t.c285 }} </label>
+      <label><input type="radio" name="which_rel" value="Atheist" class="rel-radio" required> {{ t.c286 }} </label>
+      <label><input type="radio" name="which_rel" value="Baha'i" class="rel-radio" required> {{ t.c287 }} </label>
+      <label><input type="radio" name="which_rel" value="Buddhist" class="rel-radio" required> {{ t.c288 }} </label>
+      <label><input type="radio" name="which_rel" value="Catholic" class="rel-radio" required> {{ t.c289 }} </label>
+      <label><input type="radio" name="which_rel" value="Christian (non-denominational)" class="rel-radio" required> {{ t.c290 }} </label>
+      <label><input type="radio" name="which_rel" value="Eastern Orthodox" class="rel-radio" required> {{ t.c291 }} </label>
+      <label><input type="radio" name="which_rel" value="Hindu" class="rel-radio" required> {{ t.c292 }} </label>
+      <label><input type="radio" name="which_rel" value="Jewish" class="rel-radio" required> {{ t.c293 }} </label>
+      <label><input type="radio" name="which_rel" value="Muslim" class="rel-radio" required> {{ t.c294 }} </label>
+      <label><input type="radio" name="which_rel" value="Protestant" class="rel-radio" required> {{ t.c295 }} </label>
+      <label><input type="radio" name="which_rel" value="Sikh" class="rel-radio" required> {{ t.c296 }} </label>
+      <label><input type="radio" name="which_rel" value="Spiritual or folk religion" class="rel-radio" required> {{ t.c297 }} </label>
+      <label><input type="radio" name="which_rel" value="Other religion" class="rel-radio" data-other="1" required> {{ t.c298 }} </label>
+      <label><input type="radio" name="which_rel" value="Prefer not to answer" class="rel-radio" required> {{ t.c105 }} </label>
+    </div>
+    <input type="text" name="which_rel_other" id="id_which_rel_other" class="other-input"
+      placeholder="{{ t.ui_specify }}" style="display:none;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c300 }}</span>
+    <div class="likert-scale">
+      <span class="pole-label left">{{ t.c301 }}</span>
+      <div class="likert-options">
+        {% for val in "1234567" %}
+        <label><input type="radio" name="religiosity_1" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">{{ t.c302 }}</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="religiosity_1" value="9999" required> {{ t.c303 }} </label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c304 }}</span>
+    <div class="likert-scale">
+      <span class="pole-label left">{{ t.c301 }}</span>
+      <div class="likert-options">
+        {% for val in "1234567" %}
+        <label><input type="radio" name="religiosity_2" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">{{ t.c302 }}</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="religiosity_2" value="9999" required> {{ t.c105 }} </label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c308 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="degree" value="Less than primary school" class="degree-radio" required> {{ t.c309 }} </label>
+      <label><input type="radio" name="degree" value="Primary school" class="degree-radio" required> {{ t.c310 }} </label>
+      <label><input type="radio" name="degree" value="Some high school" class="degree-radio" required> {{ t.c311 }} </label>
+      <label><input type="radio" name="degree" value="High school diploma or equivalency (GED)" class="degree-radio" required> {{ t.c312 }} </label>
+      <label><input type="radio" name="degree" value="Associate degree (junior college)" class="degree-radio" required> {{ t.c313 }} </label>
+      <label><input type="radio" name="degree" value="Bachelor's degree" class="degree-radio" required> {{ t.c314 }} </label>
+      <label><input type="radio" name="degree" value="Master's degree" class="degree-radio" required> {{ t.c315 }} </label>
+      <label><input type="radio" name="degree" value="Doctorate" class="degree-radio" required> {{ t.c316 }} </label>
+      <label><input type="radio" name="degree" value="Professional (MD, JD, DDS, etc.)" class="degree-radio" required> {{ t.c317 }} </label>
+      <label><input type="radio" name="degree" value="Other" class="degree-radio" data-other="1" required> {{ t.c318 }} </label>
+      <label><input type="radio" name="degree" value="None of the above" class="degree-radio" required> {{ t.c319 }} </label>
+      <label><input type="radio" name="degree" value="Prefer not to answer" class="degree-radio" required> {{ t.c105 }} </label>
+    </div>
+    <input type="text" name="degree_other" id="id_degree_other" class="other-input"
+      placeholder="{{ t.ui_specify }}" style="display:none;">
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c321 }}</span>
+    <div class="likert-scale">
+      <span class="pole-label left">{{ t.c322 }}</span>
+      <div class="likert-options">
+        {% for val in "123456789" %}
+        <label><input type="radio" name="politics" value="{{ val }}" required><span class="scale-num">{{ val }}</span></label>
+        {% endfor %}
+      </div>
+      <span class="pole-label right">{{ t.c323 }}</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="politics" value="9999" required> {{ t.c105 }} </label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c325 }}</span>
+    <div class="likert-scale">
+      <span class="pole-label left">{{ t.c326 }}</span>
+      <div class="likert-options">
+        <label><input type="radio" name="income" value="1" required><span class="scale-num">1</span></label>
+        <label><input type="radio" name="income" value="2" required><span class="scale-num">2</span></label>
+        <label><input type="radio" name="income" value="3" required><span class="scale-num">3</span></label>
+        <label><input type="radio" name="income" value="4" required><span class="scale-num">4</span></label>
+        <label><input type="radio" name="income" value="5" required><span class="scale-num">5</span></label>
+        <label><input type="radio" name="income" value="6" required><span class="scale-num">6</span></label>
+        <label><input type="radio" name="income" value="7" required><span class="scale-num">7</span></label>
+        <label><input type="radio" name="income" value="8" required><span class="scale-num">8</span></label>
+        <label><input type="radio" name="income" value="9" required><span class="scale-num">9</span></label>
+        <label><input type="radio" name="income" value="10" required><span class="scale-num">10</span></label>
+      </div>
+      <span class="pole-label right">{{ t.c327 }}</span>
+    </div>
+    <div class="prefer-not">
+      <label><input type="radio" name="income" value="9999" required> {{ t.c105 }} </label>
+    </div>
+  </div>
+
+  <div class="demo-q">
+    <span class="demo-label">{{ t.c329 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="social_class" value="1" required> {{ t.c330 }} </label>
+      <label><input type="radio" name="social_class" value="2" required> {{ t.c331 }} </label>
+      <label><input type="radio" name="social_class" value="3" required> {{ t.c332 }} </label>
+      <label><input type="radio" name="social_class" value="4" required> {{ t.c333 }} </label>
+      <label><input type="radio" name="social_class" value="5" required> {{ t.c334 }} </label>
+      <label><input type="radio" name="social_class" value="9999" required> {{ t.c105 }} </label>
+    </div>
+  </div>
+</div>
+
+<!-- ── Bot check (café-wall illusion) ── -->
+<div class="survey-card">
+  <img class="botcheck-img" src="{% static 'interview/botcheck_cafewall.png' %}"
+       alt="" width="400">
+  <div class="demo-q" style="margin-bottom:0;">
+    <span class="demo-label">{{ t.c336 }}</span>
+    <div class="opt-list">
+      <label><input type="radio" name="botcatch_cafewall" value="Straight / horizontal" required> {{ t.c337 }} </label>
+      <label><input type="radio" name="botcatch_cafewall" value="Slanted / diagonal" required> {{ t.c338 }} </label>
+    </div>
+  </div>
+</div>
+
+<!-- ── Feedback ── -->
+<div class="survey-card">
+  <div class="demo-q" style="margin-bottom:0;">
+    <span class="demo-label">{{ t.c339 }}</span>
+    <textarea name="recs" id="id_recs" class="survey-textarea" style="min-height: 110px;"
+      placeholder="{{ t.ui_feedback }}"></textarea>
+  </div>
+</div>
+
+<button class="otree-btn-next btn btn-primary">{{ t.c005 }}</button>
+
+<script>
+(function() {
+  // Reveal a "please specify" text box when its option is chosen.
+  function bindOther(groupSelector, otherInputId) {
+    var input = document.getElementById(otherInputId);
+    document.querySelectorAll(groupSelector).forEach(function(el) {
+      el.addEventListener('change', function() {
+        var show = el.dataset.other === '1' && el.checked;
+        // For radios, hide if a different option in the group is picked.
+        if (el.type === 'radio') {
+          var anyOther = document.querySelector(groupSelector + '[data-other="1"]');
+          show = anyOther && anyOther.checked;
+        }
+        input.style.display = show ? '' : 'none';
+        if (!show) input.value = '';
+      });
+    });
+  }
+  bindOther('.gender-radio', 'id_gender_other');
+  bindOther('.rel-radio', 'id_which_rel_other');
+  bindOther('.degree-radio', 'id_degree_other');
+
+  // ── Multi-select ethnicity → hidden JSON field ──
+  var raceHidden = document.getElementById('id_race');
+  var raceOther = document.getElementById('id_race_other_text');
+  var raceBoxes = Array.prototype.slice.call(document.querySelectorAll('.race-cb'));
+  function syncRace() {
+    var vals = [];
+    var otherChecked = false;
+    raceBoxes.forEach(function(cb) {
+      if (cb.checked) {
+        vals.push(cb.value);
+        if (cb.dataset.other === '1') otherChecked = true;
+      }
+    });
+    raceOther.style.display = otherChecked ? '' : 'none';
+    if (!otherChecked) raceOther.value = '';
+    raceHidden.value = JSON.stringify(vals);
+  }
+  raceBoxes.forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      // "Prefer not to answer" is exclusive.
+      if (cb.dataset.exclusive === '1' && cb.checked) {
+        raceBoxes.forEach(function(o) { if (o !== cb) o.checked = false; });
+      } else if (cb.checked) {
+        raceBoxes.forEach(function(o) { if (o.dataset.exclusive === '1') o.checked = false; });
+      }
+      syncRace();
+    });
+  });
+  syncRace();
+
+  // Require at least one ethnicity selection before submitting.
+  var form = document.querySelector('form');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      var anyRace = raceBoxes.some(function(cb) { return cb.checked; });
+      if (!anyRace) {
+        e.preventDefault();
+        alert('Please select at least one option for your ethnicity (or "Prefer not to answer").');
+        document.getElementById('race-list').scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    });
+  }
+})();
+</script>
+{% endblock %}

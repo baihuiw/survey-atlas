@@ -1,0 +1,649 @@
+Before we begin
+
+Which is longer, the blue line or the red line?
+
+Blue line
+
+Red line
+
+None (they are the same size)
+
+Continue
+
+Consent to Participate in Research
+
+The Ohio State University
+
+Study Title: Survey on Moral Beliefs Protocol Number: STUDY20251931 Researcher: Kurt Gray, gray.1750@osu.edu Sponsor: The Ohio State University
+
+This is a consent form for research participation. It contains important information about this study and what to expect if you decide to participate. Your participation is voluntary.
+
+Please consider the information carefully. Feel free to ask questions before making your decision whether or not to participate.
+
+Purpose
+
+The purpose of this study is to explore how individuals from diverse cultural, political, and moral backgrounds think about complex moral issues. By collecting open-ended responses and moral judgments, we aim to better understand the values that shape ethical decision-making across different regions. The data will be used to train large language models (LLMs) to better reflect global moral diversity and individual preferences. This study supports scientific research on moral reasoning by using the collected data to model moral decision-making processes.
+
+Procedures/Tasks
+
+This study will require answering multiple-choice questions and potentially writing or recording short responses about moral dilemmas.
+
+The information you provide will be used to help researchers better understand how people from different backgrounds think about moral and social issues. These responses may also be used to train and evaluate computer programs known as large language models (LLMs), which are artificial intelligence systems that generate text and respond to questions using human language. Your data may be used to help these models better reflect global moral diversity and individual preferences, to test how well they understand moral perspectives given different information, and to improve their accuracy and fairness across cultures. In your responses, please do not include any identifying information such as your name, contact details, or references to specific individuals or places that could reveal your identity.
+
+Duration
+
+Your part in this study will take approximately 12 minutes. You may leave the study at any time. If you decide to stop participating in the study, there will be no penalty to you, and you will not lose any benefits to which you are otherwise entitled. Your decision will not affect your future relationship with The Ohio State University.
+
+Risks and Benefits
+
+There is a small risk of a breach of confidentiality as your worker ID is tied to your identity through the Connect Platform. To minimize this risk, your worker ID will be deleted from the dataset after it is initially collected to ensure appropriate compensation.
+
+There may be uncommon or previously unknown risks. You should report any problems to the researcher.
+
+Research is designed to benefit society by gaining new knowledge. You will not benefit personally from being in this research study.
+
+Confidentiality
+
+We will work to make sure that no one sees your online responses without approval. But, because we are using the Internet, there is a chance that someone could access your online responses without permission. In some cases, this information could be used to identify you.
+
+Also, there may be circumstances where this information must be released. For example, personal information regarding your participation in this study may be disclosed if required by state law. Also, your records may be reviewed by the following groups (as applicable to the research):
+
+Office for Human Research Protections or other federal, state, or international regulatory agencies;
+
+The Ohio State University Institutional Review Board or Office of Responsible Research Practices;
+
+Authorized Ohio State University staff not involved in the study may be aware that you are participating in a research study and have access to your information; and
+
+The sponsor, if any, or agency (including the Food and Drug Administration for FDA-regulated research) supporting the study.
+
+If you provide an audio or written response, the audio recording or written response may be transcribed or translated using automated transcription/translation tools, such as Whisper, and/or by human translators or research staff. Please do not include identifying information in audio or written responses. We may share de-identified data, including transcripts of audio recordings, in an open data repository, but any data made publicly available will not include raw audio recordings or identifying information.
+
+Future Research
+
+Your de-identified information may be used or shared with other researchers without your additional informed consent.
+
+Incentives
+
+You will receive $3.48 for completing this survey. Survey responses suspected of being fraudulent (e.g., bots, counterfeit participants) will not receive immediate financial incentives and may need additional proof of identity.
+
+By law, payments to participants are considered taxable income.
+
+Participant Rights
+
+You may refuse to participate in this study without penalty or loss of benefits to which you are otherwise entitled. If you are a student or employee at Ohio State, your decision will not affect your grades or employment status.
+
+If you choose to participate in the study, you may discontinue participation at any time without penalty or loss of benefits. By agreeing to participate, you do not give up any personal legal rights you may have as a participant in this study.
+
+This study has been determined Exempt from IRB review.
+
+Contacts and Questions
+
+For questions, concerns, or complaints about the study you may contact the Principal Investigator, Kurt Gray, at gray.1750@osu.edu.
+
+For questions about your rights as a participant in this study or to discuss other study-related concerns or complaints with someone who is not part of the research team, you may contact the Office of Responsible Research Practices at 1-800-678-6251 or hsconcerns@osu.edu.
+
+Providing consent
+
+I have read (or someone has read to me) this page and I am aware that I am being asked to participate in a research study. I have had the opportunity to ask questions and have had them answered to my satisfaction. I voluntarily agree to participate in this study. I am not giving up any legal rights by agreeing to participate.
+
+To print or save a copy of this page, select the print button on your web browser.
+
+Do you consent to participate in this study?
+
+Yes
+
+No
+
+Continue
+
+Your experience
+A few questions about how you found this task
+
+How much did you feel you were able to convey your moral reasoning?
+
+Not at all
+Slightly
+Somewhat
+Moderately
+Quite a bit
+Very much
+Extremely
+
+No effort at all
+Slight effort
+Some effort
+Moderate effort
+Quite a bit of effort
+A lot of effort
+Extreme effort
+
+Is there anything else you'd like to share about your experience with the task?
+
+Almost done
+Here we briefly describe some people. Please read each description and tell us how much each person is or is not like you.
+
+Not like me at all
+Not like me
+A little like me
+Somewhat like me
+Like me
+Very much like me
+
+Thinking up new ideas and being creative is important to them. They like to do things in their own original way.
+It is important to them to be rich. They want to have a lot of money and expensive things.
+They think it is important that every person in the world should be treated equally. They believe everyone should have equal opportunities in life.
+It's important to them to show their abilities. They want people to admire what they do.
+It is important to them to live in secure surroundings. They avoid anything that might endanger their safety.
+They like surprises and are always looking for new things to do. They think it is important to do lots of different things in life.
+They believe that people should do what they're told. They think people should follow rules at all times, even when no one is watching.
+It is important to them to listen to people who are different from them. Even when they disagree with such people, they still want to understand them.
+It is important to them to be humble and modest. They try not to draw attention to themselves.
+Having a good time is important to them. They like to “spoil” themselves.
+It is important to them to make their own decisions about what they do. They like to be free and not depend on others.
+It's very important to them to help the people around them. They want to care for those people's well-being.
+Being very successful is important to them. They hope people will recognise their achievements.
+It is important to them that the government ensures their safety against all threats. They want the state to be strong so it can defend its citizens.
+They look for adventures and like to take risks. They want to have an exciting life.
+It is important to them always to behave properly. They want to avoid doing anything people would say is wrong.
+It is important to them to get respect from others. They want people to do what they say.
+It is important to them to be loyal to their friends. They want to devote themselves to people close to them.
+They strongly believe that people should care for nature. Looking after the environment is important to them.
+Tradition is important to them. They try to follow the customs handed down by their religion or their family.
+They seek every chance they can to have fun. It is important to them to do things that give them pleasure.
+
+Continue
+
+About you
+
+Almost done — just a few details about yourself
+
+Final step
+
+What is your gender?
+
+Man
+
+Woman
+
+Non-binary
+
+Other gender not specified here (please specify)
+
+Prefer not to answer
+
+What is your age?
+
+Which of these best describes your race or ethnicity? Select all that apply.
+
+American Indian or Alaska Native
+
+Asian
+
+Black or African American
+
+Latino/a/x
+
+Middle Eastern or North African
+
+Native Hawaiian or Other Pacific Islander
+
+White
+
+Another race or ethnicity (please specify)
+
+Prefer not to answer
+
+How would you describe your ethnic or cultural background?
+
+What country do you live in?
+Select...
+
+Afghanistan
+
+Albania
+
+Algeria
+
+Andorra
+
+Angola
+
+Argentina
+
+Armenia
+
+Australia
+
+Austria
+
+Azerbaijan
+
+Bahamas
+
+Bahrain
+
+Bangladesh
+
+Barbados
+
+Belarus
+
+Belgium
+
+Belize
+
+Benin
+
+Bhutan
+
+Bolivia
+
+Bosnia and Herzegovina
+
+Botswana
+
+Brazil
+
+Brunei
+
+Bulgaria
+
+Burkina Faso
+
+Burundi
+
+Cambodia
+
+Cameroon
+
+Canada
+
+Central African Republic
+
+Chad
+
+Chile
+
+China
+
+Colombia
+
+Congo
+
+Costa Rica
+
+Croatia
+
+Cuba
+
+Cyprus
+
+Czech Republic
+
+Denmark
+
+Dominican Republic
+
+Ecuador
+
+Egypt
+
+El Salvador
+
+Estonia
+
+Ethiopia
+
+Fiji
+
+Finland
+
+France
+
+Gabon
+
+Gambia
+
+Georgia
+
+Germany
+
+Ghana
+
+Greece
+
+Guatemala
+
+Guinea
+
+Haiti
+
+Honduras
+
+Hungary
+
+Iceland
+
+India
+
+Indonesia
+
+Iran
+
+Iraq
+
+Ireland
+
+Israel
+
+Italy
+
+Jamaica
+
+Japan
+
+Jordan
+
+Kazakhstan
+
+Kenya
+
+Kuwait
+
+Kyrgyzstan
+
+Laos
+
+Latvia
+
+Lebanon
+
+Libya
+
+Lithuania
+
+Luxembourg
+
+Madagascar
+
+Malawi
+
+Malaysia
+
+Mali
+
+Malta
+
+Mexico
+
+Moldova
+
+Mongolia
+
+Montenegro
+
+Morocco
+
+Mozambique
+
+Myanmar
+
+Nepal
+
+Netherlands
+
+New Zealand
+
+Nicaragua
+
+Niger
+
+Nigeria
+
+North Korea
+
+North Macedonia
+
+Norway
+
+Oman
+
+Pakistan
+
+Panama
+
+Paraguay
+
+Peru
+
+Philippines
+
+Poland
+
+Portugal
+
+Qatar
+
+Romania
+
+Russia
+
+Rwanda
+
+Saudi Arabia
+
+Senegal
+
+Serbia
+
+Singapore
+
+Slovakia
+
+Slovenia
+
+Somalia
+
+South Africa
+
+South Korea
+
+Spain
+
+Sri Lanka
+
+Sudan
+
+Sweden
+
+Switzerland
+
+Syria
+
+Taiwan
+
+Tajikistan
+
+Tanzania
+
+Thailand
+
+Togo
+
+Trinidad and Tobago
+
+Tunisia
+
+Turkey
+
+Turkmenistan
+
+Uganda
+
+Ukraine
+
+United Arab Emirates
+
+United Kingdom
+
+United States
+
+Uruguay
+
+Uzbekistan
+
+Venezuela
+
+Vietnam
+
+Yemen
+
+Zambia
+
+Zimbabwe
+
+Other
+
+What is the population size of your current town, or city?
+
+Under 1,000
+
+1,000 to 9,999
+
+10,000 to 49,999
+
+50,000 to 99,999
+
+100,000 to 249,999
+
+250,000 to 499,999
+
+500,000 to 999,999
+
+1 million to 4,999,999
+
+5 million or more
+
+Prefer not to answer
+
+What is your religious orientation?
+
+Agnostic
+
+Atheist
+
+Baha'i
+
+Buddhist
+
+Catholic
+
+Christian (non-denominational)
+
+Eastern Orthodox
+
+Hindu
+
+Jewish
+
+Muslim
+
+Protestant
+
+Sikh
+
+Spiritual or folk religion
+
+Other religion (please specify)
+
+Prefer not to answer
+
+How important is religion in your life?
+Not at all important
+
+Very important
+
+Prefer not to say
+
+How important are religious beliefs to your identity?
+Not at all important
+
+Very important
+
+Prefer not to answer
+
+What is the highest level of education you have completed?
+
+Less than primary school
+
+Primary school
+
+Some high school
+
+High school diploma or equivalency (GED)
+
+Associate degree (junior college)
+
+Bachelor's degree
+
+Master's degree
+
+Doctorate
+
+Professional (MD, JD, DDS, etc.)
+
+Other (specify)
+
+None of the above
+
+Prefer not to answer
+
+Where would you classify yourself on the political spectrum?
+Very Liberal
+
+Very Conservative
+
+Prefer not to answer
+
+On a scale from 1 to 10, where 1 indicates the lowest income group and 10 the highest income group in your country, in which group would you place your household? Please consider all sources of income, including wages, salaries, pensions, and other income.
+Lowest group
+
+Highest group
+
+Prefer not to answer
+
+People sometimes describe themselves as belonging to the working class, the middle class, or the upper or lower class. Which would you describe yourself as belonging to?
+
+Upper class
+
+Upper middle class
+
+Lower middle class
+
+Working class
+
+Lower class
+
+Prefer not to answer
+
+Are all the gray lines PERFECTLY STRAIGHT/HORIZONTAL or SLANTED/DIAGONAL?
+
+Straight / horizontal
+
+Slanted / diagonal
+
+Was anything unclear about this survey? Do you have any recommendations to improve it?
+
+Continue
+
+Thank you
+
+Your responses have been recorded
+
+Complete
+
+Study complete
+
+Thank you for participating in the Atlas Moral Beliefs Study. Your responses will help us understand how people across different cultures reason about ethical dilemmas, and contribute to research on aligning AI with diverse human values.
+
+If you have any questions about this study, please contact the research team.

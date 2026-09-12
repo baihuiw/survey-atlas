@@ -1,0 +1,5 @@
+# Source and local verification stay in git, not the Heroku runtime slug.
+/tests/
+/docs/
+/translation_sources/
+/.qa/

@@ -1,0 +1,62 @@
+[
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_common_all-conditions (1)_ES.txt",
+    "sha256": "a44d5cb8da4b98511a42916a7cac9c9540922620814ceb4a1baee5d8c2aa6826",
+    "segments": 347
+  },
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_condition_voice-recording (1)_ES.txt",
+    "sha256": "d3f83ea4c7246efa0db6fb123a520bd9a4ee16048e3c2a05cc9569f123b5819e",
+    "segments": 30
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_common_all-conditions_ZS_AR.txt",
+    "sha256": "9a1750b91f89f4e1ebcf2f63f974d80d60ad5654f257808fb342bab5a2cb8873",
+    "segments": 347
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_condition_voice-recording_ZS_AR.txt",
+    "sha256": "c4f557b657ec3296b487e1d3ea112cbe17ac8089212a156f18881bd39bae6777",
+    "segments": 30
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_common_all-conditions_AY_RU.txt",
+    "sha256": "98904e81f1a557ba80786cf1fe7a39ceecb44df148cf917b92b3359ca42954c5",
+    "segments": 347
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_condition_voice-recording_AY_RU (2).txt",
+    "sha256": "4d099d43bfebd875bba3e46db70142d3256ab4e76d7f2469883a54ef1f745ada",
+    "segments": 30
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_common_all-conditions_AY_KZ.txt",
+    "sha256": "61b47e0cb17c624674e7523789d9d1db01530b00b0f759d54e3f1f9013aa91a3",
+    "segments": 347
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_condition_voice-recording_AY_KZ (1).txt",
+    "sha256": "5d28ec9b6cc546758e5cfba66b2a8d07fa9b1d8845415dc2647f14381e4696dd",
+    "segments": 30
+  },
+  {
+    "language": "en",
+    "file": "translation_sources/en/survey_common_all-conditions.txt",
+    "sha256": "1c38de64830ad3ae700236c392065fa41107b81fa24320b71ebe60b5da51b578",
+    "segments": 347
+  },
+  {
+    "language": "en",
+    "file": "translation_sources/en/survey_condition_voice-recording.txt",
+    "sha256": "2af5fbd4d50b5e7ddf32759a740c9245c395206446a080c292c416fcbeb5bce8",
+    "segments": 30
+  }
+]

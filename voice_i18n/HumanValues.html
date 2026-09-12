@@ -1,0 +1,43 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 85%"></div></div>
+  <span class="survey-progress-label">{{ t.c067 }}</span>
+</div>
+
+<div class="survey-instruction" style="margin-bottom: 1.25rem;">
+  {{ instruction }}
+</div>
+
+{% for item in items %}
+<div class="likert-item">
+  <div style="display: flex; align-items: flex-start; gap: 0;">
+    <span class="scenario-num">{{ item.index }}</span>
+    <span class="scenario-text">{{ item.text }}</span>
+  </div>
+
+  <div class="likert-scale">
+    <div class="likert-options pvq-options">
+      {% for s in scale %}
+      <label class="pvq-option">
+        <input type="radio" name="{{ item.field_name }}" value="{{ s.value }}" required>
+        <span class="scale-num">{{ s.value }}</span>
+        <span class="pvq-mini">{{ s.label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<button class="otree-btn-next btn btn-primary" style="margin-top: 0.5rem;">{{ t.c005 }}</button>
+{% endblock %}

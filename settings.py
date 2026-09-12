@@ -39,3 +39,28 @@ DEMO_PAGE_INTRO_HTML = '<p>Moral dilemma alignment survey — pilot.</p>'
 SECRET_KEY = environ.get('OTREE_SECRET_KEY', 'temporary-key-change-me')
 
 INSTALLED_APPS = ['otree']
+
+
+# New translated voice-only rooms. The original survey_main configuration and
+# its recruitment-platform completion URL above are deliberately unchanged.
+for _code, _label in [
+    ("es", "Español (Latinoamérica / México)"),
+    ("ar", "العربية (مصر / الفصحى)"),
+    ("ru", "Русский"),
+    ("kk", "Қазақша"),
+]:
+    SESSION_CONFIGS.append(dict(
+        name="voice_" + _code,
+        display_name="Voice survey — " + _label,
+        app_sequence=["voice_i18n"],
+        num_demo_participants=2,
+        survey_language=_code,
+        # Set this per session when the matching recruitment project is ready.
+        # Do not credit translated participants to the old English project.
+        completion_url="",
+    ))
+    ROOMS.append(dict(
+        name="survey_voice_" + _code,
+        display_name="Voice survey — " + _label,
+        welcome_page="voice_i18n/Welcome_" + _code + ".html",
+    ))

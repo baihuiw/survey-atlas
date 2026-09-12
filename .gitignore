@@ -13,3 +13,6 @@ _static_collected/
 
 # OS
 .DS_Store
+
+# Local multilingual verification artifacts
+.qa/

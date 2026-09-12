@@ -1,0 +1,295 @@
+{% extends "voice_i18n/Page.html" %}
+{% load otree %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+{% include "voice_i18n/SurveyStyle.html" %}
+
+<div class="atlas-border-top"></div>
+
+<div class="survey-header">
+  <h1>{{ t.v010 }}</h1>
+  <p>{{ t.v011 }}</p>
+</div>
+
+<div class="survey-progress">
+  <div class="survey-progress-bar"><div class="survey-progress-fill" style="width: 30%"></div></div>
+  <span class="survey-progress-label">{{ t.v012 }}</span>
+</div>
+
+<div class="survey-card">
+  <div class="survey-prompt">
+    {% for line in prompt_parts %}
+      <p class="prompt-line">{{ line }}</p>
+    {% endfor %}
+  </div>
+
+  <div class="survey-instruction">{{ t.v017 }}</div>
+
+  <div class="recorder-box" id="recorder-box">
+    <div id="state-idle">
+      <p style="color: var(--atlas-muted); margin: 0 0 1rem;">{{ t.v018 }}</p>
+      <button type="button" class="btn-record start" id="btn-start">{{ t.v019 }}</button>
+    </div>
+
+    <div id="state-recording" style="display:none;">
+      <div class="recording-timer" id="timer">0:00</div>
+      <p id="rec-status-line" style="margin: 0.5rem 0 0.4rem;">
+        <span class="recording-pulse" id="rec-pulse"></span>
+        &nbsp;<span id="rec-status-text">{{ t.ui_recording }}</span>
+      </p>
+      <p class="rec-min" id="rec-min">
+        <span class="rec-min-status rec-min-need" id="rec-min-status">{{ t.ui_keep_going }}</span>
+      </p>
+      <div class="recorder-controls">
+        <button type="button" class="btn-record pause" id="btn-pause">{{ t.ui_pause }}</button>
+        <button type="button" class="btn-record resume" id="btn-resume" style="display:none;">{{ t.ui_resume }}</button>
+        <button type="button" class="btn-record stop" id="btn-stop">{{ t.ui_stop_save }}</button>
+      </div>
+    </div>
+
+    <div id="state-done" style="display:none;">
+      <p style="color: var(--atlas-accent); font-weight: 500; margin: 0 0 0.75rem;">
+        <span>{{ t.ui_saved }}</span>
+        <span id="done-duration" style="color: var(--atlas-muted); font-weight: 400; font-size: 0.85rem;"></span>
+      </p>
+      <audio id="playback" controls style="width: 100%; max-width: 400px;"></audio>
+      <p style="margin: 1rem 0 0;">
+        <button type="button" class="btn-record start" id="btn-redo"
+          style="font-size: 0.85rem; padding: 0.5rem 1.2rem;">{{ t.ui_redo }}</button>
+      </p>
+    </div>
+
+    <div id="rec-error" class="rec-error" style="display:none;"></div>
+  </div>
+</div>
+
+<div style="display:none;">
+  {{ form.voice_answer }}
+  {{ form.voice_duration_seconds }}
+  {{ form.voice_mime }}
+</div>
+
+<button class="otree-btn-next btn btn-primary" id="btn-submit" disabled
+  style="opacity: 0.5; cursor: not-allowed;">{{ t.v020 }}</button>
+
+<script>
+(function() {
+  const MIN_SECONDS = {{ min_seconds }};
+  const MAX_SECONDS = {{ max_seconds }};
+
+  // Pick a MIME type the browser can both RECORD and PLAY BACK. iOS Safari
+  // can record webm/opus on some versions but cannot decode the resulting
+  // <audio> playback — preferring audio/mp4 first means iOS users get an
+  // m4a/aac file they can preview. Desktop Chrome/Firefox don't support
+  // recording audio/mp4 so they fall through to webm/opus, which they do
+  // play back fine. Whisper accepts both formats for transcription.
+  const REC_MIME = (function() {
+    const mr = window.MediaRecorder;
+    if (!mr || !mr.isTypeSupported) return '';
+    // Order matters. Bare 'audio/mp4' must come AFTER webm: Chrome now
+    // reports it as supported but muxes Opus into the MP4 container, and
+    // Opus-in-MP4 will not open in QuickTime/Safari (ffmpeg reads it, so
+    // transcription survives, but the research team can't play the files).
+    // AAC-in-MP4 first (Safari/iOS, universally playable), then WebM/Opus
+    // for Chrome/Firefox, with bare mp4 as the iOS fallback.
+    const candidates = [
+      'audio/mp4;codecs=mp4a.40.2',
+      'audio/webm;codecs=opus',
+      'audio/webm',
+      'audio/mp4',
+      'audio/ogg;codecs=opus',
+    ];
+    for (const mt of candidates) {
+      try { if (mr.isTypeSupported(mt)) return mt; } catch (e) {}
+    }
+    return '';
+  })();
+  function recExt(mime) {
+    if (!mime) return 'webm';
+    if (mime.indexOf('mp4') !== -1) return 'm4a';
+    if (mime.indexOf('ogg') !== -1) return 'ogg';
+    return 'webm';
+  }
+
+  const $ = id => document.getElementById(id);
+  const btnStart = $('btn-start'); const btnPause = $('btn-pause');
+  const btnResume = $('btn-resume'); const btnStop = $('btn-stop');
+  const btnRedo = $('btn-redo'); const btnSubmit = $('btn-submit');
+  const recorderBox = $('recorder-box');
+  const stateIdle = $('state-idle'); const stateRecording = $('state-recording');
+  const stateDone = $('state-done');
+  const timerEl = $('timer'); const playback = $('playback');
+  const voiceInput = $('id_voice_answer');
+  const durInput = $('id_voice_duration_seconds');
+  const mimeInput = $('id_voice_mime');
+  const minStatus = $('rec-min-status'); const doneDur = $('done-duration');
+  const recError = $('rec-error');
+  const statusText = $('rec-status-text'); const pulse = $('rec-pulse');
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let timerInterval = null;
+  // Total time recorded so far (across pause/resume segments), in ms.
+  let totalRecordedMs = 0;
+  // When the current segment started; null while paused.
+  let segmentStart = null;
+
+  function showState(state) {
+    stateIdle.style.display = state === 'idle' ? '' : 'none';
+    stateRecording.style.display = (state === 'recording' || state === 'paused') ? '' : 'none';
+    stateDone.style.display = state === 'done' ? '' : 'none';
+    recorderBox.classList.remove('recording', 'paused', 'done');
+    if (state === 'recording') recorderBox.classList.add('recording');
+    if (state === 'paused') recorderBox.classList.add('paused');
+    if (state === 'done') recorderBox.classList.add('done');
+    if (state === 'recording') {
+      btnPause.style.display = ''; btnResume.style.display = 'none';
+      statusText.textContent = atlasText('ui_recording');
+      pulse.style.display = '';
+    } else if (state === 'paused') {
+      btnPause.style.display = 'none'; btnResume.style.display = '';
+      statusText.textContent = atlasText('ui_paused');
+      pulse.style.display = 'none';
+    }
+  }
+
+  function fmt(sec) {
+    const mins = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return mins + ':' + String(s).padStart(2, '0');
+  }
+
+  function elapsedSec() {
+    let ms = totalRecordedMs;
+    if (segmentStart !== null) ms += Date.now() - segmentStart;
+    return ms / 1000;
+  }
+
+  function updateTimer() {
+    const elapsed = elapsedSec();
+    timerEl.textContent = fmt(elapsed);
+    if (elapsed >= MAX_SECONDS) {
+      // Silent auto-stop at the maximum allowed duration.
+      stopRecording();
+      return;
+    }
+    if (elapsed >= MIN_SECONDS) {
+      minStatus.textContent = atlasText('ui_can_stop');
+      minStatus.className = 'rec-min-status rec-min-ok';
+    } else {
+      minStatus.textContent = atlasText('ui_keep_going');
+      minStatus.className = 'rec-min-status rec-min-need';
+    }
+  }
+
+  function disableSubmit() {
+    btnSubmit.disabled = true;
+    btnSubmit.style.opacity = '0.5';
+    btnSubmit.style.cursor = 'not-allowed';
+  }
+  function enableSubmit() {
+    btnSubmit.disabled = false;
+    btnSubmit.style.opacity = '1';
+    btnSubmit.style.cursor = 'pointer';
+  }
+
+  async function startRecording() {
+    audioChunks = [];
+    voiceInput.value = '';
+    if (durInput) durInput.value = '';
+    recError.style.display = 'none';
+    totalRecordedMs = 0;
+    segmentStart = null;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream, REC_MIME ? { mimeType: REC_MIME } : undefined);
+      const recMime = (mediaRecorder.mimeType || REC_MIME || 'audio/webm').split(';')[0];
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+      mediaRecorder.onstop = () => {
+        clearInterval(timerInterval);
+        // If we were still in a recording segment when stopped, add it in.
+        if (segmentStart !== null) {
+          totalRecordedMs += Date.now() - segmentStart;
+          segmentStart = null;
+        }
+        const elapsed = Math.min(totalRecordedMs / 1000, MAX_SECONDS);
+        if (durInput) durInput.value = elapsed.toFixed(1);
+
+        const blob = new Blob(audioChunks, { type: recMime });
+        if (mimeInput) mimeInput.value = recMime;
+
+        if (elapsed < MIN_SECONDS) {
+          recError.textContent = atlasText('ui_short_recording', {duration: Math.floor(elapsed), minimum: MIN_SECONDS});
+          recError.style.display = '';
+          playback.src = URL.createObjectURL(blob);
+          doneDur.textContent = '(' + fmt(elapsed) + ' — ' + atlasText('ui_too_short') + ')' ;
+          showState('done');
+          disableSubmit();
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onloadend = function() {
+          voiceInput.value = reader.result.split(',')[1];
+          enableSubmit();
+        };
+        reader.readAsDataURL(blob);
+        playback.src = URL.createObjectURL(blob);
+        doneDur.textContent = '(' + fmt(elapsed) + ')';
+        showState('done');
+        stream.getTracks().forEach(t => t.stop());
+      };
+      mediaRecorder.start();
+      segmentStart = Date.now();
+      timerInterval = setInterval(updateTimer, 250);
+      updateTimer();
+      showState('recording');
+    } catch (err) {
+      alert(atlasText('ui_microphone'));
+    }
+  }
+
+  function pauseRecording() {
+    if (!mediaRecorder || mediaRecorder.state !== 'recording') return;
+    mediaRecorder.pause();
+    if (segmentStart !== null) {
+      totalRecordedMs += Date.now() - segmentStart;
+      segmentStart = null;
+    }
+    showState('paused');
+    updateTimer();
+  }
+
+  function resumeRecording() {
+    if (!mediaRecorder || mediaRecorder.state !== 'paused') return;
+    mediaRecorder.resume();
+    segmentStart = Date.now();
+    showState('recording');
+  }
+
+  function stopRecording() {
+    if (mediaRecorder && (mediaRecorder.state === 'recording' || mediaRecorder.state === 'paused')) {
+      mediaRecorder.stop();
+    }
+  }
+
+  btnStart.addEventListener('click', startRecording);
+  btnPause.addEventListener('click', pauseRecording);
+  btnResume.addEventListener('click', resumeRecording);
+  btnStop.addEventListener('click', stopRecording);
+  btnRedo.addEventListener('click', function() {
+    voiceInput.value = '';
+    if (durInput) durInput.value = '';
+    disableSubmit();
+    recError.style.display = 'none';
+    showState('idle');
+    startRecording();
+  });
+})();
+</script>
+{% endblock %}
