@@ -1,0 +1,2 @@
+# Supplied translation files are immutable source records, including encoding and whitespace.
+translation_sources/** -text -whitespace

@@ -6,6 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 from voice_i18n.localization import catalog
 from survey_languages import LANGUAGES
+from voice_i18n.word_count import word_count
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'.qa';OUT.mkdir(exist_ok=True)
 BASE=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8123')
@@ -131,6 +132,8 @@ def full(lang,kind="voice"):
 
 
 def main():
+    texts=list(json.loads((ROOT/'voice_i18n/locales/ja.json').read_text()).values())+['日本語の文章です。ひとつずつ確認します。','hello world','日本語🌍English🍀試験','私 は 学生 です','   ','123']
+    (OUT/'wordcount-fixtures.json').write_text(json.dumps([{'text':s,'count':word_count(s,'ja')} for s in texts],ensure_ascii=False))
     results={}
     for lang in LANGUAGES:
         for kind in ['voice','written','likert']:
