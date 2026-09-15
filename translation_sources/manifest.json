@@ -1,62 +1,386 @@
 [
   {
-    "language": "es",
-    "file": "translation_sources/es/survey_common_all-conditions (1)_ES.txt",
-    "sha256": "a44d5cb8da4b98511a42916a7cac9c9540922620814ceb4a1baee5d8c2aa6826",
-    "segments": 347
-  },
-  {
-    "language": "es",
-    "file": "translation_sources/es/survey_condition_voice-recording (1)_ES.txt",
-    "sha256": "d3f83ea4c7246efa0db6fb123a520bd9a4ee16048e3c2a05cc9569f123b5819e",
-    "segments": 30
-  },
-  {
-    "language": "ar",
-    "file": "translation_sources/ar/survey_common_all-conditions_ZS_AR.txt",
-    "sha256": "9a1750b91f89f4e1ebcf2f63f974d80d60ad5654f257808fb342bab5a2cb8873",
-    "segments": 347
-  },
-  {
-    "language": "ar",
-    "file": "translation_sources/ar/survey_condition_voice-recording_ZS_AR.txt",
-    "sha256": "c4f557b657ec3296b487e1d3ea112cbe17ac8089212a156f18881bd39bae6777",
-    "segments": 30
-  },
-  {
-    "language": "ru",
-    "file": "translation_sources/ru/survey_common_all-conditions_AY_RU.txt",
-    "sha256": "98904e81f1a557ba80786cf1fe7a39ceecb44df148cf917b92b3359ca42954c5",
-    "segments": 347
-  },
-  {
-    "language": "ru",
-    "file": "translation_sources/ru/survey_condition_voice-recording_AY_RU (2).txt",
-    "sha256": "4d099d43bfebd875bba3e46db70142d3256ab4e76d7f2469883a54ef1f745ada",
-    "segments": 30
-  },
-  {
-    "language": "kk",
-    "file": "translation_sources/kk/survey_common_all-conditions_AY_KZ.txt",
-    "sha256": "61b47e0cb17c624674e7523789d9d1db01530b00b0f759d54e3f1f9013aa91a3",
-    "segments": 347
-  },
-  {
-    "language": "kk",
-    "file": "translation_sources/kk/survey_condition_voice-recording_AY_KZ (1).txt",
-    "sha256": "5d28ec9b6cc546758e5cfba66b2a8d07fa9b1d8845415dc2647f14381e4696dd",
-    "segments": 30
-  },
-  {
     "language": "en",
     "file": "translation_sources/en/survey_common_all-conditions.txt",
     "sha256": "1c38de64830ad3ae700236c392065fa41107b81fa24320b71ebe60b5da51b578",
-    "segments": 347
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
   },
   {
     "language": "en",
     "file": "translation_sources/en/survey_condition_voice-recording.txt",
     "sha256": "2af5fbd4d50b5e7ddf32759a740c9245c395206446a080c292c416fcbeb5bce8",
-    "segments": 30
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "en",
+    "file": "translation_sources/en/survey_condition_written.txt",
+    "sha256": "88b62cdd0cc0166719ec30e68d5b7acecce9ef2567f8a68c1780613c00177c43",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "en",
+    "file": "translation_sources/en/survey_condition_moral-dilemma.txt",
+    "sha256": "c043ad98434ad5908955ad7dfc8ce60537c811dfb2ac69e67c8c2d4d56d69fe6",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_common_all-conditions (1)_ES.txt",
+    "sha256": "a44d5cb8da4b98511a42916a7cac9c9540922620814ceb4a1baee5d8c2aa6826",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_condition_voice-recording (1)_ES.txt",
+    "sha256": "d3f83ea4c7246efa0db6fb123a520bd9a4ee16048e3c2a05cc9569f123b5819e",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_condition_written (1)_ES.txt",
+    "sha256": "1b0a24044a73569c487ff87eb3aaf468018db692765885996e3c41f1250395b0",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "es",
+    "file": "translation_sources/es/survey_condition_moral-dilemma (1)_ES.txt",
+    "sha256": "97f3fb1a20de7bbfbab4c163e6a5a8eaf5b36f18ff10420473e4f520e050cdf4",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_common_all-conditions_ZS_AR.txt",
+    "sha256": "9a1750b91f89f4e1ebcf2f63f974d80d60ad5654f257808fb342bab5a2cb8873",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_condition_voice-recording_ZS_AR.txt",
+    "sha256": "c4f557b657ec3296b487e1d3ea112cbe17ac8089212a156f18881bd39bae6777",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_condition_written_ZS_AR.txt",
+    "sha256": "ed3031bbad9720fc69bbf8190264c0daead1d3128de5cceaddafbb3bbb6e2fab",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ar",
+    "file": "translation_sources/ar/survey_condition_moral-dilemma_ZS_AR.txt",
+    "sha256": "6081f4514e81212e021dff7a60ae73e4ddebd3d3ac6fec2b9ae71a767d49eb4b",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_common_all-conditions_AY_RU.txt",
+    "sha256": "98904e81f1a557ba80786cf1fe7a39ceecb44df148cf917b92b3359ca42954c5",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_condition_voice-recording_AY_RU (2).txt",
+    "sha256": "4d099d43bfebd875bba3e46db70142d3256ab4e76d7f2469883a54ef1f745ada",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_condition_written_AY_RU (2).txt",
+    "sha256": "24cebbe3b11c96bbaa54b17a43c90d63a05b5f652fbc6da744cc6b2f643a6f2d",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ru",
+    "file": "translation_sources/ru/survey_condition_moral-dilemma_AY_RU (2).txt",
+    "sha256": "3a3631e5cfa9ad764362a1fabf21aa53837a03afb41cc2625f27754878e6704b",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_common_all-conditions_AY_KZ.txt",
+    "sha256": "61b47e0cb17c624674e7523789d9d1db01530b00b0f759d54e3f1f9013aa91a3",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_condition_voice-recording_AY_KZ (1).txt",
+    "sha256": "5d28ec9b6cc546758e5cfba66b2a8d07fa9b1d8845415dc2647f14381e4696dd",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_condition_written_AY_KAZ (1).txt",
+    "sha256": "cce9056a2361ac0cd7077c3c31d29a296c28596b468221a5eb516bb3176a0ad5",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "kk",
+    "file": "translation_sources/kk/survey_condition_moral-dilemma_AY_KAZ (1).txt",
+    "sha256": "6900293a74c51e26a0c00e3eb127eac02b2b3610b10098e6efd2278c0319c66c",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "pt-br",
+    "file": "translation_sources/pt-br/survey_common_all-conditions_PTBR.txt",
+    "sha256": "6a73e4cd5e0e76d4b5070b65e581c14c54553ddd8061fcc64777ec809ba6f869",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "pt-br",
+    "file": "translation_sources/pt-br/survey_condition_voice-recording_PTBR.txt",
+    "sha256": "4cc5a9ccd4cbdd94c7b5864b60a23ba58db4869ebf86b7f5e53270612ff6dd7f",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "pt-br",
+    "file": "translation_sources/pt-br/survey_condition_written_PTBR.txt",
+    "sha256": "728b93e6c261a05e9fad3c8b34d3679be6354d3715d047911646485316d0f4d5",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "pt-br",
+    "file": "translation_sources/pt-br/survey_condition_moral-dilemma_PTBR.txt",
+    "sha256": "bbcdd42fcef97dc80150135e38d8b4e3198f2c077c05905978482da0c270b45e",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "cs",
+    "file": "translation_sources/cs/survey_common_all-conditions_CZECH.txt",
+    "sha256": "73279d82f61c790f948e520a3c7fa3886536c2b776730572d162bee5d8ed02bc",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "cs",
+    "file": "translation_sources/cs/survey_condition_voice-recording_CZECH.txt",
+    "sha256": "cfc9978abc9a742794ef97853c51b5144e11f3855a221e47874fa5fd1971dc51",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "cs",
+    "file": "translation_sources/cs/survey_condition_written_CZECH.txt",
+    "sha256": "4bede76bf497b68bc1488c21b0254594a4624eda8a025ecd4abcb33d4ab50b83",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "cs",
+    "file": "translation_sources/cs/survey_condition_moral-dilemma_CZECH.txt",
+    "sha256": "287e7dd4773f755740c673b21dd39fdd8383706b230a79cdc87b809a36ae9bf3",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "fr",
+    "file": "translation_sources/fr/survey_common_all-conditions_FR.txt",
+    "sha256": "865f68e99965d947450ede7f8b52722a8e3fc02a6e5348234184ffa83697bc3c",
+    "segments": 347,
+    "source_nonempty_lines": 348,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "fr",
+    "file": "translation_sources/fr/survey_condition_voice-recording_FR.txt",
+    "sha256": "18234c08ac0afb07c44ac32eb2c8437e88eca9c42efd73e331077ddde84cf240",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "fr",
+    "file": "translation_sources/fr/survey_condition_written_FR.txt",
+    "sha256": "0811a11abb19c912b7ecbb4fcb093eb3083bf22cf05333e3f45452ed383fb2bd",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "fr",
+    "file": "translation_sources/fr/survey_condition_moral-dilemma_FR.txt",
+    "sha256": "398388aa5216cb867ebf144405309ba34e799d4743c95220067cc3a673a42baa",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "cp1252"
+  },
+  {
+    "language": "id",
+    "file": "translation_sources/id/Indonesian - survey_common_all-conditions (1) (1).txt",
+    "sha256": "aada5c061e2b4f41730fa00fe5fb02951ba6ff712af946fba7153be4dcab2768",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "id",
+    "file": "translation_sources/id/Indonesian - survey_condition_voice-recording (1).txt",
+    "sha256": "321d243b6d338d3dd15a9efcec252354cf0d9517e46f19a66178b7e3a0601738",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "id",
+    "file": "translation_sources/id/Indonesian - survey_condition_written (1).txt",
+    "sha256": "8a972e8d4781ab8b6878b3bcf4710d5683684b05cfcf9a9627647828c42b37d4",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "id",
+    "file": "translation_sources/id/Indonesian - survey_condition_moral-dilemma (1).txt",
+    "sha256": "9c20a54cc1169e077645b143ba9b44b1115c678fa8ea9205916a5c425ba9b628",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ja",
+    "file": "translation_sources/ja/survey_common_all-conditions (1) (1).txt",
+    "sha256": "6d4739e2fd12f36154ed8b56c3450dc32543d886fa17e5ec21014dee10796746",
+    "segments": 347,
+    "source_nonempty_lines": 693,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ja",
+    "file": "translation_sources/ja/survey_condition_voice-recording (1) .txt",
+    "sha256": "f05a7e45cde2380857d95dc6bcb7a856074474e8097fc3fe744b489d13abb7d7",
+    "segments": 30,
+    "source_nonempty_lines": 60,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ja",
+    "file": "translation_sources/ja/survey_condition_written (1)  (1).txt",
+    "sha256": "ee5548d0f73d1bb36fdfb9368cc05f80c63f1f24b498c3b570ac99ebe83f57a0",
+    "segments": 25,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "ja",
+    "file": "translation_sources/ja/survey_condition_moral-dilemma (1) (1).txt",
+    "sha256": "79553f8ca6d150ebcc04fbf125e83fc037b210d17fb7e0eb18cd10f81e00ffec",
+    "segments": 50,
+    "source_nonempty_lines": 100,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "tr",
+    "file": "translation_sources/tr/survey_common_all-conditions (1) (1).txt",
+    "sha256": "47a8ac2cdcf632fb37202c8c793e83378c9faa9a1ac934c181f79fe2d7b1028e",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "tr",
+    "file": "translation_sources/tr/survey_condition_voice-recording (1) (1).txt",
+    "sha256": "e78e36734ea5da7a9ddd47822fbc7473852fcfa9eff57bfa6ad80da4dae66231",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "tr",
+    "file": "translation_sources/tr/survey_condition_written (1) (1).txt",
+    "sha256": "45a2291e4de212a84572413cba2c9e90f74165b8487a1ca41a886bd4aa44b6ed",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "tr",
+    "file": "translation_sources/tr/survey_condition_moral-dilemma (1) (1).txt",
+    "sha256": "885bd2ef5dfcb2ee8c3ca3570855e14b59f70b75d961cd35fb6481227a02656b",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "uk",
+    "file": "translation_sources/uk/survey_common_all-conditions (2).txt",
+    "sha256": "83d4664c34feb94ca29bb9b1b1bd20cfeea30a723e0f99873d2226849ef225ac",
+    "segments": 347,
+    "source_nonempty_lines": 347,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "uk",
+    "file": "translation_sources/uk/survey_condition_voice-recording (2).txt",
+    "sha256": "2095e23badba43d17a31faddd0df1afeffb0e6b1d7a8bd735323cd2f0899b121",
+    "segments": 30,
+    "source_nonempty_lines": 30,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "uk",
+    "file": "translation_sources/uk/survey_condition_written (2).txt",
+    "sha256": "c386953d0ac45f94af64eb9e2b1d7586d463f2d2aa83c9dcf28ab7afeaa929cb",
+    "segments": 25,
+    "source_nonempty_lines": 25,
+    "encoding": "utf-8-sig"
+  },
+  {
+    "language": "uk",
+    "file": "translation_sources/uk/survey_condition_moral-dilemma (2).txt",
+    "sha256": "edb639093f324a26c62a5fff7fa9728a18a59f4c113059beeef1e0f9f8dd8a05",
+    "segments": 50,
+    "source_nonempty_lines": 50,
+    "encoding": "utf-8-sig"
   }
 ]

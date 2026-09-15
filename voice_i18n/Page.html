@@ -109,7 +109,16 @@ i removed many linebreaks to make output HTML cleaner
 {% endblock %}
 
 {% block app_styles %}
+{% if survey_language == "ja" %}
+<script src="{% static 'i18n/tiny-segmenter.js' %}"></script>
+{% endif %}
 <script>
+function atlasWordCount(value) {
+  const chunks = value.trim().split(/\s+/).filter(Boolean);
+  if (document.documentElement.lang !== 'ja') return chunks.length;
+  const tokenizer = new TinySegmenter();
+  return chunks.reduce((count, chunk) => count + tokenizer.segment(chunk).filter(token => /[\p{L}\p{N}]/u.test(token)).length, 0);
+}
 const atlasMessages = {{ ui_json|safe }};
 function atlasText(key, values) {
   let message = atlasMessages[key];

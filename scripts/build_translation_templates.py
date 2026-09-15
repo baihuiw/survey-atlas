@@ -82,13 +82,13 @@ def translate(source):
     for a,b,s in sorted(chosen,reverse=True):source=source[:a]+s+source[b:]
     return source
 
-PAGES=['BotCheck','Consent','DilemmaInstructions','DilemmaVocal','ExperienceSurvey','Reflection','HumanValues','Demographics','ThankYou','ScreenedOut']
+PAGES=['BotCheck','Consent','DilemmaInstructions','DilemmaVocal','DilemmaWritten','DilemmaLikert','ExperienceSurvey','Reflection','HumanValues','Demographics','ThankYou','ScreenedOut']
 
 def prepare(name,source):
     source=source.replace('{% extends "global/Page.html" %}','{% extends "voice_i18n/Page.html" %}')
     source=source.replace('{% include "interview/SurveyStyle.html" %}','{% include "voice_i18n/SurveyStyle.html" %}')
     if name=='DilemmaInstructions':
-        source=re.sub(r'{% if condition == "vocal" %}(.*?){% else %}.*?{% endif %}',r'\1',source,flags=re.S)
+        source=re.sub(r'{% if condition == "vocal" %}.*?{% endif %}', '<div class="survey-instruction">{{ condition_instruction }}</div>',source,flags=re.S)
     if name=='Demographics':
         source=source.replace('<option value="{{ c }}">{{ c }}</option>', '<option value="{{ c.value }}">{{ c.label }}</option>')
     if name=='DilemmaVocal':
@@ -103,6 +103,16 @@ def prepare(name,source):
         source=re.sub(r"recError.textContent =\s*'Your recording was only '.*?' seconds before submitting.';", "recError.textContent = atlasText('ui_short_recording', {duration: Math.floor(elapsed), minimum: MIN_SECONDS});",source,flags=re.S)
         source=source.replace("' — too short)'", "' — ' + atlasText('ui_too_short') + ')' ")
         source=source.replace("alert('Could not access your microphone. Please check browser permissions and try again.');", "alert(atlasText('ui_microphone'));")
+    if name in ('Reflection', 'DilemmaWritten'):
+        source=source.replace("textarea.value.trim().split(/\\s+/).filter(w => w.length > 0).length", "atlasWordCount(textarea.value)")
+        source=source.replace("'✓ Ready to submit'", "atlasText('ui_ready')")
+        source=source.replace("flash('Pasting is disabled — please type your own response.');", "flash(atlasText('ui_paste_disabled'));")
+    if name=='DilemmaWritten':
+        source=re.sub(r'<div class="survey-instruction">.*?</div>', '<div class="survey-instruction">{{ t.w013 }}</div>',source,flags=re.S)
+        source=source.replace('<span id="word-count">0</span> words','<span id="word-count"></span>')
+        source=source.replace('counter.textContent = words;', "counter.textContent = atlasText('ui_written_count', {count: words});")
+        source=source.replace("'(keep going…)'", "atlasText('ui_written_keep_going')")
+        source=source.replace("'(please shorten your response)'", "atlasText('ui_written_shorten')")
     if name=='Reflection':
         source=re.sub(r'<span id="word-count">0</span> / up to {{ max_words }} words', '<span id="word-count"></span>',source)
         source=source.replace('counter.textContent = words;', "counter.textContent = atlasText('ui_word_counter', {count: words, maximum: MAX_WORDS});")
@@ -132,6 +142,6 @@ def main():
     if missing:
         for row in missing:print('UNMAPPED',row)
         raise SystemExit('Unmapped participant text')
-    print('Translated ten page templates; no unmapped static participant text.')
+    print('Translated 12 page templates; no unmapped static participant text.')
 
 if __name__=='__main__':main()

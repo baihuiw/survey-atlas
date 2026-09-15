@@ -100,5 +100,233 @@
     "key": "c058",
     "text": "Аса жоғары дәрежеде",
     "reason": "Use general degree anchors across ease, conveyance and comfort; supplied labels all explicitly said I could convey."
+  },
+  {
+    "language": "pt-br",
+    "key": "c033",
+    "text": "Você receberá US$ 2,00 por concluir esta pesquisa. Respostas consideradas possivelmente fraudulentas (por exemplo, provenientes de bots ou participantes falsos) não receberão a remuneração imediatamente e poderão exigir uma comprovação adicional de identidade.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "cs",
+    "key": "c033",
+    "text": "Za dokončení tohoto průzkumu obdržíte 2,00 USD. U odpovědí, u nichž vznikne podezření na podvodné jednání (např. odpovědi botů nebo osob vydávajících se za účastníky), nebude finanční odměna vyplacena okamžitě a může být vyžadováno dodatečné ověření totožnosti.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "fr",
+    "key": "c033",
+    "text": "Vous recevrez 2,00 $ pour répondre à cette enquête. Les réponses soupçonnées d’être frauduleuses, par exemple celles provenant de robots ou de faux participants, ne donneront pas lieu à une rémunération immédiate et pourront nécessiter des justificatifs d’identité supplémentaires.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "id",
+    "key": "c033",
+    "text": "Anda akan menerima $2,00 setelah menyelesaikan survei ini. Jawaban survei yang dicurigai tidak sah (misalnya, bot atau peserta palsu) tidak akan langsung menerima insentif finansial dan mungkin memerlukan bukti identitas tambahan.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "ja",
+    "key": "c033",
+    "text": "本調査を最後まで完了された方には、謝礼として2.00ドルが支払われます。なお、不正な回答（ボットの使用やなりすましなど）の疑いがある場合、即時の謝礼支払いはおこなわれず、追加の本人確認が求められることがあります。",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "tr",
+    "key": "c033",
+    "text": "Bu anketi tamamlamanız karşılığında 2,00 ABD doları alacaksınız. Sahte olduğu düşünülen anket yanıtları (örneğin otomatik yanıt veren yazılımlar veya sahte katılımcılar tarafından verilen yanıtlar) için ödeme hemen yapılmayacak ve kimliğinizi doğrulamak amacıyla ek belge sunmanız gerekebilecektir.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "uk",
+    "key": "c033",
+    "text": "За проходження цього опитування ви отримаєте 2,00 дол. США. Якщо виникне підозра, що відповіді в опитуванні є шахрайськими (наприклад, їх надіслали боти або підставні учасники), винагорода не буде нарахована одразу, і може знадобитися додаткове підтвердження особи.",
+    "reason": "Match the current English consent payment of US$2.00."
+  },
+  {
+    "language": "ja",
+    "key": "c083",
+    "text": "謙虚で控えめであることを大切にしています。自分に注目が集まらないようにしています。",
+    "reason": "Missing from the supplied bilingual file; supplemental translation of the unchanged English PVQ item. Native-speaker review recommended."
+  },
+  {
+    "language": "ja",
+    "key": "c052",
+    "text": "全くない",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c053",
+    "text": "わずかに",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c054",
+    "text": "ある程度",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c055",
+    "text": "中程度に",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c056",
+    "text": "かなり",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c057",
+    "text": "とても",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c058",
+    "text": "極めて",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c052",
+    "text": "Зовсім ні",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c053",
+    "text": "Лише трохи",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c054",
+    "text": "Певною мірою",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c055",
+    "text": "Помірною мірою",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c056",
+    "text": "Значною мірою",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c057",
+    "text": "Дуже великою мірою",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "uk",
+    "key": "c058",
+    "text": "Надзвичайно",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c052",
+    "text": "Pas du tout",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c053",
+    "text": "Légèrement",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c054",
+    "text": "Quelque peu",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c055",
+    "text": "Modérément",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c056",
+    "text": "Assez",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c057",
+    "text": "Beaucoup",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "fr",
+    "key": "c058",
+    "text": "Extrêmement",
+    "reason": "Use general degree anchors that fit ease, conveyance and comfort, rather than success-only wording."
+  },
+  {
+    "language": "ja",
+    "key": "c059",
+    "text": "全く労力を要しなかった",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c060",
+    "text": "わずかな労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c061",
+    "text": "多少の労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c062",
+    "text": "中程度の労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c063",
+    "text": "かなりの労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c064",
+    "text": "多くの労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c065",
+    "text": "極めて大きな労力",
+    "reason": "Match effort anchors; supplied wording shifted the construct to concentration."
+  },
+  {
+    "language": "ja",
+    "key": "c070",
+    "text": "自分には当てはまらない",
+    "reason": "Match “Not like me” rather than “not very like me”."
+  },
+  {
+    "language": "ja",
+    "key": "c074",
+    "text": "非常に自分に当てはまる",
+    "reason": "Remove duplicated degree word in highest values anchor."
   }
 ]

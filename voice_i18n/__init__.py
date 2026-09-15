@@ -4,6 +4,7 @@ import json
 import math
 from interview import C as EnglishConstants
 from .localization import catalog, language_for, translate_context, text
+from .word_count import word_count
 
 
 class C(EnglishConstants):
@@ -347,9 +348,6 @@ class DilemmaVocal(LocalizedPage):
             player.voice_answer = ""
 
 
-def _word_count(text):
-    return len([w for w in (text or "").split() if w.strip()])
-
 
 class ExperienceSurvey(LocalizedPage):
     form_model = "player"
@@ -430,7 +428,7 @@ class Reflection(LocalizedPage):
         response = (values.get("reflection_text") or "").strip()
         if not response:
             return text(player, "ui_response_required")
-        count = _word_count(response)
+        count = word_count(response, language_for(player))
         if count > C.MAX_REFLECTION_WORDS:
             return text(player, "ui_too_many_words", maximum=C.MAX_REFLECTION_WORDS, count=count)
 

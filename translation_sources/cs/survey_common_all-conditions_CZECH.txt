@@ -1,0 +1,649 @@
+Než začneme
+
+Která čára je delší – modrá, nebo červená?
+
+Modrá čára
+
+Červená čára
+
+Žádná (obě jsou stejně dlouhé)
+
+Pokračovat
+
+Souhlas s účastí ve výzkumu
+
+The Ohio State University
+
+Název studie: Průzkum morálních přesvědčení; číslo protokolu: STUDY20251931; výzkumný pracovník: Kurt Gray, gray.1750@osu.edu; zadavatel: The Ohio State University
+
+Tento formulář slouží k udělení souhlasu s účastí ve výzkumu. Obsahuje důležité informace o této studii a o tom, co můžete očekávat, pokud se rozhodnete zúčastnit. Vaše účast je dobrovolná.
+
+Informace si pečlivě prostudujte. Než se rozhodnete, zda se zúčastníte, neváhejte položit jakékoli otázky.
+
+Účel
+
+Účelem této studie je prozkoumat, jak lidé z různých kulturních, politických a morálních prostředí uvažují o složitých morálních otázkách. Shromažďováním otevřených odpovědí a morálních úsudků chceme lépe porozumět hodnotám, které v různých částech světa utvářejí etické rozhodování. Data budou použita k trénování velkých jazykových modelů (LLM), aby lépe odrážely globální morální rozmanitost a individuální preference. Studie podporuje vědecký výzkum morálního uvažování tím, že shromážděná data využívá k modelování procesů morálního rozhodování.
+
+Postupy/úkoly
+
+V rámci této studie budete odpovídat na otázky s výběrem odpovědi a případně psát nebo nahrávat krátké odpovědi týkající se morálních dilemat.
+
+Vámi poskytnuté informace pomohou výzkumným pracovníkům lépe porozumět tomu, jak lidé z různých prostředí uvažují o morálních a společenských otázkách. Odpovědi mohou být rovněž použity k trénování a hodnocení počítačových programů označovaných jako velké jazykové modely (LLM). Jedná se o systémy umělé inteligence, které vytvářejí text a odpovídají na otázky pomocí lidského jazyka. Vaše data mohou těmto modelům pomoci lépe odrážet globální morální rozmanitost a individuální preference, ověřit, jak dobře při různých vstupních informacích rozumějí morálním pohledům, a zlepšit jejich přesnost a spravedlivost napříč kulturami. Do odpovědí neuvádějte žádné identifikační údaje, například své jméno, kontaktní údaje ani zmínky o konkrétních osobách či místech, které by mohly odhalit vaši totožnost.
+
+Doba trvání
+
+Vaše účast v této studii bude trvat přibližně 12 minut. Studii můžete kdykoli opustit. Rozhodnete-li se účast ukončit, nebude vám uložena žádná sankce ani nepřijdete o žádné výhody, na které byste jinak měli nárok. Vaše rozhodnutí nijak neovlivní váš budoucí vztah k The Ohio State University.
+
+Rizika a přínosy
+
+Existuje malé riziko porušení důvěrnosti, protože váš identifikátor pracovníka je prostřednictvím platformy Connect propojen s vaší totožností. Abychom toto riziko omezili, bude po prvotním získání a zajištění řádného vyplacení odměny váš identifikátor pracovníka ze souboru dat odstraněn.
+
+Mohou se vyskytnout neobvyklá nebo dosud neznámá rizika. Jakékoli problémy oznamte výzkumnému pracovníkovi.
+
+Cílem výzkumu je získat nové poznatky ku prospěchu společnosti. Z účasti v této výzkumné studii nebudete mít žádný osobní prospěch.
+
+Důvěrnost údajů
+
+Budeme se snažit zajistit, aby vaše online odpovědi bez oprávnění nikdo neviděl. Protože však používáme internet, existuje možnost, že k nim někdo získá neoprávněný přístup. V některých případech by tyto informace mohly být použity k vaší identifikaci.
+
+Mohou rovněž nastat situace, kdy tyto informace musí být zpřístupněny. Osobní údaje týkající se vaší účasti ve studii mohou být například poskytnuty, vyžadují-li to právní předpisy příslušného státu. Vaše záznamy mohou také kontrolovat následující subjekty, pokud se to na tento výzkum vztahuje:
+
+Office for Human Research Protections nebo jiné federální, státní či mezinárodní regulační orgány;
+
+The Ohio State University Institutional Review Board nebo Office of Responsible Research Practices;
+
+oprávnění pracovníci The Ohio State University, kteří se na studii nepodílejí, mohou vědět, že se výzkumné studie účastníte, a mít přístup k vašim údajům; a
+
+zadavatel, pokud existuje, nebo agentura podporující studii (včetně Food and Drug Administration u výzkumu podléhajícího regulaci FDA).
+
+Poskytnete-li zvukovou nebo písemnou odpověď, mohou být zvuková nahrávka nebo písemná odpověď přepsány či přeloženy pomocí automatizovaných nástrojů pro přepis nebo překlad, například Whisper, případně lidskými překladateli nebo pracovníky výzkumného týmu. Do zvukových ani písemných odpovědí neuvádějte identifikační údaje. Data zbavená identifikačních údajů, včetně přepisů zvukových nahrávek, můžeme sdílet v otevřeném datovém úložišti. Veřejně zpřístupněná data však nebudou obsahovat původní zvukové nahrávky ani identifikační údaje.
+
+Budoucí výzkum
+
+Vaše údaje po odstranění identifikačních údajů mohou být bez vašeho dalšího informovaného souhlasu použity nebo sdíleny s jinými výzkumnými pracovníky.
+
+Odměna
+
+Za dokončení tohoto průzkumu obdržíte 3,48 USD. U odpovědí, u nichž vznikne podezření na podvodné jednání (např. odpovědi botů nebo osob vydávajících se za účastníky), nebude finanční odměna vyplacena okamžitě a může být vyžadováno dodatečné ověření totožnosti.
+
+Platby účastníkům se ze zákona považují za zdanitelný příjem.
+
+Práva účastníků
+
+Účast v této studii můžete odmítnout bez jakékoli sankce nebo ztráty výhod, na které byste jinak měli nárok. Jste-li studentem či zaměstnancem Ohio State, vaše rozhodnutí neovlivní vaše studijní hodnocení ani pracovní postavení.
+
+Rozhodnete-li se studie zúčastnit, můžete účast kdykoli ukončit bez sankce nebo ztráty výhod. Souhlasem s účastí se nevzdáváte žádných zákonných práv, která vám jako účastníkovi této studie mohou náležet.
+
+Bylo stanoveno, že tato studie nepodléhá přezkumu institucionální etickou komisí (IRB).
+
+Kontakty a dotazy
+
+S dotazy, obavami nebo stížnostmi týkajícími se studie se můžete obrátit na hlavního výzkumného pracovníka Kurta Graye na adrese gray.1750@osu.edu.
+
+S dotazy ohledně svých práv jako účastníka této studie nebo s jinými obavami či stížnostmi souvisejícími se studií, které chcete projednat s někým mimo výzkumný tým, se můžete obrátit na Office of Responsible Research Practices na čísle 1-800-678-6251 nebo na adrese hsconcerns@osu.edu.
+
+Udělení souhlasu
+
+Potvrzuji, že jsem se seznámil/a s obsahem této stránky (případně mi jej někdo přečetl) a vím, že se ode mě žádá účast ve výzkumné studii. Měl/a jsem možnost položit otázky a obdržel/a jsem na ně uspokojivé odpovědi. S účastí v této studii dobrovolně souhlasím. Souhlasem s účastí se nevzdávám žádných zákonných práv.
+
+Chcete-li tuto stránku vytisknout nebo uložit její kopii, použijte tlačítko pro tisk ve webovém prohlížeči.
+
+Souhlasíte s účastí v této studii?
+
+Ano
+
+Ne
+
+Pokračovat
+
+Vaše zkušenost
+Několik otázek k tomu, jak jste tento úkol vnímali
+
+Nakolik jste měli pocit, že se vám podařilo vyjádřit své morální uvažování?
+
+Vůbec ne
+Jen nepatrně
+Trochu
+Středně
+Do značné míry
+Velmi
+V nejvyšší míře
+
+Vůbec žádné úsilí
+Velmi malé úsilí
+Určité úsilí
+Střední úsilí
+Poměrně velké úsilí
+Velké úsilí
+Mimořádně velké úsilí
+
+Je ještě něco, co byste nám chtěli sdělit o své zkušenosti s tímto úkolem?
+
+Téměř hotovo
+Zde stručně popisujeme několik osob. Přečtěte si každý popis a uveďte, nakolik se vám daná osoba podobá, nebo nepodobá.
+
+Vůbec se mi nepodobá
+Nepodobá se mi
+Trochu se mi podobá
+Do určité míry se mi podobá
+Podobá se mi
+Velmi se mi podobá
+
+Pro tuto osobu je důležité vymýšlet nové nápady a být kreativní. Vyhledává vlastní, originální způsoby, jak věci dělat.
+Bohatství je pro tuto osobu důležité. Chce mít hodně peněz a drahé věci.
+Tato osoba považuje za důležité, aby se se všemi lidmi na světě zacházelo stejně. Věří, že každý by měl mít v životě stejné příležitosti.
+Pro tuto osobu je důležité ukázat své schopnosti. Chce, aby ostatní obdivovali to, co dělá.
+Pro tuto osobu je důležité žít v bezpečném prostředí. Vyhýbá se všemu, co by mohlo ohrozit její bezpečí.
+Tato osoba má ráda překvapení a stále vyhledává nové věci, které by mohla dělat. Považuje za důležité dělat v životě mnoho různých věcí.
+Tato osoba věří, že lidé mají dělat, co se jim řekne. Myslí si, že pravidla se mají dodržovat vždy, i když se nikdo nedívá.
+Pro tuto osobu je důležité naslouchat lidem, kteří jsou od ní odlišní. I když s nimi nesouhlasí, chce jim porozumět.
+Pokora a skromnost jsou pro tuto osobu důležité. Snaží se na sebe neupozorňovat.
+Pro tuto osobu je důležité dobře se bavit. S oblibou se rozmazluje.
+Pro tuto osobu je důležité samostatně rozhodovat o tom, co dělá. Má ráda svobodu a nechce být závislá na ostatních.
+Pro tuto osobu je velmi důležité pomáhat lidem ve svém okolí. Chce pečovat o jejich blaho.
+Velký úspěch je pro tuto osobu důležitý. Doufá, že ostatní uznají její úspěchy.
+Pro tuto osobu je důležité, aby vláda zajišťovala její bezpečí před všemi hrozbami. Chce, aby byl stát silný a dokázal své občany chránit.
+Tato osoba vyhledává dobrodružství a ráda riskuje. Chce vést vzrušující život.
+Pro tuto osobu je důležité vždy se chovat správně. Chce se vyhnout všemu, o čem by lidé řekli, že je špatné.
+Pro tuto osobu je důležité získat si respekt ostatních. Chce, aby lidé dělali, co řekne.
+Pro tuto osobu je důležité být loajální ke svým přátelům. Chce se věnovat lidem, kteří jsou jí blízcí.
+Tato osoba pevně věří, že lidé mají pečovat o přírodu. Péče o životní prostředí je pro ni důležitá.
+Tradice jsou pro tuto osobu důležité. Snaží se dodržovat zvyky předávané v rámci jejího náboženství nebo rodiny.
+Tato osoba využívá každou příležitost k zábavě. Je pro ni důležité dělat věci, které jí přinášejí potěšení.
+
+Pokračovat
+
+O vás
+
+Téměř hotovo — už jen několik údajů o vás
+
+Poslední krok
+
+Jaká je vaše genderová identita?
+
+Muž
+
+Žena
+
+Nebinární
+
+Jiná genderová identita, která zde není uvedena (upřesněte)
+
+Nechci odpovědět
+
+Kolik je vám let?
+
+Které z následujících možností nejlépe popisují váš rasový nebo etnický původ? Vyberte všechny možnosti, které se vás týkají.
+
+Původní obyvatelstvo Ameriky nebo Aljašky
+
+Asijský původ
+
+Černošský nebo afroamerický původ
+
+Latinskoamerický původ (Latino/a/x)
+
+Blízkovýchodní nebo severoafrický původ
+
+Původní obyvatelstvo Havaje nebo jiných tichomořských ostrovů
+
+Bělošský původ
+
+Jiný rasový nebo etnický původ (upřesněte)
+
+Nechci odpovědět
+
+Jak byste popsali svůj etnický nebo kulturní původ?
+
+Ve které zemi žijete?
+Vyberte…
+
+Afghánistán
+
+Albánie
+
+Alžírsko
+
+Andorra
+
+Angola
+
+Argentina
+
+Arménie
+
+Austrálie
+
+Rakousko
+
+Ázerbájdžán
+
+Bahamy
+
+Bahrajn
+
+Bangladéš
+
+Barbados
+
+Bělorusko
+
+Belgie
+
+Belize
+
+Benin
+
+Bhútán
+
+Bolívie
+
+Bosna a Hercegovina
+
+Botswana
+
+Brazílie
+
+Brunej
+
+Bulharsko
+
+Burkina Faso
+
+Burundi
+
+Kambodža
+
+Kamerun
+
+Kanada
+
+Středoafrická republika
+
+Čad
+
+Chile
+
+Čína
+
+Kolumbie
+
+Kongo
+
+Kostarika
+
+Chorvatsko
+
+Kuba
+
+Kypr
+
+Česká republika
+
+Dánsko
+
+Dominikánská republika
+
+Ekvádor
+
+Egypt
+
+Salvador
+
+Estonsko
+
+Etiopie
+
+Fidži
+
+Finsko
+
+Francie
+
+Gabon
+
+Gambie
+
+Gruzie
+
+Německo
+
+Ghana
+
+Řecko
+
+Guatemala
+
+Guinea
+
+Haiti
+
+Honduras
+
+Maďarsko
+
+Island
+
+Indie
+
+Indonésie
+
+Írán
+
+Irák
+
+Irsko
+
+Izrael
+
+Itálie
+
+Jamajka
+
+Japonsko
+
+Jordánsko
+
+Kazachstán
+
+Keňa
+
+Kuvajt
+
+Kyrgyzstán
+
+Laos
+
+Lotyšsko
+
+Libanon
+
+Libye
+
+Litva
+
+Lucembursko
+
+Madagaskar
+
+Malawi
+
+Malajsie
+
+Mali
+
+Malta
+
+Mexiko
+
+Moldavsko
+
+Mongolsko
+
+Černá Hora
+
+Maroko
+
+Mosambik
+
+Myanmar
+
+Nepál
+
+Nizozemsko
+
+Nový Zéland
+
+Nikaragua
+
+Niger
+
+Nigérie
+
+Severní Korea
+
+Severní Makedonie
+
+Norsko
+
+Omán
+
+Pákistán
+
+Panama
+
+Paraguay
+
+Peru
+
+Filipíny
+
+Polsko
+
+Portugalsko
+
+Katar
+
+Rumunsko
+
+Rusko
+
+Rwanda
+
+Saúdská Arábie
+
+Senegal
+
+Srbsko
+
+Singapur
+
+Slovensko
+
+Slovinsko
+
+Somálsko
+
+Jihoafrická republika
+
+Jižní Korea
+
+Španělsko
+
+Srí Lanka
+
+Súdán
+
+Švédsko
+
+Švýcarsko
+
+Sýrie
+
+Tchaj-wan
+
+Tádžikistán
+
+Tanzanie
+
+Thajsko
+
+Togo
+
+Trinidad a Tobago
+
+Tunisko
+
+Turecko
+
+Turkmenistán
+
+Uganda
+
+Ukrajina
+
+Spojené arabské emiráty
+
+Spojené království
+
+Spojené státy
+
+Uruguay
+
+Uzbekistán
+
+Venezuela
+
+Vietnam
+
+Jemen
+
+Zambie
+
+Zimbabwe
+
+Jiné
+
+Kolik obyvatel má obec nebo město, kde nyní žijete?
+
+Méně než 1 000
+
+1 000 až 9 999
+
+10 000 až 49 999
+
+50 000 až 99 999
+
+100 000 až 249 999
+
+250 000 až 499 999
+
+500 000 až 999 999
+
+1 000 000 až 4 999 999
+
+5 000 000 nebo více
+
+Nechci odpovědět
+
+Jaké je vaše náboženské vyznání nebo přesvědčení?
+
+Agnosticismus
+
+Ateismus
+
+Bahá’í
+
+Buddhismus
+
+Katolictví
+
+Křesťanství (bez příslušnosti k denominaci)
+
+Pravoslaví
+
+Hinduismus
+
+Judaismus
+
+Islám
+
+Protestantství
+
+Sikhismus
+
+Spirituální nebo lidové náboženství
+
+Jiné náboženství (upřesněte)
+
+Nechci odpovědět
+
+Jak důležité je náboženství ve vašem životě?
+Vůbec není důležité
+
+Velmi důležité
+
+Nechci uvést
+
+Jak důležité je náboženské přesvědčení pro vaši identitu?
+Vůbec není důležité
+
+Velmi důležité
+
+Nechci odpovědět
+
+Jakého nejvyššího stupně vzdělání jste dosáhli?
+
+Nedokončené základní vzdělání
+
+Základní vzdělání
+
+Nedokončené středoškolské vzdělání
+
+Ukončené středoškolské vzdělání nebo jeho ekvivalent (GED)
+
+Vyšší odborné vzdělání / titul Associate (junior college)
+
+Bakalářské vzdělání
+
+Magisterské vzdělání
+
+Doktorský titul (Ph.D. apod.)
+
+Profesní titul (MD, JD, DDS apod.)
+
+Jiné (upřesněte)
+
+Žádná z uvedených možností
+
+Nechci odpovědět
+
+Kam byste se zařadili na politickém spektru?
+Velmi liberální
+
+Velmi konzervativní
+
+Nechci odpovědět
+
+Na stupnici od 1 do 10, kde 1 označuje nejnižší příjmovou skupinu a 10 nejvyšší příjmovou skupinu ve vaší zemi, do které skupiny byste zařadili svou domácnost? Zohledněte všechny zdroje příjmů včetně mezd, platů, důchodů a dalších příjmů.
+Nejnižší skupina
+
+Nejvyšší skupina
+
+Nechci odpovědět
+
+Lidé se někdy označují za příslušníky dělnické, střední, vyšší nebo nižší třídy. Ke které třídě byste se zařadili?
+
+Vyšší třída
+
+Vyšší střední třída
+
+Nižší střední třída
+
+Dělnická třída
+
+Nižší třída
+
+Nechci odpovědět
+
+Jsou všechny šedé čáry DOKONALE ROVNÉ/VODOROVNÉ, nebo ŠIKMÉ/DIAGONÁLNÍ?
+
+Rovné / vodorovné
+
+Šikmé / diagonální
+
+Bylo vám v tomto průzkumu něco nejasné? Máte nějaká doporučení, jak jej zlepšit?
+
+Pokračovat
+
+Děkujeme
+
+Vaše odpovědi byly zaznamenány
+
+Dokončit
+
+Studie dokončena
+
+Děkujeme za účast ve studii Atlas Moral Beliefs. Vaše odpovědi nám pomohou porozumět tomu, jak lidé v různých kulturách uvažují o etických dilematech, a přispějí k výzkumu zaměřenému na slaďování umělé inteligence s rozmanitými lidskými hodnotami.
+
+Máte-li k této studii jakékoli dotazy, obraťte se na výzkumný tým.

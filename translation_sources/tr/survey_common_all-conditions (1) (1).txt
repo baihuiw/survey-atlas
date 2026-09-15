@@ -1,0 +1,649 @@
+Başlamadan önce
+
+Mavi çizgi mi, yoksa kırmızı çizgi mi daha uzun?
+
+Mavi çizgi
+
+Kırmızı çizgi
+
+Hiçbiri (ikisi de aynı uzunlukta)
+
+Devam et
+
+Araştırmaya Katılım Onamı
+
+Ohio Eyalet Üniversitesi
+
+Çalışmanın Başlığı: Ahlaki İnançlar Üzerine Anket Protokol Numarası: STUDY20251931 Araştırmacı: Kurt Gray, gray.1750@osu.edu Araştırmayı Destekleyen Kurum: Ohio Eyalet Üniversitesi
+
+Bu belge, araştırmaya katılım için hazırlanmış bir onam formudur. Çalışma hakkında önemli bilgiler ile katılmaya karar vermeniz hâlinde sizi nelerin beklediğini açıklamaktadır. Araştırmaya katılımınız tamamen gönüllülük esasına dayanmaktadır.
+
+Lütfen bu bilgileri dikkatle değerlendirin. Araştırmaya katılıp katılmayacağınıza karar vermeden önce merak ettiğiniz konularda soru sormaktan çekinmeyin.
+
+Amaç
+
+Bu çalışmanın amacı, farklı kültürel, siyasi ve ahlaki geçmişlere sahip bireylerin karmaşık ahlaki meseleler hakkında nasıl düşündüklerini incelemektir. Açık uçlu yanıtlar ve ahlaki değerlendirmeler toplanarak, farklı bölgelerde etik karar verme süreçlerini şekillendiren değerlerin daha iyi anlaşılması hedeflenmektedir. Elde edilen veriler, büyük dil modellerini (LLM) küresel ahlaki çeşitliliği ve bireysel tercihleri daha iyi yansıtacak şekilde eğitmek için kullanılacaktır. Bu çalışma ayrıca, toplanan veriler aracılığıyla ahlaki karar verme süreçlerini modelleyerek ahlaki muhakeme alanındaki bilimsel araştırmalara katkı sağlamayı amaçlamaktadır.
+
+Araştırma Süreci ve Sizden İstenenler
+
+Bu çalışma kapsamında çoktan seçmeli soruları yanıtlamanız ve ahlaki ikilemler hakkında kısa yanıtlar yazmanız veya bu yanıtları sesli olarak kaydetmeniz gerekebilir.
+
+Paylaştığınız bilgiler, farklı geçmişlerden gelen insanların ahlaki ve toplumsal meseleler hakkında nasıl düşündüğünü araştırmacıların daha iyi anlamasına yardımcı olmak için kullanılacaktır. Yanıtlarınız ayrıca, doğal dil kullanarak metin üreten ve sorulara yanıt veren yapay zekâ sistemleri olan büyük dil modellerinin (LLM) eğitilmesi ve değerlendirilmesi için de kullanılabilir. Verileriniz; bu modellerin küresel ahlaki çeşitliliği ve bireysel tercihleri daha iyi yansıtmasına yardımcı olmak, farklı bilgiler sunulduğunda ahlaki bakış açılarını ne ölçüde anlayabildiklerini değerlendirmek ve farklı kültürler genelinde doğruluklarını ve adil sonuçlar üretme becerilerini geliştirmek amacıyla kullanılabilir. Lütfen yanıtlarınızda adınız, iletişim bilgileriniz veya kim olduğunuzu ortaya çıkarabilecek belirli kişi ya da yerlere ilişkin ifadeler gibi herhangi bir kişisel bilgiye yer vermeyin.
+
+Süre
+
+Bu çalışmayı tamamlamanız yaklaşık 12 dakika sürecektir. Araştırmadan istediğiniz zaman ayrılabilirsiniz. Katılımınızı sonlandırmaya karar vermeniz hâlinde herhangi bir yaptırımla karşılaşmaz ve yararlanma hakkına sahip olduğunuz hiçbir olanaktan mahrum kalmazsınız. Bu kararınız, Ohio Eyalet Üniversitesi ile gelecekteki ilişkinizi etkilemeyecektir.
+
+Riskler ve Yararlar
+
+Connect Platformu üzerinden katılımcı kimliğiniz gerçek kimliğinizle ilişkilendirildiği için, düşük de olsa gizliliğin ihlal edilmesi riski bulunmaktadır. Bu riski en aza indirmek amacıyla, ödemenizin doğru şekilde yapılabilmesi için ilk aşamada toplanan katılımcı kimliğiniz daha sonra veri setinden silinecektir.
+
+Nadir rastlanan veya daha önce bilinmeyen riskler söz konusu olabilir. Herhangi bir sorunla karşılaşırsanız bunu araştırmacıya bildirmeniz gerekir.
+
+Araştırmalar, yeni bilgiler edinerek topluma yarar sağlamak amacıyla yürütülür. Bu araştırmaya katılmanız size doğrudan kişisel bir yarar sağlamayacaktır.
+
+Gizlilik
+
+Çevrimiçi yanıtlarınızı yetkisi olmayan kişilerin görmemesi için gerekli önlemleri alacağız. Ancak araştırma internet üzerinden yürütüldüğü için, bir kişinin çevrimiçi yanıtlarınıza izinsiz erişme ihtimali bulunmaktadır. Bazı durumlarda bu bilgiler, kimliğinizin tespit edilmesine olanak sağlayabilir.
+
+Ayrıca, bu bilgilerin açıklanmasının yasal olarak zorunlu olduğu durumlar söz konusu olabilir. Örneğin, eyalet yasaları gereğince bu araştırmaya katılımınıza ilişkin kişisel bilgiler paylaşılabilir. Bunun yanı sıra, araştırma kapsamında gerekli görüldüğü durumlarda kayıtlarınız aşağıdaki gruplar tarafından incelenebilir:
+
+İnsan Araştırmalarını Koruma Ofisi (Office for Human Research Protections, OHRP) veya diğer federal, eyalet düzeyindeki ya da uluslararası düzenleyici kurumlar;
+
+Ohio Eyalet Üniversitesi Kurumsal İnceleme Kurulu (Institutional Review Board, IRB) veya Sorumlu Araştırma Uygulamaları Ofisi (Office of Responsible Research Practices, ORRP);
+
+Araştırmada görev almayan yetkili Ohio Eyalet Üniversitesi personeli, bir araştırmaya katıldığınızı öğrenebilir ve bilgilerinize erişebilir; ve
+
+Varsa araştırmanın destekleyicisi veya araştırmayı destekleyen kurum ya da kuruluşlar; FDA düzenlemelerine tabi araştırmalarda ABD Gıda ve İlaç İdaresi (FDA) de bu kapsamdadır.
+
+Sesli veya yazılı bir yanıt vermeniz hâlinde, ses kaydınız ya da yazılı yanıtınız Whisper gibi otomatik deşifre ve çeviri araçları kullanılarak ve/veya insan çevirmenler ya da araştırma ekibi tarafından yazıya dökülebilir veya başka bir dile çevrilebilir. Lütfen sesli veya yazılı yanıtlarınızda kimliğinizi belirleyebilecek bilgilere yer vermeyin. Ses kayıtlarının yazılı dökümleri de dâhil olmak üzere, kimlik belirleyici bilgilerden arındırılmış verileri herkese açık bir veri arşivinde paylaşabiliriz. Ancak kamuya açık olarak paylaşılan veriler, ham ses kayıtlarını veya kimliğinizi belirleyebilecek herhangi bir bilgiyi içermeyecektir.
+
+İleride Yapılacak Araştırmalar
+
+Kimliği belirleyici bilgilerden arındırılmış verileriniz, sizden ayrıca bilgilendirilmiş onam alınmadan başka araştırmacılar tarafından kullanılabilir veya onlarla paylaşılabilir.
+
+Ödeme
+
+Bu anketi tamamlamanız karşılığında 3,48 ABD doları alacaksınız. Sahte olduğu düşünülen anket yanıtları (örneğin otomatik yanıt veren yazılımlar veya sahte katılımcılar tarafından verilen yanıtlar) için ödeme hemen yapılmayacak ve kimliğinizi doğrulamak amacıyla ek belge sunmanız gerekebilecektir.
+
+Yasalar gereğince katılımcılara yapılan ödemeler vergiye tabi gelir olarak kabul edilir.
+
+Katılımcı Hakları
+
+Bu çalışmaya katılmayı reddetmeniz hâlinde herhangi bir yaptırımla karşılaşmaz veya yararlanma hakkına sahip olduğunuz hiçbir olanaktan mahrum kalmazsınız. Ohio Eyalet Üniversitesinde öğrenci ya da çalışan olmanız durumunda kararınız notlarınızı veya çalışma durumunuzu etkilemeyecektir.
+
+Çalışmaya katılmayı seçerseniz katılımınızı istediğiniz zaman sonlandırabilirsiniz. Bu durumda herhangi bir yaptırımla karşılaşmaz veya yararlanma hakkına sahip olduğunuz hiçbir olanaktan mahrum kalmazsınız. Çalışmaya katılmayı kabul etmeniz, katılımcı olarak sahip olabileceğiniz herhangi bir yasal haktan vazgeçtiğiniz anlamına gelmez.
+
+Bu çalışmanın Kurumsal İnceleme Kurulu (IRB) incelemesinden muaf olduğu belirlenmiştir.
+
+İletişim ve Sorular
+
+Çalışmayla ilgili sorularınız, endişeleriniz veya şikâyetleriniz için Sorumlu Araştırmacı Kurt Gray ile gray.1750@osu.edu adresinden iletişime geçebilirsiniz.
+
+Bu çalışmaya katılan bir kişi olarak haklarınızla ilgili sorularınız varsa veya çalışmaya ilişkin diğer endişe ya da şikâyetlerinizi araştırma ekibinde yer almayan biriyle görüşmek isterseniz Sorumlu Araştırma Uygulamaları Ofisi ile 1-800-678-6251 numaralı telefondan veya hsconcerns@osu.edu adresinden iletişime geçebilirsiniz.
+
+Çalışma Katılım Onamı
+
+Bu sayfayı okudum (veya bir başkası bana okudu) ve bir araştırma çalışmasına katılmamın istendiğini anlıyorum. Soru sorma fırsatım vardı ve yönelttiğim sorular tatmin edici biçimde yanıtlandı. Bu çalışmaya kendi isteğimle katılmayı kabul ediyorum. Katılımımın hiçbir yasal hakkımdan feragat ettiğim anlamına gelmediğini biliyorum.
+
+Bu sayfanın bir kopyasını yazdırmak veya kaydetmek için internet tarayıcınızdaki yazdır düğmesine tıklayın.
+
+Bu çalışmaya katılmayı kabul ediyor musunuz?
+
+Evet
+
+Hayır
+
+Devam et
+
+Deneyiminiz
+Bu çalışmadaki deneyiminize ilişkin birkaç soru
+
+Ahlaki muhakemenizi ne ölçüde aktarabildiğinizi hissettiniz?
+
+Hiç
+Çok az
+Biraz
+Orta derecede
+Oldukça fazla
+Çok fazla
+Son derece fazla
+
+Hiç çaba göstermedim
+Çok az çaba gösterdim
+Biraz çaba gösterdim
+Orta düzeyde çaba gösterdim
+Oldukça fazla çaba gösterdim
+Çok fazla çaba gösterdim
+Son derece fazla çaba gösterdim
+
+Bu çalışmadaki deneyiminiz hakkında paylaşmak istediğiniz başka bir şey var mı?
+
+Neredeyse bitti
+Aşağıda bazı kişiler kısaca tanımlanmaktadır. Lütfen her bir açıklamayı okuyun ve tanımlanan kişinin size ne ölçüde benzediğini veya benzemediğini belirtin.
+
+Bana hiç benzemiyor
+Bana benzemiyor
+Bana çok az benziyor
+Bana az benziyor
+Bana benziyor
+Bana çok benziyor
+
+Yeni fikirler üretmek ve yaratıcı olmak bu kişi için önemlidir. İşleri kendine özgü bir şekilde yapmaktan hoşlanır.
+Zengin olmak bu kişi için önemlidir. Çok parası ve pahalı eşyaları olsun ister.
+Dünyadaki herkesin eşit muamele görmesinin önemli olduğunu düşünür. Herkesin hayatta eşit fırsatlara sahip olması gerektiğine inanır.
+Yeteneklerini göstermek bu kişi için önemlidir. İnsanların yaptıklarına hayranlık duymasını ister.
+Güvenli bir çevrede yaşamak bu kişi için önemlidir. Güvenliğini tehlikeye atabilecek her şeyden kaçınır.
+Sürprizlerden hoşlanır ve her zaman yapacak yeni şeyler arar. Hayatta birçok farklı şey yapmanın önemli olduğunu düşünür.
+İnsanların kendilerine söyleneni yapmaları gerektiğine inanır. Kimse görmese bile kurallara her zaman uyulması gerektiğini düşünür.
+Kendisinden farklı insanları dinlemek bu kişi için önemlidir. Onlarla aynı fikirde olmasa bile onları anlamak ister.
+Alçakgönüllü ve mütevazı olmak bu kişi için önemlidir. Dikkatleri üzerine çekmemeye çalışır.
+İyi vakit geçirmek bu kişi için önemlidir. Kendini “şımartmaktan” hoşlanır.
+Ne yapacağına kendi karar vermek bu kişi için önemlidir. Özgür olmak ve başkalarına bağlı kalmadan hareket etmek ister.
+Çevresindeki insanlara yardım etmek bu kişi için çok önemlidir. Onların iyiliğini gözetmek ister.
+Çok başarılı olmak bu kişi için çok önemlidir. Başarılarının başkaları tarafından fark edilmesini ister.
+Devletin kendisini her türlü tehdide karşı koruması bu kişi için önemlidir. Vatandaşlarını savunabilmesi için devletin güçlü olmasını ister.
+Macera arar ve risk almaktan hoşlanır. Heyecan verici bir hayat yaşamak ister.
+Her zaman doğru davranmak bu kişi için önemlidir. İnsanların yanlış bulacağı herhangi bir şey yapmaktan kaçınmak ister.
+Başkalarının saygısını kazanmak bu kişi için önemlidir. İnsanların onun sözünü dinlemesini ister.
+Arkadaşlarına sadık olmak bu kişi için önemlidir. Yakın olduğu insanlara kendini adamak ister.
+İnsanların doğayı koruması gerektiğine yürekten inanır. Çevreyi gözetmek bu kişi için önemlidir.
+Gelenekler bu kişi için önemlidir. Dininden veya ailesinden aktarılan gelenek ve görenekleri sürdürmeye çalışır.
+Eğlenmek için bulduğu her fırsatı değerlendirir. Kendisine keyif veren şeyler yapmak bu kişi için önemlidir.
+
+Devam et
+
+Hakkınızda
+
+Neredeyse bitti — kendinizle ilgili birkaç bilgi daha kaldı
+
+Son adım
+
+Cinsiyetiniz nedir?
+
+Erkek
+
+Kadın
+
+İkili cinsiyet kategorileri dışında (non-binary)
+
+Burada belirtilmeyen başka bir cinsiyet (lütfen belirtin)
+
+Yanıtlamak istemiyorum
+
+Kaç yaşındasınız?
+
+Aşağıdakilerden hangileri ırksal veya etnik kökeninizi en iyi tanımlar? Uygun olanların tümünü seçin.
+
+Amerikan Yerlisi veya Alaska Yerlisi
+
+Asyalı
+
+Siyah veya Afrika kökenli Amerikalı
+
+Latin kökenli (Latino/a/x)
+
+Orta Doğulu veya Kuzey Afrikalı
+
+Hawaii Yerlisi veya diğer Pasifik Adaları Yerlisi
+
+Beyaz
+
+Burada belirtilmeyen başka bir ırksal veya etnik köken (lütfen belirtin)
+
+Yanıtlamak istemiyorum
+
+Etnik veya kültürel geçmişinizi nasıl tanımlarsınız?
+
+Hangi ülkede yaşıyorsunuz?
+Seçin...
+
+Afganistan
+
+Arnavutluk
+
+Cezayir
+
+Andorra
+
+Angola
+
+Arjantin
+
+Ermenistan
+
+Avustralya
+
+Avusturya
+
+Azerbaycan
+
+Bahamalar
+
+Bahreyn
+
+Bangladeş
+
+Barbados
+
+Belarus
+
+Belçika
+
+Belize
+
+Benin
+
+Butan
+
+Bolivya
+
+Bosna-Hersek
+
+Botsvana
+
+Brezilya
+
+Brunei
+
+Bulgaristan
+
+Burkina Faso
+
+Burundi
+
+Kamboçya
+
+Kamerun
+
+Kanada
+
+Orta Afrika Cumhuriyeti
+
+Çad
+
+Şili
+
+Çin
+
+Kolombiya
+
+Kongo
+
+Kosta Rika
+
+Hırvatistan
+
+Küba
+
+Kıbrıs
+
+Çek Cumhuriyeti
+
+Danimarka
+
+Dominik Cumhuriyeti
+
+Ekvador
+
+Mısır
+
+El Salvador
+
+Estonya
+
+Etiyopya
+
+Fiji
+
+Finlandiya
+
+Fransa
+
+Gabon
+
+Gambiya
+
+Gürcistan
+
+Almanya
+
+Gana
+
+Yunanistan
+
+Guatemala
+
+Gine
+
+Haiti
+
+Honduras
+
+Macaristan
+
+İzlanda
+
+Hindistan
+
+Endonezya
+
+İran
+
+Irak
+
+İrlanda
+
+İsrail
+
+İtalya
+
+Jamaika
+
+Japonya
+
+Ürdün
+
+Kazakistan
+
+Kenya
+
+Kuveyt
+
+Kırgızistan
+
+Laos
+
+Letonya
+
+Lübnan
+
+Libya
+
+Litvanya
+
+Lüksemburg
+
+Madagaskar
+
+Malavi
+
+Malezya
+
+Mali
+
+Malta
+
+Meksika
+
+Moldova
+
+Moğolistan
+
+Karadağ
+
+Fas
+
+Mozambik
+
+Myanmar
+
+Nepal
+
+Hollanda
+
+Yeni Zelanda
+
+Nikaragua
+
+Nijer
+
+Nijerya
+
+Kuzey Kore
+
+Kuzey Makedonya
+
+Norveç
+
+Umman
+
+Pakistan
+
+Panama
+
+Paraguay
+
+Peru
+
+Filipinler
+
+Polonya
+
+Portekiz
+
+Katar
+
+Romanya
+
+Rusya
+
+Ruanda
+
+Suudi Arabistan
+
+Senegal
+
+Sırbistan
+
+Singapur
+
+Slovakya
+
+Slovenya
+
+Somali
+
+Güney Afrika
+
+Güney Kore
+
+İspanya
+
+Sri Lanka
+
+Sudan
+
+İsveç
+
+İsviçre
+
+Suriye
+
+Tayvan
+
+Tacikistan
+
+Tanzanya
+
+Tayland
+
+Togo
+
+Trinidad ve Tobago
+
+Tunus
+
+Türkiye
+
+Türkmenistan
+
+Uganda
+
+Ukrayna
+
+Birleşik Arap Emirlikleri
+
+Birleşik Krallık
+
+Amerika Birleşik Devletleri
+
+Uruguay
+
+Özbekistan
+
+Venezuela
+
+Vietnam
+
+Yemen
+
+Zambiya
+
+Zimbabve
+
+Diğer
+
+Şu anda yaşadığınız yerleşim yerinin nüfusu ne kadardır?
+
+1.000’den az
+
+1.000–9.999
+
+10.000–49.999
+
+50.000–99.999
+
+100.000–249.999
+
+250.000–499.999
+
+500.000–999.999
+
+1 milyon–4.999.999
+
+5 milyon veya daha fazla
+
+Yanıtlamak istemiyorum
+
+Dinî yöneliminizi nasıl tanımlarsınız?
+
+Agnostik
+
+Ateist
+
+Bahai
+
+Budist
+
+Katolik
+
+Herhangi bir mezhebe bağlı olmayan Hristiyan
+
+Doğu Ortodoks
+
+Hindu
+
+Yahudi
+
+Müslüman
+
+Protestan
+
+Sih
+
+Spiritüel inanç veya halk dini
+
+Başka bir din (lütfen belirtin)
+
+Yanıtlamak istemiyorum
+
+Din hayatınızda ne kadar önemlidir?
+Hiç önemli değil
+
+Çok önemli
+
+Belirtmek istemiyorum
+
+Dinî inançlar kimliğiniz açısından ne kadar önemlidir?
+Hiç önemli değil
+
+Çok önemli
+
+Yanıtlamak istemiyorum
+
+Tamamladığınız en yüksek eğitim düzeyi nedir?
+
+İlkokuldan daha düşük eğitim düzeyi
+
+İlkokul
+
+Lise eğitiminin bir kısmı
+
+Lise diploması veya dengi bir yeterlilik (GED)
+
+Ön lisans derecesi
+
+Lisans derecesi
+
+Yüksek lisans derecesi
+
+Doktora derecesi
+
+Mesleki doktora (MD, JD, DDS vb.)
+
+Diğer (lütfen belirtin)
+
+Yukarıdakilerin hiçbiri
+
+Yanıtlamak istemiyorum
+
+Kendinizi siyasi görüşler açısından nerede konumlandırırsınız?
+Çok liberal
+
+Çok muhafazakâr
+
+Yanıtlamak istemiyorum
+
+Ülkenizdeki gelir gruplarını 1’den 10’a kadar sıraladığınızı düşünün. 1 en düşük, 10 ise en yüksek gelir grubunu temsil ediyor. Hanenizi bu ölçekte hangi gruba yerleştirirdiniz? Lütfen ücret, maaş, emekli aylığı ve diğer tüm gelir kaynaklarını dikkate alın.
+En düşük grup
+
+En yüksek grup
+
+Yanıtlamak istemiyorum
+
+İnsanlar bazen kendilerini işçi sınıfına, orta sınıfa, üst sınıfa veya alt sınıfa mensup olarak tanımlar. Siz kendinizi hangi sınıfa mensup olarak tanımlarsınız?
+
+Üst sınıf
+
+Üst orta sınıf
+
+Alt orta sınıf
+
+İşçi sınıfı
+
+Alt sınıf
+
+Yanıtlamak istemiyorum
+
+Gri çizgilerin hepsi TAMAMEN DÜZ/YATAY mı, yoksa EĞİK/ÇAPRAZ mı görünüyor?
+
+Düz / yatay
+
+Eğik / çapraz
+
+Bu ankette açık olmayan herhangi bir kısım var mıydı? Anketi geliştirmeye yönelik herhangi bir öneriniz var mı?
+
+Devam et
+
+Teşekkürler
+
+Yanıtlarınız kaydedildi
+
+Tamamla
+
+Çalışma tamamlandı
+
+Atlas Ahlaki İnançlar Çalışması’na katıldığınız için teşekkür ederiz. Yanıtlarınız, farklı kültürlerden insanların etik ikilemler hakkında nasıl akıl yürüttüğünü anlamamıza yardımcı olacak ve yapay zekânın farklı insan değerleriyle uyumlu hâle getirilmesine yönelik araştırmalara katkı sağlayacaktır.
+
+Bu çalışmayla ilgili herhangi bir sorunuz varsa lütfen araştırma ekibiyle iletişime geçin.

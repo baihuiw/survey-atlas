@@ -1,0 +1,649 @@
+Avant de commencer
+
+Laquelle est la plus longue, la ligne bleue ou la ligne rouge?
+
+Ligne bleue
+
+Ligne rouge
+
+Aucune (elles sont de la même taille)
+
+Continuer
+
+Consentement à participer à la recherche
+
+Université d’État de l’Ohio
+
+Titre de l’étude : Enquête sur les croyances morales. Numéro de protocole : STUDY20251931. Chercheur : Kurt Gray, gray.1750@osu.edu. Commanditaire : Université d’État de l’Ohio.
+
+Ceci est un formulaire de consentement pour la participation à la recherche. Il contient des informations importantes sur cette étude et sur ce à quoi vous pouvez vous attendre si vous décidez d’y participer. Votre participation est volontaire.
+
+Veuillez examiner attentivement ces informations. N’hésitez pas à poser des questions avant de décider si vous souhaitez ou non participer.
+
+Objectif de l’étude
+
+L’objectif de cette étude est d’explorer comment les individus de divers milieux culturels, politiques et moraux pensent à des questions morales complexes. En recueillant des réponses ouvertes et des jugements moraux, nous souhaitons mieux comprendre les valeurs qui façonnent la prise de décision éthique dans différentes régions. Ces données serviront à entraîner des modèles de langage de grande taille (LLM) afin de mieux refléter la diversité morale mondiale et les préférences individuelles. Cette étude contribue à la recherche scientifique sur le raisonnement moral en utilisant les données recueillies pour modéliser les processus de prise de décision morale.
+
+Procédures/tâches
+Procédures et tâches
+Dans le cadre de cette étude, vous devrez répondre à des questions à choix multiples et, éventuellement, rédiger ou enregistrer de courtes réponses sur des dilemmes moraux.
+
+Les informations que vous fournirez permettront aux chercheurs de mieux comprendre comment des personnes issues de milieux différents appréhendent les questions morales et sociales. Ces réponses peuvent également être utilisées pour former et évaluer des programmes informatiques connus sous le nom de modèles de langage de grande taille (LLM), qui sont des systèmes d’intelligence artificielle qui génèrent du texte et répondent à des questions en utilisant le langage humain. Vos données peuvent être utilisées pour aider ces modèles à mieux refléter la diversité morale mondiale et les préférences individuelles, pour tester dans quelle mesure ils comprennent les perspectives morales compte tenu de différentes informations, et pour améliorer leur exactitude et leur équité à travers les cultures. Dans vos réponses, veuillez ne pas inclure d’informations permettant de vous identifier, telles que votre nom, vos coordonnées ou des références à des personnes ou des lieux spécifiques qui pourraient révéler votre identité.
+
+Durée
+
+Votre participation à cette étude prendra environ 12 minutes. Vous pouvez quitter l’étude à tout moment. Si vous décidez de ne plus participer à l’étude, vous ne subirez aucune sanction et vous ne perdrez aucun des avantages auxquels vous avez droit par ailleurs. Votre décision n’affectera pas votre future relation avec l’Université d’État de l’Ohio.
+
+Risques et avantages
+
+Il existe un faible risque d’atteinte à la confidentialité, car votre identifiant de participant est associé à votre identité sur la plateforme Connect. Pour réduire ce risque, votre identifiant de participant sera supprimé de l’ensemble de données après la collecte initiale afin d’assurer une rémunération appropriée.
+
+Il peut exister des risques rares ou encore inconnus. Vous devriez signaler tout problème au chercheur.
+
+La recherche a pour objectif de servir la société en permettant d’acquérir de nouvelles connaissances. Votre participation à cette étude de recherche ne vous apportera aucun bénéfice personnel.
+
+Confidentialité
+
+Nous veillerons à ce que personne ne puisse consulter vos réponses en ligne sans votre autorisation. Cependant, comme nous utilisons Internet, il est possible que quelqu’un accède à vos réponses en ligne sans votre autorisation. Dans certains cas, ces informations pourraient permettre de vous identifier.
+
+Par ailleurs, il peut arriver que ces informations doivent être communiquées. Par exemple, les informations personnelles relatives à votre participation à cette étude pourraient être divulguées si la législation de l’État l’exige. Par ailleurs, vos dossiers peuvent être consultés par les groupes suivants (selon les besoins de la recherche) :
+
+Office for Human Research Protections ou autres organismes de réglementation fédéraux, étatiques ou internationaux;
+
+Le comité d’éthique de la recherche institutionnel de l’Université d’État de l’Ohio ou l’Office of Responsible Research Practices;
+
+Des membres autorisés du personnel de l’Université d’État de l’Ohio, qui ne participent pas à l’étude, peuvent avoir connaissance de votre participation et accéder à vos informations;
+
+Le commanditaire, le cas échéant, ou l’organisme soutenant l’étude, y compris la Food and Drug Administration pour la recherche réglementée par la FDA.
+
+Si vous fournissez une réponse audio ou écrite, l’enregistrement audio ou la réponse écrite pourra être transcrit ou traduit à l’aide d’outils de transcription/traduction automatisés, tels que Whisper, et/ou par des traducteurs humains ou des chercheurs. Veuillez ne pas inclure d’informations permettant de vous identifier dans vos réponses audios ou écrites. Nous pouvons partager des données anonymisées, y compris les transcriptions d’enregistrements audio, dans un entrepôt de données ouvert, mais les données rendues publiques ne comprendront ni les enregistrements audios bruts ni aucune information permettant d’identifier les personnes concernées.
+
+Recherches futures
+
+Vos données anonymisées peuvent être utilisées ou communiquées à d’autres chercheurs sans que vous ayez à donner un nouveau consentement éclairé.
+
+Incitatifs
+
+Vous recevrez 3,48 $ pour répondre à cette enquête. Les réponses soupçonnées d’être frauduleuses, par exemple celles provenant de robots ou de faux participants, ne donneront pas lieu à une rémunération immédiate et pourront nécessiter des justificatifs d’identité supplémentaires.
+
+En vertu de la loi, les paiements aux participants sont considérés comme un revenu imposable.
+
+Droits des participants
+
+Vous pouvez refuser de participer à cette étude sans encourir de sanction ni perdre les avantages auxquels vous avez droit par ailleurs. Si vous étudiez ou travaillez à l’Université d’État de l’Ohio, votre décision n’aura aucune incidence sur vos notes ou votre statut professionnel.
+
+Si vous choisissez de participer à l’étude, vous pouvez cesser de participer à tout moment, sans pénalité ni perte d’avantages. En acceptant de participer, vous ne renoncez à aucun des droits juridiques personnels que vous pourriez avoir en tant que participant à cette étude.
+
+Cette étude a été jugée exemptée de l’examen par le comité d’éthique de la recherche institutionnel.
+
+Contacts et questions
+
+Si vous avez des questions, des préoccupations ou des plaintes au sujet de l’étude, vous pouvez communiquer avec le chercheur principal, Kurt Gray, à l’adresse gray.1750@osu.edu.
+
+Si vous avez des questions concernant vos droits en tant que participant à cette étude ou si vous souhaitez discuter d’autres préoccupations ou réclamations liées à l’étude avec une personne n’appartenant pas à l’équipe de recherche, vous pouvez contacter le Bureau des pratiques de recherche responsables au 1-800-678-6251 ou à l’adresse hsconcerns@osu.edu.
+
+Donner son consentement
+
+J’ai lu cette page, ou quelqu’un me l’a lue, et je comprends qu’on me demande de participer à une étude de recherche. J’ai eu l’occasion de poser des questions et j’ai reçu des réponses satisfaisantes. J’accepte volontairement de participer à cette étude. En acceptant de participer, je ne renonce à aucun de mes droits juridiques.
+
+Pour imprimer ou enregistrer une copie de cette page, cliquez sur le bouton « Imprimer » de votre navigateur Web.
+
+Consentez-vous à participer à cette étude?
+
+Oui
+
+Non
+
+Continuer
+
+Votre expérience
+Quelques questions sur votre expérience de cette tâche
+
+Dans quelle mesure avez-vous eu l’impression de réussir à communiquer votre raisonnement moral?
+
+Pas du tout
+Légèrement
+Plutôt
+Modérément
+Assez bien
+Très bien
+Extrêmement
+
+Aucun effort du tout
+Léger effort
+Un certain effort
+Effort modéré
+Un effort assez important
+Beaucoup d’efforts
+Effort extrême
+
+Y a-t-il autre chose que vous aimeriez partager au sujet de votre expérience dans le cadre de cette tâche?
+
+Vous avez presque terminé
+Ici, nous décrivons brièvement certaines personnes. Veuillez lire chaque description et nous dire à quel point chaque personne est ou n’est pas comme vous.
+
+Pas du tout comme moi
+Pas comme moi
+Un peu comme moi
+Plutôt comme moi
+Comme moi
+Tout à fait comme moi
+
+Il est important pour eux de trouver de nouvelles idées et de faire preuve de créativité. Ils aiment faire les choses à leur manière, qui leur est propre.
+Il est important pour eux d’être riches. Ils veulent avoir beaucoup d’argent et des choses coûteuses.
+Ils pensent qu’il est important que chaque personne dans le monde soit traitée sur un pied d’égalité. Ils croient que tout le monde devrait avoir des chances égales dans la vie.
+Il est important pour eux de montrer leurs capacités. Ils veulent que les gens admirent ce qu’ils font.
+Il est important pour eux de vivre dans un environnement sûr. Ils évitent tout ce qui pourrait mettre en danger leur sécurité.
+Ils aiment les surprises et sont toujours à la recherche de nouvelles choses à faire. Ils pensent qu’il est important de faire plusieurs choses différentes dans la vie.
+Ils croient que les gens devraient faire ce qu’on leur dit. Ils pensent que les gens devraient suivre les règles en tout temps, même lorsque personne ne regarde.
+Il est important pour eux d’écouter les gens qui sont différents d’eux. Même lorsqu’ils ne sont pas d’accord avec ces personnes, ils souhaitent tout de même les comprendre.
+Il est important pour eux d’être humbles et modestes. Ils essaient de ne pas attirer l’attention sur eux-mêmes.
+Passer du bon temps est important pour eux. Ils aiment se faire plaisir.
+Il est important pour eux de prendre leurs propres décisions à propos de ce qu’ils font. Ils aiment être libres et ne pas dépendre des autres.
+Il est très important pour eux d’aider les personnes qui les entourent. Ils veulent se soucier du bien-être de ces personnes.
+Connaître beaucoup de succès est important pour eux. Ils espèrent que les gens reconnaîtront leurs réalisations.
+Il est important pour eux que le gouvernement assure leur sécurité contre toutes les menaces. Ils veulent que l’État soit fort pour défendre ses citoyens.
+Ils sont à la recherche d’aventures et aiment prendre des risques. Ils veulent avoir une vie passionnante.
+Il est important pour eux de toujours se comporter correctement. Ils veulent éviter de faire quoi que ce soit que les gens pourraient juger comme étant mal.
+Il est important pour eux d’obtenir le respect des autres. Ils veulent que les gens fassent ce qu’ils disent.
+Il est important pour eux d’être loyaux envers leurs amis. Ils veulent se consacrer à leurs proches.
+Ils sont fermement convaincus que chacun devrait prendre soin de la nature. La protection de l’environnement est importante pour eux.
+La tradition est importante pour eux. Ils s’efforcent de respecter les coutumes transmises par leur religion ou leur famille.
+Ils saisissent toutes les occasions qui se présentent pour s’amuser. Il est important pour eux de faire des choses qui leur procurent du plaisir.
+
+Continuer
+
+À propos de vous
+
+Vous avez presque terminé — nous avons simplement besoin de quelques renseignements à votre sujet.
+
+Étape finale
+
+Quel est votre genre?
+
+Homme
+
+Femme
+
+Non binaire
+
+Autre genre non précisé ici (veuillez préciser)
+
+Préfère ne pas répondre
+
+Quel âge avez-vous?
+
+Laquelle de ces propositions décrit le mieux votre origine raciale ou ethnique? Sélectionnez toutes les réponses qui s’appliquent.
+
+Autochtone d’Amérique ou natif de l’Alaska
+
+Asiatique
+
+Noir ou afro-descendant
+
+Latino
+
+Originaire du Moyen-Orient ou d’Afrique du Nord
+
+Autochtone d’Hawaï ou originaire d’une autre île du Pacifique
+
+Blanc
+
+Autre origine raciale ou ethnique (veuillez préciser)
+
+Préfère ne pas répondre
+
+Comment décririez-vous votre origine ethnique ou culturelle?
+
+Dans quel pays vivez-vous?
+Sélectionner...
+
+Afghanistan
+
+Albanie
+
+Algérie
+
+Andorre
+
+Angola
+
+Argentine
+
+Arménie
+
+Australie
+
+Autriche
+
+Azerbaïdjan
+
+Bahamas
+
+Bahreïn
+
+Bangladesh
+
+Barbade
+
+Bélarus
+
+Belgique
+
+Belize
+
+Bénin
+
+Bhoutan
+
+Bolivie
+
+Bosnie-Herzégovine
+
+Botswana
+
+Brésil
+
+Brunei
+
+Bulgarie
+
+Burkina Faso
+
+Burundi
+
+Cambodge
+
+Cameroun
+
+Canada
+
+République centrafricaine
+
+Tchad
+
+Chili
+
+Chine
+
+Colombie
+
+Congo
+
+Costa Rica
+
+Croatie
+
+Cuba
+
+Chypre
+
+République tchèque
+
+Danemark
+
+République dominicaine
+
+Équateur
+
+Égypte
+
+El Salvador
+
+Estonie
+
+Éthiopie
+
+Fidji
+
+Finlande
+
+France
+
+Gabon
+
+Gambie
+
+Géorgie
+
+Allemagne
+
+Ghana
+
+Grèce
+
+Guatemala
+
+Guinée
+
+Haïti
+
+Honduras
+
+Hongrie
+
+Islande
+
+Inde
+
+Indonésie
+
+Iran
+
+Iraq
+
+Irlande
+
+Israël
+
+Italie
+
+Jamaïque
+
+Japon
+
+Jordanie
+
+Kazakhstan
+
+Kenya
+
+Koweït
+
+Kirghizistan
+
+Laos
+
+Lettonie
+
+Liban
+
+Libye
+
+Lituanie
+
+Luxembourg
+
+Madagascar
+
+Malawi
+
+Malaisie
+
+Mali
+
+Malte
+
+Mexique
+
+Moldavie
+
+Mongolie
+
+Monténégro
+
+Maroc
+
+Mozambique
+
+Myanmar
+
+Népal
+
+Pays-Bas
+
+Nouvelle-Zélande
+
+Nicaragua
+
+Niger
+
+Nigeria
+
+Corée du Nord
+
+Macédoine du Nord
+
+Norvège
+
+Oman
+
+Pakistan
+
+Panama
+
+Paraguay
+
+Pérou
+
+Philippines
+
+Pologne
+
+Portugal
+
+Qatar
+
+Roumanie
+
+Russie
+
+Rwanda
+
+Arabie saoudite
+
+Sénégal
+
+Serbie
+
+Singapour
+
+Slovaquie
+
+Slovénie
+
+Somalie
+
+Afrique du Sud
+
+Corée du Sud
+
+Espagne
+
+Sri Lanka
+
+Soudan
+
+Suède
+
+Suisse
+
+Syrie
+
+Taiwan
+
+Tadjikistan
+
+Tanzanie
+
+Thaïlande
+
+Togo
+
+Trinité-et-Tobago
+
+Tunisie
+
+Turquie
+
+Turkménistan
+
+Ouganda
+
+Ukraine
+
+Émirats arabes unis
+
+Royaume-Uni
+
+États-Unis
+
+Uruguay
+
+Ouzbékistan
+
+Venezuela
+
+Vietnam
+
+Yémen
+
+Zambie
+
+Zimbabwe
+
+Autre
+
+Quelle est la taille de la population de votre ville actuelle?
+
+Moins de 1 000
+
+1 000 à 9 999
+
+10 000 à 49 999
+
+50 000 à 99 999
+
+100 000 à 249 999
+
+250 000 à 499 999
+
+500 000 à 999 999
+
+1 million à 4 999 999
+
+5 millions ou plus
+
+Préfère ne pas répondre
+
+Quelle est votre orientation religieuse?
+
+Agnostique
+
+Athée
+
+Bahaïsme
+
+Bouddhiste
+
+Catholique
+
+Chrétien (non confessionnel)
+
+Orthodoxe d’Orient
+
+Hindou
+
+Juif
+
+Musulman
+
+Protestant
+
+Sikh
+
+Religion spirituelle ou populaire
+
+Autre religion (veuillez préciser)
+
+Préfère ne pas répondre
+
+Quelle est l’importance de la religion dans votre vie?
+Pas du tout importante
+
+Très importante
+
+Préfère ne pas répondre
+
+Dans quelle mesure vos convictions religieuses jouent-elles un rôle important dans votre identité?
+Pas du tout importantes
+
+Très importantes
+
+Préfère ne pas répondre
+
+Quel est le plus haut niveau d’études que vous avez atteint?
+
+Moins que l’école primaire
+
+École primaire
+
+Un peu d’école secondaire
+
+Diplôme d’études secondaires ou équivalence (formation générale)
+
+Grade d’associé (collège préuniversitaire)
+
+Baccalauréat
+
+Maîtrise
+
+Doctorat
+
+Diplôme professionnel (MD, JD, DDS, etc.)
+
+Autre (préciser)
+
+Aucune des réponses ci-dessus
+
+Préfère ne pas répondre
+
+Où vous situeriez-vous sur le spectre politique?
+Très progressiste
+
+Très conservateur
+
+Préfère ne pas répondre
+
+Sur une échelle de 1 à 10, où 1 correspond au groupe de revenu le plus faible et 10 au groupe de revenu le plus élevé dans votre pays, dans quel groupe placeriez-vous votre ménage? Veuillez tenir compte de toutes les sources de revenus, y compris les salaires, les pensions et les autres revenus.
+Groupe le plus faible
+
+Groupe le plus élevé
+
+Préfère ne pas répondre
+
+Les personnes se décrivent parfois comme appartenant à la classe ouvrière, à la classe moyenne, à la classe supérieure ou à la classe inférieure. À quelle classe considérez-vous appartenir?
+
+Classe supérieure
+
+Classe moyenne supérieure
+
+Classe moyenne inférieure
+
+Classe ouvrière
+
+Classe inférieure
+
+Préfère ne pas répondre
+
+Toutes les lignes grises sont-elles PARFAITEMENT DROITES/HORIZONTALES ou INCLINÉES/DIAGONALES?
+
+Droites/horizontales
+
+Inclinées/diagonales
+
+Certains éléments de cette enquête vous ont-ils semblé peu clairs? Avez-vous des recommandations pour l’améliorer?
+
+Continuer
+
+Merci
+
+Vos réponses ont été enregistrées
+
+Terminé
+
+Étude terminée
+
+Merci de votre participation à l’étude Atlas des croyances morales (Atlas Moral Beliefs Study). Vos réponses nous aideront à comprendre comment les personnes issues de différentes cultures abordent les dilemmes éthiques, et contribueront à la recherche visant à aligner l’IA sur la diversité des valeurs humaines.
+
+Si vous avez des questions au sujet de cette étude, veuillez contacter l’équipe de recherche.

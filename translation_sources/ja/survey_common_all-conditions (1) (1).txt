@@ -1,0 +1,1049 @@
+Before we begin
+まずは始める前に
+
+Which is longer, the blue line or the red line?
+青い線と赤い線、どちらの方が長く見えますか？
+
+Blue line
+青い線
+
+Red line
+赤い線
+
+None (they are the same size)
+どちらでもない（同じ長さ）
+
+Continue
+次へ進む
+
+Consent to Participate in Research
+研究参加への同意書
+
+The Ohio State University
+オハイオ州立大学
+
+Study Title: Survey on Moral Beliefs Protocol Number: STUDY20251931 Researcher: Kurt Gray, gray.1750@osu.edu Sponsor: The Ohio State University
+研究課題名：道徳的価値観に関する調査（プロトコル番号：STUDY20251931）／研究責任者：Kurt Gray (gray.1750@osu.edu)／研究協賛：オハイオ州立大学
+
+
+This is a consent form for research participation. It contains important information about this study and what to expect if you decide to participate. Your participation is voluntary.
+本状は、研究参加に関する同意書です。この調査の目的や、参加された際の内容について大切な説明が記載されています。なお、研究へご参加はご自身の自由意志によるものです。
+
+
+
+Please consider the information carefully. Feel free to ask questions before making your decision whether or not to participate.
+以下の説明をよくお読みいただいた上で、参加するかどうかをご検討ください。参加にあたってご不明な点や質問がございましたら、いつでもお気軽にお問い合わせください。
+
+Purpose
+研究の目的
+
+The purpose of this study is to explore how individuals from diverse cultural, political, and moral backgrounds think about complex moral issues. By collecting open-ended responses and moral judgments, we aim to better understand the values that shape ethical decision-making across different regions. The data will be used to train large language models (LLMs) to better reflect global moral diversity and individual preferences. This study supports scientific research on moral reasoning by using the collected data to model moral decision-making processes.
+本研究の目的は、さまざまな文化的・政治的・道徳的背景を持つ人々が、複雑な倫理的課題に対してどのように考えているかを探ることです。記述式の回答や道徳的な判断データを集めることで、地域ごとに異なる倫理的判断の価値観をより深く理解することを目的としています。また、得られたデータは、世界中の多様な道徳観や個人の感覚をより正しく反映できるよう、大規模言語モデル（LLM）のAI学習にも活用されます。本研究は人間の道徳的な思考プロセスをモデル化する科学的研究に貢献するものです。
+
+
+Procedures/Tasks
+回答手順・作業内容
+
+This study will require answering multiple-choice questions and potentially writing or recording short responses about moral dilemmas.
+本調査では、選択式アンケートへの回答のほか、道徳的な迷い（ジレンマ）に関する短い文章の記述、また音声での録音をお願いする場合があります。
+
+
+The information you provide will be used to help researchers better understand how people from different backgrounds think about moral and social issues. These responses may also be used to train and evaluate computer programs known as large language models (LLMs), which are artificial intelligence systems that generate text and respond to questions using human language. Your data may be used to help these models better reflect global moral diversity and individual preferences, to test how well they understand moral perspectives given different information, and to improve their accuracy and fairness across cultures. In your responses, please do not include any identifying information such as your name, contact details, or references to specific individuals or places that could reveal your identity.
+ご回答いただいた情報は、多様な背景を持つ人々が道徳的・社会的問題をどう捉えているかを研究者が理解するために役立てられます。また、これらの回答は「大規模言語モデル（LLM）」と呼ばれる、人間の言葉を理解して文章を生成するAIシステムの学習および評価に使われることがあります。これにより、AIが世界中の多様な道徳観を正しく反映し、文化を超えて正確かつ公平に動作するよう改善を図ります。なお、回答内には氏名や連絡先、特定の人物や場所など、個人が特定できる情報は一切含めないようお願いいたします。
+
+
+Duration
+所要時間
+
+Your part in this study will take approximately 12 minutes. You may leave the study at any time. If you decide to stop participating in the study, there will be no penalty to you, and you will not lose any benefits to which you are otherwise entitled. Your decision will not affect your future relationship with The Ohio State University.
+本調査の所用時間は約12分です。回答は途中でいつでも中断することができます。途中でやめた場合でも、不利益を被ったり権利を失ったりすることは一切ありません。また、オハイオ州立大学との今後の関係に影響することもありません。
+
+
+Risks and Benefits
+リスクと参加によるメリット
+
+There is a small risk of a breach of confidentiality as your worker ID is tied to your identity through the Connect Platform. To minimize this risk, your worker ID will be deleted from the dataset after it is initially collected to ensure appropriate compensation.
+Connectプラットフォームを通じてワーカーIDがアカウント情報と紐づいているため、極めてわずかですが情報漏洩のリスクが存在します。このリスクを抑えるため、報酬の支払いが完了した段階で、データからワーカーIDは削除されます。
+
+
+There may be uncommon or previously unknown risks. You should report any problems to the researcher.
+その他、予期せぬリスクが生じる可能性も完全には否定できません。何か問題が発生した場合は、速やかに研究者までご連絡ください。
+
+Research is designed to benefit society by gaining new knowledge. You will not benefit personally from being in this research study.
+本研究は新たな知見を得ることで広く社会に貢献することを目的としており、参加者個人に直接的なメリットが生じるものではありません。
+
+Confidentiality
+個人情報の保護について
+
+We will work to make sure that no one sees your online responses without approval. But, because we are using the Internet, there is a chance that someone could access your online responses without permission. In some cases, this information could be used to identify you.
+お答えいただいたデータは、許可された関係者以外が閲覧できないよう厳重に管理いたします。ただし、インターネットを利用する性質上、第三者による不正アクセスの可能性を完全にゼロにすることはできません。万が一の場合、個人が特定される可能性も否定できません。
+
+Also, there may be circumstances where this information must be released. For example, personal information regarding your participation in this study may be disclosed if required by state law. Also, your records may be reviewed by the following groups (as applicable to the research):
+また、法律に基づき開示が義務付けられた場合など、必要な範囲で情報が開示されることがあります。本研究の適正さを確認するため、以下の機関が調査記録を確認する場合があります：
+
+Office for Human Research Protections or other federal, state, or international regulatory agencies;
+米国被験者保護局、およびその他の連邦・州・国際的な規制機関
+
+The Ohio State University Institutional Review Board or Office of Responsible Research Practices;
+オハイオ州立大学の研究倫理審査委員会（IRB）または研究公正局
+
+Authorized Ohio State University staff not involved in the study may be aware that you are participating in a research study and have access to your information; and
+本研究に直接関与していないオハイオ州立大学の権限ある職員
+
+The sponsor, if any, or agency (including the Food and Drug Administration for FDA-regulated research) supporting the study.
+本研究を支援・協賛する行政機関や団体（FDAなど）
+
+If you provide an audio or written response, the audio recording or written response may be transcribed or translated using automated transcription/translation tools, such as Whisper, and/or by human translators or research staff. Please do not include identifying information in audio or written responses. We may share de-identified data, including transcripts of audio recordings, in an open data repository, but any data made publicly available will not include raw audio recordings or identifying information.
+音声または記述でご回答いただいた内容（文字起こしや翻訳）は、Whisper等の自動ツール、または人間の翻訳者・研究スタッフによって処理される場合があります。回答内に個人が特定できる情報を含めないようご注意ください。なお、個人を特定できないよう匿名化されたデータ（音声の文字起こしデータを含む）は、オープンデータリポジトリで一般公開される場合がありますが、公開されるデータに生の音声データや個人特定情報が含まれることはありません。
+
+Future Research
+今後の研究での活用
+
+Your de-identified information may be used or shared with other researchers without your additional informed consent.
+匿名化された回答データは、改めて個別の同意を得ることなく、今後の研究や他の研究者との共有に活用される場合があります。
+
+Incentives
+謝礼（報酬）について
+
+You will receive $3.48 for completing this survey. Survey responses suspected of being fraudulent (e.g., bots, counterfeit participants) will not receive immediate financial incentives and may need additional proof of identity.
+本調査を最後まで完了された方には、謝礼として3.48ドルが支払われます。なお、不正な回答（ボットの使用やなりすましなど）の疑いがある場合、即時の謝礼支払いはおこなわれず、追加の本人確認が求められることがあります。
+
+By law, payments to participants are considered taxable income.
+法令に基づき、本研究で受け取られる謝礼は課税対象の収入として扱われます。
+
+Participant Rights
+参加者の権利
+
+You may refuse to participate in this study without penalty or loss of benefits to which you are otherwise entitled. If you are a student or employee at Ohio State, your decision will not affect your grades or employment status.
+本研究への参加はいつでも拒否することができます。拒否したことによって不利益を被ったり、本来受け取れるはずの権利や特典を失ったりすることはありません。また、あなたがオハイオ州立大学の学生または教職員である場合、参加の有無が成績や雇用状態に影響を与えることは一切ありません。
+
+If you choose to participate in the study, you may discontinue participation at any time without penalty or loss of benefits. By agreeing to participate, you do not give up any personal legal rights you may have as a participant in this study.
+研究への参加に同意した場合であっても、いつでも好きな時に参加を取りやめることができます。その際もペナルティや不利益は生じません。また、参加に同意したことで、被験者として保持している法的権利が損なわれることはありません。
+
+This study has been determined Exempt from IRB review.
+なお、本研究は研究倫理審査委員会（IRB）の審査免除対象として承認されています。
+
+Contacts and Questions
+問い合わせ・連絡先
+
+For questions, concerns, or complaints about the study you may contact the Principal Investigator, Kurt Gray, at gray.1750@osu.edu.
+本研究に関するご質問、ご懸念、苦情等がある場合は、研究責任者の Kurt Gray（gray.1750@osu.edu）までご連絡ください。
+
+For questions about your rights as a participant in this study or to discuss other study-related concerns or complaints with someone who is not part of the research team, you may contact the Office of Responsible Research Practices at 1-800-678-6251 or hsconcerns@osu.edu.
+参加者としての権利に関するご質問や、研究チーム以外の第三者窓口へご相談・苦情を希望される場合は、研究公正局（電話：1-800-678-6251 / メール：hsconcerns@osu.edu）までお問い合わせいただけます。
+
+Providing consent
+参加への同意確認
+
+I have read (or someone has read to me) this page and I am aware that I am being asked to participate in a research study. I have had the opportunity to ask questions and have had them answered to my satisfaction. I voluntarily agree to participate in this study. I am not giving up any legal rights by agreeing to participate.
+私は本説明書の内容を読み（または読み聞かせを受け）、本研究への参加を求められていることを十分に理解しました。また、質問をする機会が与えられ、その回答に納得しています。私は自身の自由意思に基づいて本研究に参加することに同意します。なお、この同意によって自身の法的権利を放棄するものではないことを理解しています。
+
+To print or save a copy of this page, select the print button on your web browser.
+このページを印刷または保存する場合は、お使いのウェブブラウザの印刷機能をご利用ください。
+
+Do you consent to participate in this study?
+本研究への参加に同意しますか？
+
+Yes
+はい
+
+No
+いいえ
+
+Continue
+次へ進む
+
+Your experience
+今回のタスク（回答）について
+
+A few questions about how you found this task
+本タスクの取り組みやすさについて、いくつかお尋ねします。
+
+How much did you feel you were able to convey your moral reasoning?
+ご自身の「道徳的な考えや理由」をどの程度表現できたと感じますか？
+
+Not at all
+全く表現できなかった
+
+Slightly
+わずかに表現できた
+
+Somewhat
+ある程度表現できた
+
+Moderately
+それなりに表現できた
+
+Quite a bit
+しっかり表現できた
+
+Very much
+十分に表現できた
+
+Extremely
+完璧に表現できた
+
+No effort at all
+全く努力（集中）が必要なかった
+
+Slight effort
+わずかに集中した
+
+Some effort
+ある程度集中した
+
+Moderate effort
+それなりに集中した
+
+Quite a bit of effort
+かなり集中して取り組んだ
+
+A lot of effort
+非常に集中して取り組んだ
+
+Extreme effort
+持てる力を最大限尽くして取り組んだ
+
+Is there anything else you'd like to share about your experience with the task?
+今回のタスクを通して、何か気づいたことや感想があればご自由にお書きください。
+
+Almost done
+もう少しで完了です
+
+Here we briefly describe some people. Please read each description and tell us how much each person is or is not like you.
+以下にさまざまな人物像についての短い説明があります。それぞれの説明を読み、その人物がご自身にどの程度当てはまるかをお答えください。
+
+Not like me at all
+全く自分には当てはまらない
+
+Not like me
+あまり自分には当てはまらない
+
+A little like me
+少しだけ自分に当てはまる
+
+Somewhat like me
+ある程度自分に当てはまる
+
+Like me
+自分に当てはまる
+
+Very much like me
+非常に極めて自分に当てはまる
+
+
+Thinking up new ideas and being creative is important to them. They like to do things in their own original way.
+新しいアイデアを思いついたり、創造的（クリエイティブ）でいることを大切にしています。自分ならではのオリジナルのやり方で物事を行うのが好きです。
+
+It is important to them to be rich. They want to have a lot of money and expensive things.
+裕福でいることを大切にしています。たくさんのお金や高価なものを手に入れたいと思っています。
+
+They think it is important that every person in the world should be treated equally. They believe everyone should have equal opportunities in life.
+世界中のすべての人が平等に扱われるべきだと考えています。誰もが人生において等しく機会を与えられるべきだと信じています。
+
+It's important to them to show their abilities. They want people to admire what they do.
+自分の能力を示すことを大切にしています。自分がしたことに対して、人々から感心されたり認められたりしたいと思っています。
+
+It is important to them to live in secure surroundings. They avoid anything that might endanger their safety.
+安全な環境で暮らすことを大切にしています。自分の身の安全を脅かすような危険なものは避けるようにしています。
+
+They like surprises and are always looking for new things to do. They think it is important to do lots of different things in life.
+思いがけないサプライズが好きで、常に新しい刺激や体験を探しています。人生において、さまざまな経験を重ねることを大切に考えています。
+
+
+They believe that people should do what they're told. They think people should follow rules at all times, even when no one is watching.
+人は言われた通りに行動すべきだと信じています。誰も見ていない場所であっても、常にルールを守るべきだと考えています。
+
+It is important to them to listen to people who are different from them. Even when they disagree with such people, they still want to understand them.
+自分とは異なる考えや立場を持つ人の話にも耳を傾けることを大切にしています。たとえ意見が合わない相手であっても、その人たちの言い分や気持ちを理解したいと思っています。
+
+It is important to them to be humble and modest. They try not to draw attention to themselves.
+Having a good time is important to them. They like to “spoil” themselves.
+腰を低く、控えめでいることを大切にしています。人前で目立ったり、自分を誇示したりしないよう心がけています。
+
+It is important to them to make their own decisions about what they do. They like to be free and not depend on others.
+自分のやるべきことは自分で決めることを大切にしています。誰かに依存せず、自由でいることを好みます。
+
+It's very important to them to help the people around them. They want to care for those people's well-being.
+身近な人たちを助けることをとても大切にしています。周囲の人々の幸せや健やかな暮らしを気遣いたいと思っています。
+
+Being very successful is important to them. They hope people will recognize their achievements.
+社会的に大きな成功を収めることを大切にしています。自分の成し遂げた功績を、人々に認めてほしいと願っています。
+
+It is important to them that the government ensures their safety against all threats. They want the state to be strong so it can defend its citizens.
+政府があらゆる脅威から身の安全を守ってくれることを重視しています。市民を守れる強い国家であってほしいと考えています。
+
+They look for adventures and like to take risks. They want to have an exciting life.
+スリルや冒険を求め、リスクを取ることを好みます。刺激的でワクワクする人生を送りたいと思っています。
+
+It is important to them always to behave properly. They want to avoid doing anything people would say is wrong.
+常に礼儀正しく、適切に行動することを大切にしています。人から「間違っている」「不謹慎だ」と言われるような行動は避けたいと考えています。
+
+It is important to them to get respect from others. They want people to do what they say.
+周囲から敬意を持たれることを大切にしています。自分の指示や言葉に人々が従ってほしいと思っています。
+
+It is important to them to be loyal to their friends. They want to devote themselves to people close to them.
+友人に対して誠実（ロイヤル）でいることを大切にしています。自分にとって大切な親しい人たちのために尽くしたいと思っています。
+
+They strongly believe that people should care for nature. Looking after the environment is important to them.
+人は自然を大切にすべきだと強く信じています。地球環境を保護し、守っていくことを重視しています。
+
+Tradition is important to them. They try to follow the customs handed down by their religion or their family.
+伝統を重んじています。自身の宗教や家庭に受け継がれてきたしきたりや慣習を守ろうと努めています。
+
+They seek every chance they can to have fun. It is important to them to do things that give them pleasure.
+楽しむチャンスがあれば見逃さず掴もうとします。自分にとって喜びや快楽をもたらす活動をすることを大切にしています。
+
+
+Continue
+次へ進む
+
+About you
+あなた自身について
+
+Almost done — just a few details about yourself
+もうすぐ終了です。最後に、あなたご自身についていくつかお尋ねします。
+
+Final step
+最後のステップ
+
+What is your gender?
+あなたの性別を教えてください。
+
+Man
+男性
+
+Woman
+女性
+
+Non-binary
+ノンバイナリー（男女の枠組みに当てはまらない）
+
+Other gender not specified here (please specify)
+その他（具体的にご記入ください）
+
+Prefer not to answer
+回答しない
+
+What is your age?
+ご年齢をお答えください。
+
+Which of these best describes your race or ethnicity? Select all that apply.
+あなたの種族・民族的ルーツとして該当するものをすべてお選びください。（複数選択可）
+
+American Indian or Alaska Native
+アメリカ先住民またはアラスカ先住民
+
+Asian
+アジア系
+
+Black or African American
+黒人またはアフリカ系アメリカ人
+
+Latino/a/x
+ラティーノ / ラティーナ / ラティネックス（中南米系）
+
+Middle Eastern or North African
+中東または北アフリカ系
+
+Native Hawaiian or Other Pacific Islander
+ハワイ先住民またはその他の太平洋諸島系
+
+White
+白人
+
+Another race or ethnicity (please specify)
+その他の種族・民族（具体的にご記入ください）
+
+Prefer not to answer
+回答しない
+
+How would you describe your ethnic or cultural background?
+あなたの民族的・文化的背景について、具体的にお聞かせください。
+
+What country do you live in?
+現在、どちらの国にお住まいですか？
+
+Select...
+選択してください...
+
+Afghanistan
+アフガニスタン
+
+Albania
+アルバニア
+
+Algeria
+アルジェリア
+
+Andorra
+アンドラ
+
+Angola
+アンゴラ
+
+Argentina
+アルゼンチン
+
+Armenia
+アルメニア
+
+Australia
+オーストラリア
+
+Austria
+オーストリア
+
+Azerbaijan
+アゼルバイジャン
+
+Bahamas
+バハマ
+
+Bahrain
+バーレーン
+
+Bangladesh
+バングラデシュ
+
+Barbados
+バルバドス
+
+Belarus
+ベラルーシ
+
+Belgium
+ベルギー
+
+Belize
+ベリーズ
+
+Benin
+ベナン
+
+Bhutan
+ブータン
+
+Bolivia
+ボリビア
+
+Bosnia and Herzegovina
+ボスニア・ヘルツェゴビナ
+
+Botswana
+ボツワナ
+
+Brazil
+ブラジル
+
+Brunei
+ブルネイ
+
+Bulgaria
+ブルガリア
+
+Burkina Faso
+ブルキナファソ
+
+Burundi
+ブルンジ
+
+Cambodia
+カンボジア
+
+Cameroon
+カメルーン
+
+Canada
+カナダ
+
+Central African Republic
+中央アフリカ共和国
+
+Chad
+チャド
+
+Chile
+チリ
+
+China
+中国
+
+Colombia
+コロンビア
+
+Congo
+コンゴ共和国
+
+Costa Rica
+コスタリカ
+
+Croatia
+クロアチア
+
+Cuba
+キューバ
+
+Cyprus
+キプロス
+
+Czech Republic
+チェコ
+
+Denmark
+デンマーク
+
+Dominican Republic
+ドミニカ共和国
+
+Ecuador
+エクアドル
+
+Egypt
+エジプト
+
+El Salvador
+エルサルバドル
+
+Estonia
+エストニア
+
+Ethiopia
+エチオピア
+
+Fiji
+フィジー
+
+Finland
+フィンランド
+
+France
+フランス
+
+Gabon
+ガボン
+
+Gambia
+ガンビア
+
+Georgia
+ジョージア
+
+Germany
+ドイツ
+
+Ghana
+ガーナ
+
+Greece
+ギリシャ
+
+Guatemala
+グアテマラ
+
+Guinea
+ギニア
+
+Haiti
+ハイチ
+
+Honduras
+ホンジュラス
+
+Hungary
+ハンガリー
+
+Iceland
+アイスランド
+
+India
+インド
+
+Indonesia
+インドネシア
+
+Iran
+イラン
+
+Iraq
+イラク
+
+Ireland
+アイルランド
+
+Israel
+イスラエル
+
+Italy
+イタリア
+
+Jamaica
+ジャマイカ
+
+Japan
+日本
+
+Jordan
+ヨルダン
+
+Kazakhstan
+カザフスタン
+
+Kenya
+ケニア
+
+Kuwait
+クウェート
+
+Kyrgyzstan
+キルギス
+
+Laos
+ラオス
+
+Latvia
+ラトビア
+
+Lebanon
+レバノン
+
+Libya
+リビア
+
+Lithuania
+リトアニア
+
+Luxembourg
+ルクセンブルク
+
+Madagascar
+マダガスカル
+
+Malawi
+マラウイ
+
+Malaysia
+マレーシア
+
+Mali
+マリ
+
+Malta
+マルタ
+
+Mexico
+メキシコ
+
+Moldova
+モルドバ
+
+Mongolia
+モンゴル
+
+Montenegro
+モンテネグロ
+
+Morocco
+モロッコ
+
+Mozambique
+モザンビーク
+
+Myanmar
+ミャンマー
+
+Nepal
+ネパール
+
+Netherlands
+オランダ
+
+New Zealand
+ニュージーランド
+
+Nicaragua
+ニカラグア
+
+Niger
+ニジェール
+
+Nigeria
+ナイジェリア
+
+North Korea
+北朝鮮
+
+North Macedonia
+北マケドニア
+
+Norway
+ノルウェー
+
+Oman
+オマーン
+
+Pakistan
+パキスタン
+
+Panama
+パナマ
+
+Paraguay
+パラグアイ
+
+Peru
+ペルー
+
+Philippines
+フィリピン
+
+Poland
+ポーランド
+
+Portugal
+ポルトガル
+
+Qatar
+カタール
+
+Romania
+ルーマニア
+
+Russia
+ロシア
+
+Rwanda
+ルワンダ
+
+Saudi Arabia
+サウジアラビア
+
+Senegal
+セネガル
+
+Serbia
+セルビア
+
+Singapore
+シンガポール
+
+Slovakia
+スロバキア
+
+Slovenia
+スロベニア
+
+Somalia
+ソマリア
+
+South Africa
+南アフリカ
+
+South Korea
+韓国
+
+Spain
+スペイン
+
+Sri Lanka
+スリランカ
+
+Sudan
+スーダン
+
+Sweden
+スウェーデン
+
+Switzerland
+スイス
+
+Syria
+シリア
+
+Taiwan
+台湾
+
+Tajikistan
+タジキスタン
+
+Tanzania
+タンザニア
+
+Thailand
+タイ
+
+Togo
+トーゴ
+
+Trinidad and Tobago
+トリニダード・トバゴ
+
+Tunisia
+チュニジア
+
+Turkey
+トルコ
+
+Turkmenistan
+トルクメニスタン
+
+Uganda
+ウガンダ
+
+Ukraine
+ウクライナ
+
+United Arab Emirates
+アラブ首長国連邦
+
+United Kingdom
+イギリス
+
+United States
+アメリカ合衆国
+
+Uruguay
+ウルグアイ
+
+Uzbekistan
+ウズベキスタン
+
+Venezuela
+ベネズエラ
+
+Vietnam
+ベトナム
+
+Yemen
+イエメン
+
+Zambia
+ザンビア
+
+Zimbabwe
+ジンバブエ
+
+Other
+その他
+
+What is the population size of your current town, or city?
+現在お住まいの市町村（または地域）の人口はどれくらいですか？
+
+Under 1,000
+1,000人未満
+
+1,000 to 9,999
+1,000人 〜 9,999人
+
+10,000 to 49,999
+10,000人 〜 49,999人
+
+50,000 to 99,999
+50,000人 〜 99,999人
+
+100,000 to 249,999
+100,000人 〜 249,999人
+
+250,000 to 499,999
+250,000人 〜 499,999人
+
+500,000 to 999,999
+500,000人 〜 999,999人
+
+1 million to 4,999,999
+100万人 〜 499万人
+
+5 million or more
+500万人以上
+
+Prefer not to answer
+回答しない
+
+What is your religious orientation?
+あなたの宗教（または信仰している立場）について教えてください。
+
+Agnostic
+不可知論（神の存在は分からない・判断しない）
+
+Atheist
+無神論（神の存在を信じない）
+
+Baha'i
+バハイ教
+
+Buddhist
+仏教
+
+Catholic
+カトリック
+
+Christian (non-denominational)
+キリスト教（教派に属さない）
+
+Eastern Orthodox
+正教会（東方正教会）
+
+Hindu
+ヒンドゥー教
+
+Jewish
+ユダヤ教
+
+Muslim
+イスラム教
+
+Protestant
+プロテスタント
+
+Sikh
+シク教
+
+Spiritual or folk religion
+スピリチュアル・民間信仰
+
+Other religion (please specify)
+その他の宗教（具体的にご記入ください）
+
+Prefer not to answer
+回答しない
+
+How important is religion in your life?
+あなたの人生において、宗教はどの程度重要ですか？
+
+Not at all important
+全く重要ではない
+
+Very important
+非常に重要である
+
+Prefer not to say
+回答しない
+
+How important are religious beliefs to your identity?
+あなたのアイデンティティ（自分らしさ・人となり）において、宗教的信念はどの程度重要ですか？
+
+Not at all important
+全く重要ではない
+
+Very important
+非常に重要である
+
+Prefer not to answer
+回答しない
+
+What is the highest level of education you have completed?
+最終学歴をお選びください。
+
+Less than primary school
+小学校中退・未修了
+
+Primary school
+小学校卒業
+
+Some high school
+高校中退
+
+High school diploma or equivalency (GED)
+高校卒業（または高卒認定・同等資格）
+
+Associate degree (junior college)
+短期大学・高等専門学校（高専）卒業
+
+Bachelor's degree
+大学卒業（学士）
+
+Master's degree
+大学院修士課程修了（修士）
+
+Doctorate
+大学院博士課程修了（博士）
+
+Professional (MD, JD, DDS, etc.)
+専門職学位（医師・弁護士・歯科医師など）
+
+Other (specify)
+その他（具体的にご記入ください）
+
+None of the above
+上記のいずれにも該当しない
+
+Prefer not to answer
+回答しない
+
+Where would you classify yourself on the political spectrum?
+ご自身の政治的な立場はどこに当てはまりますか？
+
+Very Liberal
+非常に革新派（リベラル）
+
+Very Conservative
+非常に保守派（コンサバティブ）
+
+Prefer not to answer
+回答しない
+
+On a scale from 1 to 10, where 1 indicates the lowest income group and 10 the highest income group in your country, in which group would you place your household? Please consider all sources of income, including wages, salaries, pensions, and other income.
+日本（お住まいの国）の世帯所得を10段階に分けた場合、ご自身の世帯はどこに該当すると思いますか？（1を国内で最も低い所得層、10を最も高い所得層とします）。給与、賞与、年金、その他の収入など、すべての収入源を含めてお考えください。
+
+Lowest group
+最も低い所得層 (1)
+
+Highest group
+最も高い所得層 (10)
+
+Prefer not to answer
+回答しない
+
+People sometimes describe themselves as belonging to the working class, the middle class, or the upper or lower class. Which would you describe yourself as belonging to?
+ご自身の属する社会階層について、一般的に以下の中でどれに当てはまると思いますか？
+
+Upper class
+富裕層（上流階層）
+
+Upper middle class
+中流の上
+
+Lower middle class
+中流の下
+
+Working class
+労働者階層
+
+Lower class
+低所得層（下流階層）
+
+Prefer not to answer
+回答しない
+
+Are all the gray lines PERFECTLY STRAIGHT/HORIZONTAL or SLANTED/DIAGONAL?
+灰色の線はすべて「完全にまっすぐな水平線」に見えますか？それとも「斜めに傾いた斜線」に見えますか？
+
+Straight / horizontal
+まっすぐ / 水平
+
+Slanted / diagonal
+斜め / 傾いている
+
+Was anything unclear about this survey? Do you have any recommendations to improve it?
+今回のアンケートで分かりにくかった点や、改善のためのご意見・ご提案があればご自由にご記入ください。
+
+Continue
+次へ進む
+
+Thank you
+ご協力ありがとうございました
+
+Your responses have been recorded
+回答が記録されました
+
+Complete
+完了
+
+Study complete
+調査が完了しました
+
+Thank you for participating in the Atlas Moral Beliefs Study. Your responses will help us understand how people across different cultures reason about ethical dilemmas, and contribute to research on aligning AI with diverse human values.
+「Atlas Moral Beliefs Study（道徳的価値観に関するグローバル調査）」にご参加いただき、誠にありがとうございました。皆様からいただいたご回答は、多様な文化における道徳的判断の仕組みを理解するとともに、人間の多様な価値観に調和したAI（人工知能）の開発・研究に役立てられます。
+
+If you have any questions about this study, please contact the research team.
+本研究に関してご質問やご不明な点がございましたら、研究チームまでお問い合わせください。

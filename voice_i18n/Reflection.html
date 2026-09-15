@@ -45,7 +45,7 @@
   const submit = document.getElementById('btn-submit');
 
   function update() {
-    const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    const words = atlasWordCount(textarea.value);
     counter.textContent = atlasText('ui_word_counter', {count: words, maximum: MAX_WORDS});
     if (words === 0) {
       status.textContent = '';

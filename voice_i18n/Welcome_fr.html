@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e8;color:#1c2a3a;font-family:Arial,Tahoma,sans-serif;line-height:1.6}main{max-width:640px;margin:10vh auto;padding:32px;background:white;border:1px solid #ddd6c8;border-radius:6px}h1{font-size:1.8rem}button{background:#2a6b5a;color:#fff;border:0;padding:14px 24px;border-radius:6px;font:inherit;cursor:pointer}button:disabled{opacity:.5}#error{color:#923929}@media(max-width:680px){main{margin:24px 16px;padding:24px}}
+</style>
+</head>
+<body><main>
+<h1>Bienvenue</h1><p>Cliquez sur le bouton pour commencer.</p>
+<form><button type="submit">Commencer</button><p id="error" role="alert" hidden></p></form>
+</main>
+<script>
+const messages = {"ui_room_unavailable": "Cette session n’accepte pas de nouveaux participants pour le moment. Veuillez contacter l’équipe de recherche.", "ui_network_error": "La connexion a été interrompue. Veuillez réessayer."};
+document.querySelector('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = event.target.querySelector('button');
+  const error = document.getElementById('error');
+  error.hidden = true; button.disabled = true;
+  const params = new URLSearchParams(location.search);
+  try {
+    const validation = await fetch(location.pathname, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(params))});
+    if (!validation.ok || (await validation.json()).status !== 'ok') throw new Error('room');
+    params.set('welcome_page_ok','1');
+    const response = await fetch(location.pathname + '?' + params.toString());
+    const destination = new URL(response.url);
+    if (!response.ok || !destination.pathname.startsWith('/p/')) throw new Error('room');
+    location.assign(destination.href);
+  } catch (problem) {
+    error.textContent = problem.message === 'room' ? messages.ui_room_unavailable : messages.ui_network_error;
+    error.hidden = false; button.disabled = false;
+  }
+});
+</script></body></html>

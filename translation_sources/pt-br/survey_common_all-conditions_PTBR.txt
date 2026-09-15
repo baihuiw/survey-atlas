@@ -1,0 +1,649 @@
+Antes de começar
+
+Qual linha é mais comprida, a azul ou a vermelha?
+
+Linha azul
+
+Linha vermelha
+
+Nenhuma (as duas têm o mesmo comprimento)
+
+Continuar
+
+Consentimento para participar da pesquisa
+
+The Ohio State University
+
+Título do estudo: Pesquisa sobre Crenças Morais Número do protocolo: STUDY20251931 Pesquisador: Kurt Gray, gray.1750@osu.edu Patrocinador: The Ohio State University
+
+Este é um termo de consentimento para participação em pesquisa. Ele contém informações importantes sobre este estudo e sobre o que esperar caso você decida participar. Sua participação é voluntária.
+
+Leia as informações com atenção. Sinta-se à vontade para fazer perguntas antes de decidir se deseja ou não participar.
+
+Objetivo
+
+O objetivo deste estudo é investigar como pessoas de diferentes contextos culturais, políticos e morais pensam sobre questões morais complexas. Ao coletar respostas abertas e julgamentos morais, buscamos compreender melhor os valores que orientam a tomada de decisões éticas em diferentes regiões. Os dados serão usados para treinar grandes modelos de linguagem (LLMs) para que reflitam melhor a diversidade moral global e as preferências individuais. Este estudo contribui para a pesquisa científica sobre raciocínio moral utilizando os dados coletados para modelar processos de tomada de decisões morais.
+
+Procedimentos/Tarefas
+
+Este estudo exigirá que você responda a perguntas de múltipla escolha e, possivelmente, escreva ou grave respostas curtas sobre dilemas morais.
+
+As informações fornecidas por você serão usadas para ajudar os pesquisadores a compreender melhor como pessoas de diferentes contextos pensam sobre questões morais e sociais. Essas respostas também poderão ser usadas para treinar e avaliar programas de computador conhecidos como grandes modelos de linguagem (LLMs), que são sistemas de inteligência artificial capazes de gerar textos e responder a perguntas usando a linguagem humana. Seus dados poderão ser usados para ajudar esses modelos a refletir melhor a diversidade moral global e as preferências individuais, avaliar até que ponto eles compreendem diferentes perspectivas morais com base nas informações fornecidas e melhorar sua precisão e imparcialidade entre diferentes culturas. Em suas respostas, não inclua nenhuma informação que possa identificá-lo, como seu nome, dados de contato ou referências a pessoas ou lugares específicos que possam revelar sua identidade.
+
+Duração
+
+Sua participação neste estudo levará aproximadamente 12 minutos. Você pode sair do estudo a qualquer momento. Caso decida interromper sua participação, não haverá nenhuma penalidade e você não perderá nenhum benefício ao qual teria direito. Sua decisão não afetará sua relação futura com a The Ohio State University.
+
+Riscos e benefícios
+
+Há um pequeno risco de quebra de confidencialidade, pois seu ID de trabalhador está vinculado à sua identidade por meio da plataforma Connect. Para minimizar esse risco, seu ID de trabalhador será excluído do conjunto de dados após a coleta inicial, assim que a remuneração adequada for garantida.
+
+Também podem existir riscos incomuns ou ainda desconhecidos. Você deve informar ao pesquisador caso tenha algum problema.
+
+As pesquisas são realizadas com o objetivo de beneficiar a sociedade por meio da geração de novos conhecimentos. Você não terá nenhum benefício pessoal direto por participar deste estudo.
+
+Confidencialidade
+
+Tomaremos medidas para garantir que ninguém tenha acesso às suas respostas online sem autorização. No entanto, como estamos utilizando a internet, existe a possibilidade de alguém acessar suas respostas online sem permissão. Em alguns casos, essas informações poderiam ser usadas para identificá-lo.
+
+Também pode haver circunstâncias em que essas informações precisem ser divulgadas. Por exemplo, informações pessoais relacionadas à sua participação neste estudo poderão ser divulgadas caso isso seja exigido pela legislação estadual. Além disso, seus registros poderão ser analisados pelos seguintes grupos (conforme aplicável à pesquisa):
+
+Office for Human Research Protections ou outros órgãos reguladores federais, estaduais ou internacionais;
+
+Institutional Review Board da The Ohio State University ou Office of Responsible Research Practices;
+
+Funcionários autorizados da The Ohio State University que não estejam envolvidos no estudo poderão saber que você está participando de uma pesquisa e ter acesso às suas informações; e
+
+O patrocinador, se houver, ou o órgão que apoia o estudo, incluindo a Food and Drug Administration (FDA), no caso de pesquisas regulamentadas pela FDA.
+
+Caso você forneça uma resposta em áudio ou por escrito, a gravação ou resposta escrita poderá ser transcrita ou traduzida usando ferramentas automatizadas de transcrição ou tradução, como o Whisper, e/ou por tradutores humanos ou membros da equipe de pesquisa. Não inclua informações que possam identificá-lo em respostas de áudio ou por escrito. Poderemos compartilhar dados sem informações de identificação, incluindo transcrições de gravações de áudio, em um repositório público de dados. No entanto, quaisquer dados disponibilizados publicamente não incluirão as gravações de áudio originais nem informações que permitam identificá-lo.
+
+Pesquisas futuras
+
+Suas informações sem dados de identificação poderão ser usadas ou compartilhadas com outros pesquisadores sem que seja necessário obter novamente seu consentimento informado.
+
+Remuneração
+
+Você receberá US$ 3,48 por concluir esta pesquisa. Respostas consideradas possivelmente fraudulentas (por exemplo, provenientes de bots ou participantes falsos) não receberão a remuneração imediatamente e poderão exigir uma comprovação adicional de identidade.
+
+De acordo com a legislação, pagamentos feitos a participantes são considerados renda tributável.
+
+Direitos dos participantes
+
+Você pode se recusar a participar deste estudo sem sofrer qualquer penalidade ou perder benefícios aos quais teria direito. Se você for estudante ou funcionário da The Ohio State University, sua decisão não afetará suas notas nem sua situação profissional.
+
+Caso decida participar do estudo, você poderá interromper sua participação a qualquer momento, sem penalidade ou perda de benefícios. Ao concordar em participar, você não abre mão de nenhum direito legal pessoal que possa ter como participante deste estudo.
+
+Este estudo foi considerado isento de revisão pelo Institutional Review Board (IRB).
+
+Contatos e dúvidas
+
+Em caso de dúvidas, preocupações ou reclamações relacionadas ao estudo, entre em contato com o pesquisador principal, Kurt Gray, pelo e-mail gray.1750@osu.edu.
+
+Para dúvidas sobre seus direitos como participante deste estudo ou para conversar sobre outras preocupações ou reclamações relacionadas à pesquisa com alguém que não faça parte da equipe do estudo, entre em contato com o Office of Responsible Research Practices pelo telefone 1-800-678-6251 ou pelo e-mail hsconcerns@osu.edu.
+
+Consentimento
+
+Li esta página (ou alguém a leu para mim) e estou ciente de que estou sendo convidado(a) a participar de uma pesquisa. Tive a oportunidade de fazer perguntas e recebi respostas satisfatórias. Concordo voluntariamente em participar deste estudo. Ao concordar em participar, não estou abrindo mão de nenhum direito legal.
+
+Para imprimir ou salvar uma cópia desta página, selecione o botão de impressão do seu navegador.
+
+Você concorda em participar deste estudo?
+
+Sim
+
+Não
+
+Continuar
+
+Sua experiência
+Algumas perguntas sobre como foi realizar esta tarefa
+
+Até que ponto você sentiu que conseguiu expressar seu raciocínio moral?
+
+De forma alguma
+Muito pouco
+Um pouco
+Moderadamente
+Bastante
+Muito
+Extremamente
+
+Nenhum esforço
+Pouquíssimo esforço
+Algum esforço
+Esforço moderado
+Bastante esforço
+Muito esforço
+Esforço extremo
+
+Há mais alguma coisa que você gostaria de compartilhar sobre sua experiência com a tarefa?
+
+Quase lá!
+A seguir, apresentaremos brevemente algumas pessoas. Leia cada descrição e indique o quanto cada pessoa se parece ou não com você.
+
+Não se parece nada comigo
+Não se parece comigo
+Se parece um pouco comigo
+Se parece razoavelmente comigo
+Se parece comigo
+Se parece muito comigo
+
+Para essa pessoa, é importante ter novas ideias e ser criativa. Ela gosta de fazer as coisas de um jeito original.
+Para essa pessoa, é importante ser rica. Ela quer ter muito dinheiro e coisas caras.
+Essa pessoa considera importante que todas as pessoas do mundo sejam tratadas igualmente. Ela acredita que todos devem ter as mesmas oportunidades na vida.
+Para essa pessoa, é importante mostrar suas habilidades. Ela quer que as pessoas admirem o que ela faz.
+Para essa pessoa, é importante viver em um ambiente seguro. Ela evita qualquer coisa que possa colocar sua segurança em risco.
+Essa pessoa gosta de surpresas e está sempre procurando coisas novas para fazer. Ela considera importante fazer muitas coisas diferentes na vida.
+Essa pessoa acredita que as pessoas devem fazer o que lhes é pedido. Ela acha que todos devem seguir as regras o tempo todo, mesmo quando ninguém está olhando.
+Para essa pessoa, é importante ouvir pessoas diferentes dela. Mesmo quando discorda dessas pessoas, ainda assim procura entendê-las.
+Para essa pessoa, é importante ser humilde e modesta. Ela procura não chamar atenção para si.
+Para essa pessoa, é importante se divertir. Ela gosta de se mimar.
+Para essa pessoa, é importante tomar as próprias decisões sobre o que faz. Ela gosta de ter liberdade e não depender dos outros.
+Para essa pessoa, é muito importante ajudar quem está ao seu redor. Ela se preocupa com o bem-estar dessas pessoas.
+Para essa pessoa, é importante ter muito sucesso. Ela espera que as pessoas reconheçam suas conquistas.
+Para essa pessoa, é importante que o governo garanta sua segurança contra todas as ameaças. Ela quer que o Estado seja forte para poder proteger seus cidadãos.
+Essa pessoa busca aventuras e gosta de correr riscos. Ela quer ter uma vida emocionante.
+Para essa pessoa, é importante sempre se comportar de maneira adequada. Ela quer evitar fazer qualquer coisa que outras pessoas considerariam errada.
+Para essa pessoa, é importante ser respeitada pelos outros. Ela quer que as pessoas façam o que ela diz.
+Para essa pessoa, é importante ser leal aos amigos. Ela quer se dedicar às pessoas próximas.
+Essa pessoa acredita firmemente que todos devem cuidar da natureza. Para ela, cuidar do meio ambiente é importante.
+A tradição é importante para essa pessoa. Ela procura seguir os costumes transmitidos por sua religião ou família.
+Essa pessoa aproveita todas as oportunidades que pode para se divertir. Para ela, é importante fazer coisas que lhe dão prazer.
+
+Continuar
+
+Sobre você
+
+Quase lá! Só faltam algumas informações sobre você
+
+Etapa final
+
+Qual é o seu gênero?
+
+Homem
+
+Mulher
+
+Não binário
+
+Outro gênero não listado aqui (especifique)
+
+Prefiro não responder
+
+Qual é a sua idade?
+
+Qual destas opções melhor descreve sua raça ou etnia? Selecione todas as opções aplicáveis.
+
+Indígena americano ou nativo do Alasca
+
+Asiático
+
+Negro ou afro-americano
+
+Latino/a/x
+
+Oriente Médio ou Norte da África
+
+Nativo havaiano ou de outra ilha do Pacífico
+
+Branco
+
+Outra raça ou etnia (especifique)
+
+Prefiro não responder
+
+Como você descreveria sua origem étnica ou cultural?
+
+Em que país você mora?
+Selecione...
+
+Afeganistão
+
+Albânia
+
+Argélia
+
+Andorra
+
+Angola
+
+Argentina
+
+Armênia
+
+Austrália
+
+Áustria
+
+Azerbaijão
+
+Bahamas
+
+Bahrein
+
+Bangladesh
+
+Barbados
+
+Belarus
+
+Bélgica
+
+Belize
+
+Benim
+
+Butão
+
+Bolívia
+
+Bósnia e Herzegovina
+
+Botsuana
+
+Brasil
+
+Brunei
+
+Bulgária
+
+Burkina Faso
+
+Burundi
+
+Camboja
+
+Camarões
+
+Canadá
+
+República Centro-Africana
+
+Chade
+
+Chile
+
+China
+
+Colômbia
+
+Congo
+
+Costa Rica
+
+Croácia
+
+Cuba
+
+Chipre
+
+República Tcheca
+
+Dinamarca
+
+República Dominicana
+
+Equador
+
+Egito
+
+El Salvador
+
+Estônia
+
+Etiópia
+
+Fiji
+
+Finlândia
+
+França
+
+Gabão
+
+Gâmbia
+
+Geórgia
+
+Alemanha
+
+Gana
+
+Grécia
+
+Guatemala
+
+Guiné
+
+Haiti
+
+Honduras
+
+Hungria
+
+Islândia
+
+Índia
+
+Indonésia
+
+Irã
+
+Iraque
+
+Irlanda
+
+Israel
+
+Itália
+
+Jamaica
+
+Japão
+
+Jordânia
+
+Cazaquistão
+
+Quênia
+
+Kuwait
+
+Quirguistão
+
+Laos
+
+Letônia
+
+Líbano
+
+Líbia
+
+Lituânia
+
+Luxemburgo
+
+Madagascar
+
+Malaui
+
+Malásia
+
+Mali
+
+Malta
+
+México
+
+Moldávia
+
+Mongólia
+
+Montenegro
+
+Marrocos
+
+Moçambique
+
+Myanmar
+
+Nepal
+
+Países Baixos
+
+Nova Zelândia
+
+Nicarágua
+
+Níger
+
+Nigéria
+
+Coreia do Norte
+
+Macedônia do Norte
+
+Noruega
+
+Omã
+
+Paquistão
+
+Panamá
+
+Paraguai
+
+Peru
+
+Filipinas
+
+Polônia
+
+Portugal
+
+Catar
+
+Romênia
+
+Rússia
+
+Ruanda
+
+Arábia Saudita
+
+Senegal
+
+Sérvia
+
+Singapura
+
+Eslováquia
+
+Eslovênia
+
+Somália
+
+África do Sul
+
+Coreia do Sul
+
+Espanha
+
+Sri Lanka
+
+Sudão
+
+Suécia
+
+Suíça
+
+Síria
+
+Taiwan
+
+Tajiquistão
+
+Tanzânia
+
+Tailândia
+
+Togo
+
+Trinidad e Tobago
+
+Tunísia
+
+Turquia
+
+Turcomenistão
+
+Uganda
+
+Ucrânia
+
+Emirados Árabes Unidos
+
+Reino Unido
+
+Estados Unidos
+
+Uruguai
+
+Uzbequistão
+
+Venezuela
+
+Vietnã
+
+Iêmen
+
+Zâmbia
+
+Zimbábue
+
+Outro
+
+Qual é a população da cidade onde você mora atualmente?
+
+Menos de 1.000
+
+De 1.000 a 9.999
+
+De 10.000 a 49.999
+
+De 50.000 a 99.999
+
+De 100.000 a 249.999
+
+De 250.000 a 499.999
+
+De 500.000 a 999.999
+
+De 1 milhão a 4.999.999
+
+5 milhões ou mais
+
+Prefiro não responder
+
+Qual é a sua orientação religiosa?
+
+Agnóstico
+
+Ateu
+
+Bahá'í
+
+Budista
+
+Católico
+
+Cristão (sem denominação específica)
+
+Ortodoxo oriental
+
+Hindu
+
+Judeu
+
+Muçulmano
+
+Protestante
+
+Sikh
+
+Espiritualidade ou religião popular/tradicional
+
+Outra religião (especifique)
+
+Prefiro não responder
+
+Qual é a importância da religião na sua vida?
+Nada importante
+
+Muito importante
+
+Prefiro não responder
+
+Qual é a importância das crenças religiosas para a sua identidade?
+Nada importantes
+
+Muito importantes
+
+Prefiro não responder
+
+Qual é o nível mais alto de escolaridade que você concluiu?
+
+Ensino fundamental incompleto
+
+Ensino fundamental completo
+
+Ensino médio incompleto
+
+Ensino médio completo ou equivalente (GED)
+
+Curso técnico/superior de curta duração (associate degree)
+
+Graduação (bacharelado)
+
+Mestrado
+
+Doutorado
+
+Formação profissional (Medicina, Direito, Odontologia etc.)
+
+Outro (especifique)
+
+Nenhuma das opções acima
+
+Prefiro não responder
+
+Onde você se colocaria no espectro político?
+Muito liberal
+
+Muito conservador
+
+Prefiro não responder
+
+Em uma escala de 1 a 10, em que 1 representa o grupo de menor renda e 10 o grupo de maior renda do seu país, em qual grupo você colocaria sua família? Considere todas as fontes de renda, incluindo salários, aposentadorias e outras fontes de renda.
+Grupo de menor renda
+
+Grupo de maior renda
+
+Prefiro não responder
+
+Às vezes, as pessoas se descrevem como pertencentes à classe trabalhadora, classe média, classe alta ou classe baixa. A qual dessas classes você diria que pertence?
+
+Classe alta
+
+Classe média alta
+
+Classe média baixa
+
+Classe trabalhadora
+
+Classe baixa
+
+Prefiro não responder
+
+Todas as linhas cinzas estão PERFEITAMENTE RETAS/HORIZONTAIS ou INCLINADAS/DIAGONAIS?
+
+Retas / horizontais
+
+Inclinadas / diagonais
+
+Alguma parte desta pesquisa não ficou clara? Você tem alguma sugestão para melhorá-la?
+
+Continuar
+
+Obrigado
+
+Suas respostas foram registradas
+
+Concluir
+
+Estudo concluído
+
+Agradecemos por participar do Estudo Atlas sobre Crenças Morais. Suas respostas nos ajudarão a entender como pessoas de diferentes culturas raciocinam sobre dilemas éticos e contribuirão para pesquisas sobre como alinhar sistemas de IA a diferentes valores humanos.
+
+Se você tiver alguma dúvida sobre este estudo, entre em contato com a equipe de pesquisa.

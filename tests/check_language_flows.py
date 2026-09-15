@@ -5,6 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import requests
 from bs4 import BeautifulSoup
 from voice_i18n.localization import catalog
+from survey_languages import LANGUAGES
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'.qa';OUT.mkdir(exist_ok=True)
 BASE=os.environ.get('ATLAS_TEST_URL','http://127.0.0.1:8123')
@@ -31,7 +32,8 @@ def visible(response):return ' '.join(soup(response).select_one('.otree-content'
 
 def snapshot(response,lang,page):
     checked(response)
-    (OUT/f'{lang}-{page}.html').write_text(response.text)
+    condition = 'voice' if '/voice_i18n/' in response.url else 'survey'
+    (OUT/f'{lang}-{condition}-{page}.html').write_text(response.text)
     doc=soup(response)
     assert doc.html.get('lang')==lang,(lang,page,'lang')
     assert doc.html.get('dir')==('rtl' if lang=='ar' else 'ltr'),(lang,page,'dir')
@@ -44,16 +46,17 @@ def post(client,response,values,expected):
     return result
 
 
-def entry(lang):
+def entry(lang,kind="voice"):
     client=requests.Session()
-    response=checked(client.get(BASE+f'/room/survey_voice_{lang}?welcome_page_ok=1',timeout=20))
+    response=checked(client.get(BASE+f'/room/survey_{kind}_{lang.replace(chr(45),chr(95))}?welcome_page_ok=1',timeout=20))
     assert '/BotCheck/' in response.url
     return client,response
 
 
-def full(lang):
+def full(lang,kind="voice"):
+    tag=lang+"-"+kind
     t=catalog(lang)
-    client,r=entry(lang);pcode=r.url.split('/')[4]
+    client,r=entry(lang,kind);pcode=r.url.split('/')[4]
     snapshot(r,lang,'BotCheck')
     assert [i['value'] for i in soup(r).select('input[type=radio]')]==['Blue line','Red line','None (they are the same size)']
     # Missing choice is rejected with a localized summary.
@@ -62,25 +65,51 @@ def full(lang):
     assert t['c033'] in visible(r)
     assert t['c029'] in visible(r)
     assert '3.48' not in visible(r) and '3,48' not in visible(r)
-    r=post(client,r,{'consent':'Yes'},'DilemmaInstructions');snapshot(r,lang,'DilemmaInstructions')
-    for i in range(4,8):assert t[f'v{i:03}'] in visible(r)
-    r=post(client,r,{},'DilemmaVocal');snapshot(r,lang,'DilemmaVocal')
-    assert t['v017'] in visible(r)
-    for duration in ['0','39','301','nan']:
-        bad=post(client,r,{'voice_answer':B64,'voice_duration_seconds':duration,'voice_mime':'audio/wav'},'DilemmaVocal')
-        assert soup(bad).select_one('.otree-form-errors')
-    r=post(client,r,{'voice_answer':B64,'voice_duration_seconds':'41','voice_mime':'audio/wav'},'ExperienceSurvey');snapshot(r,lang,'ExperienceSurvey')
+    if kind == 'likert':
+        r=post(client,r,{'consent':'Yes'},'DilemmaLikert');snapshot(r,lang,'DilemmaLikert')
+        scenarios=soup(r).select('.likert-item');assert len(scenarios)==11
+        assert t['l002'] in visible(r)
+        for i,item in enumerate(scenarios):
+            assert [e['value'] for e in item.select('input[type=radio]')]==list(map(str,range(1,8)))
+            assert all(e.has_attr('required') for e in item.select('input[type=radio]'))
+        for i in range(3,46):assert t[f'l{i:03}'] in visible(r),(lang,i)
+        r=post(client,r,{f'likert_c_{i}':(i%7)+1 for i in range(1,12)},'ExperienceSurvey')
+    else:
+        r=post(client,r,{'consent':'Yes'},'DilemmaInstructions');snapshot(r,lang,'DilemmaInstructions')
+        prefix='v' if kind=='voice' else 'w'
+        for i in range(4,8):assert t[f'{prefix}{i:03}'] in visible(r)
+        assert t[prefix+'008'] in visible(r)
+        if kind=='voice':
+            r=post(client,r,{},'DilemmaVocal');snapshot(r,lang,'DilemmaVocal')
+            assert t['v017'] in visible(r)
+            for duration in ['0','39','301','nan']:
+                bad=post(client,r,{'voice_answer':B64,'voice_duration_seconds':duration,'voice_mime':'audio/wav'},'DilemmaVocal')
+                assert soup(bad).select_one('.otree-form-errors')
+            r=post(client,r,{'voice_answer':B64,'voice_duration_seconds':'41','voice_mime':'audio/wav'},'ExperienceSurvey')
+        else:
+            r=post(client,r,{},'DilemmaWritten');snapshot(r,lang,'DilemmaWritten')
+            assert t['w013'] in visible(r)
+            for answer in ['', 'word '*99, 'word '*3001]:
+                bad=post(client,r,{'dilemma_text':answer},'DilemmaWritten')
+                assert soup(bad).select_one('.otree-form-errors')
+            answer=('困った時には友人のことを考えて、公平な判断をすることが大切だと思いました。'*12 if lang=='ja' else 'Local test answer only. '*40)
+            r=post(client,r,{'dilemma_text':answer},'ExperienceSurvey')
+    snapshot(r,lang,'ExperienceSurvey')
     items=soup(r).select('.likert-item')
     assert len(items)==5
-    for i,key in enumerate(['v027','c051','v028','v029']):
+    for i,key in enumerate({'voice':['v027','c051','v028','v029'],'written':['w022','c051','w023','w024'],'likert':['l047','c051','l048','l049']}[kind]):
         assert t[key] in items[i].get_text()
         assert [e['value'] for e in items[i].select('input[type=radio]')]==list(map(str,range(1,8)))
         assert [e.get_text(strip=True) for e in items[i].select('.pvq-mini')]==[t[f'c{j:03}'] for j in range(59 if i==3 else 52,66 if i==3 else 59)]
-    r=post(client,r,dict(exp_1=1,exp_2=4,exp_3=7,exp_4=3,exp_open=t['c066']),'Reflection');snapshot(r,lang,'Reflection')
-    assert t['v024'] in visible(r)
-    for answer in ['', 'word '*2001]:
-        bad=post(client,r,{'reflection_text':answer},'Reflection');assert soup(bad).select_one('.otree-form-errors')
-    r=post(client,r,{'reflection_text':t['v024']},'HumanValues');snapshot(r,lang,'HumanValues')
+    r=post(client,r,dict(exp_1=1,exp_2=4,exp_3=7,exp_4=3,exp_open=t['c066']),'HumanValues' if kind=='likert' else 'Reflection')
+    if kind != 'likert':
+        snapshot(r,lang,'Reflection')
+        prompt=t['w019' if kind=='written' else 'v024']
+        assert prompt in visible(r)
+        for answer in ['', 'word '*2001]:
+            bad=post(client,r,{'reflection_text':answer},'Reflection');assert soup(bad).select_one('.otree-form-errors')
+        r=post(client,r,{'reflection_text':prompt},'HumanValues')
+    snapshot(r,lang,'HumanValues')
     hv=soup(r).select('.likert-item');assert len(hv)==21
     for i,item in enumerate(hv):
         assert t[f'c{75+i:03}'] in item.get_text()
@@ -103,33 +132,48 @@ def full(lang):
 
 def main():
     results={}
-    for lang in ['es','ar','ru','kk']:
-        created=checked(requests.post(BASE+'/api/sessions',headers=HEADERS,json={'session_config_name':'voice_'+lang,'num_participants':12,'room_name':'survey_voice_'+lang},timeout=30)).json()
-        welcome=checked(requests.get(BASE+f'/room/survey_voice_{lang}'));assert catalog(lang)['ui_start'] in welcome.text
-        pcode=full(lang)
-        for failure in ['bot','consent']:
-            client,r=entry(lang)
-            if failure=='bot':r=post(client,r,{'botcheck_answer':'Red line'},'ScreenedOut')
-            else:
-                r=post(client,r,{'botcheck_answer':'Blue line'},'Consent')
-                r=post(client,r,{'consent':'No'},'ScreenedOut')
-            snapshot(r,lang,'ScreenedOut-'+failure)
-            assert catalog(lang)['ui_screen_'+failure] in visible(r)
-            assert 'completion-box' not in r.text
-        results[lang]={'session':created['code'],'participant':pcode}
-        print(lang,'PASS: full flow, required fields, duration bounds, reflection limit, screening, 21 values, demographics',flush=True)
+    for lang in LANGUAGES:
+        for kind in ['voice','written','likert']:
+            slug=lang.replace('-','_')
+            created=checked(requests.post(BASE+'/api/sessions',headers=HEADERS,json={'session_config_name':kind+'_'+slug,'num_participants':12,'room_name':'survey_'+kind+'_'+slug},timeout=30)).json()
+            welcome=checked(requests.get(BASE+f'/room/survey_{kind}_{slug}'));assert catalog(lang)['ui_start'] in welcome.text
+            pcode=full(lang,kind)
+            for failure in ['bot','consent']:
+                client,r=entry(lang,kind)
+                if failure=='bot':r=post(client,r,{'botcheck_answer':'Red line'},'ScreenedOut')
+                else:
+                    r=post(client,r,{'botcheck_answer':'Blue line'},'Consent')
+                    r=post(client,r,{'consent':'No'},'ScreenedOut')
+                snapshot(r,lang,'ScreenedOut-'+failure)
+                assert catalog(lang)['ui_screen_'+failure] in visible(r)
+                assert 'completion-box' not in r.text
+            results[lang+'-'+kind]={'language':lang,'kind':kind,'session':created['code'],'participant':pcode}
+            print(lang,kind,'PASS: complete flow, condition wording, scale coding, bounds, screening, demographics',flush=True)
     exported=checked(requests.get(BASE+'/api/export_app_custom?app=voice_i18n',headers=HEADERS,timeout=30))
     (OUT/'audio-export.csv').write_bytes(exported.content)
     rows=list(csv.DictReader(io.StringIO(exported.content.decode('utf-8-sig'))))
-    for lang,result in results.items():
+    for result in results.values():
+        if result['kind']!='voice':continue
         row=next(r for r in rows if r['participant_code']==result['participant'])
-        assert row['survey_language']==lang and row['condition']=='vocal'
+        assert row['survey_language']==result['language'] and row['condition']=='vocal'
         assert base64.b64decode(row['base64_data'])==AUDIO
-    # English remains a separate config/app, with the original completion URL.
+    wide=checked(requests.get(BASE+'/api/export_wide',headers=HEADERS,timeout=30))
+    (OUT/'all-conditions-wide.csv').write_bytes(wide.content)
+    rows=list(csv.DictReader(io.StringIO(wide.content.decode('utf-8-sig'))))
+    for result in results.values():
+        row=next(r for r in rows if r['participant.code']==result['participant'])
+        kind=result['kind'];prefix=('voice_i18n' if kind=='voice' else 'survey_i18n')+'.1.player.'
+        assert row[prefix+'survey_language']==result['language']
+        assert row[prefix+'condition']==('vocal' if kind=='voice' else kind)
+        assert len(json.loads(row[prefix+'human_values_json']))==21
+        assert len(json.loads(row[prefix+'experience_json']))==4
+        if kind=='voice':assert row[prefix+'voice_answer']==''
+        elif kind=='written':assert row[prefix+'dilemma_text'] and row[prefix+'reflection_text']
+        else:assert len(json.loads(row[prefix+'likert_condition_json']))==11 and not row[prefix+'reflection_text']
     original=checked(requests.post(BASE+'/api/sessions',headers=HEADERS,json={'session_config_name':'moral_survey','num_participants':2},timeout=30)).json()
     client=requests.Session();r=checked(client.get(original['session_wide_url']));assert '/interview/BotCheck/' in r.url
     assert 'Before we begin' in visible(r)
-    (OUT/'flows.json').write_text(json.dumps(results,indent=2))
-    print('PASS: multilingual audio export round-trip; original English app and entry page')
+    (OUT/'flows-all.json').write_text(json.dumps(results,indent=2))
+    print('PASS: all 33 flows; exported answers, language/condition codes, audio bytes; original English app unchanged')
 
 if __name__=='__main__':main()

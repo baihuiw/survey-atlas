@@ -1,3 +1,5 @@
+> Expanded to all 11 supplied languages and all three conditions. See [current implementation and validation](MULTILINGUAL_SURVEYS.md) and [room links](LANGUAGE_LINKS.md). The voice-only notes below document the original four-language release.
+
 # Translated voice survey
 
 Four fixed-language, voice-only room links are added to the existing Heroku app:
