@@ -46,7 +46,7 @@ This is a content-completeness and implementation review, not an independent nat
 - Screenshots reviewed; no horizontal overflow or browser JavaScript errors. Physical iPhone/Android microphone testing was not performed.
 - Existing English `interview/` files unchanged; separate preview sessions used for production checks.
 
-The existing download/cleaning and transcription tools continue to handle all vocal languages. All-apps wide exports include both new-condition data and voice data. Custom `voice_i18n` export is audio-only. Do not use custom audio exports as the only backup of written/Likert answers.
+The existing download/cleaning and transcription tools continue to handle all vocal languages. All-apps wide exports include both new-condition data and voice data. For this larger room setup, use session-scoped exports: `/api/export_wide?session_code=SESSION_CODE&format=csv_bom`. Session IDs are in the link directory. This avoids loading every historical session and all preallocated empty slots into the web dyno for one combined export. Custom `voice_i18n` export is audio-only. Do not use custom audio exports as the only backup of written/Likert answers.
 
 ## Maintenance
 
@@ -55,3 +55,5 @@ The existing download/cleaning and transcription tools continue to handle all vo
 Run `python scripts/import_translations.py /path/to/translations`, `python scripts/build_translation_templates.py`, then `python scripts/audit_translations.py` to rebuild and verify content. Review explicit corrections in `voice_i18n/corrections.json`. Source imports fail on alignment changes instead of silently shifting text between questions.
 
 Before this deployment, PostgreSQL backup `b004` completed at 2026-09-15 21:35:57 UTC (186.99 MB database; 120.27 MB backup). No database reset or record deletion is part of this work. Provisioning is idempotent and preserves any already-attached room session.
+
+Final production verification: all 33 attached sessions have 2,000 slots. The English row count, assigned-condition count and stored audio byte lengths match the pre-deployment baseline exactly; the original four-language voice row count and stored audio byte lengths also match. All five pre-existing room-to-session assignments are unchanged. Live preview entry was verified for every combination; production checks stopped at the experimental task without uploading audio.
