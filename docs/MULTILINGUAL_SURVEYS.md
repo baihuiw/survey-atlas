@@ -29,7 +29,7 @@ Original files are preserved byte-for-byte in `translation_sources/` with SHA-25
 [Translation comparison](translation-comparison.html) lists every English segment, supplied translation, final wording and recorded adjustment. [Import notes](../translation_sources/import-notes.json) document alignment issues.
 
 - French common file contains two alternatives for the procedures heading; only “Procédures et tâches” is shown. Its Likert file uses Windows-1252; it is decoded correctly to Unicode.
-- Japanese files interleave English and Japanese; only Japanese is displayed. One Japanese values item (English PVQ item 9, humble/modest) was missing. A supplemental translation is supplied and marked for native-speaker review.
+- Japanese files interleave English and Japanese; only Japanese is displayed. The humility/modesty translation (PVQ item 9) was placed beneath item 10’s English text. It is restored to item 9. The missing translation is item 10 (“Having a good time is important to them. They like to ‘spoil’ themselves.”); a supplemental translation is supplied and marked for native-speaker review. The initial deployment note incorrectly identified item 9 as missing; this mapping was corrected.
 - Consent payment is aligned to the current English US$2.00, replacing the older US$3.48 in source files.
 - General experience degree anchors and mental-effort anchors are kept separate. Recorded corrections remove construct-specific wording that would not fit all three general questions; Japanese effort wording is aligned with effort rather than concentration. Existing four-language corrections are retained.
 - Recorder buttons, validation, placeholders, room entry and status/error messages absent from the supplied files were translated during implementation.

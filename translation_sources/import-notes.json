@@ -7,6 +7,6 @@
   {
     "language": "ja",
     "key": "c083",
-    "note": "Translation missing in bilingual source; requires explicit supplemental translation."
+    "note": "No Japanese line directly follows this English line. The humility translation occurs beneath the next English item (c084), so it is restored to c083 by corrections.json; c084 needs the supplemental translation."
   }
 ]

@@ -146,8 +146,8 @@
   {
     "language": "ja",
     "key": "c083",
-    "text": "謙虚で控えめであることを大切にしています。自分に注目が集まらないようにしています。",
-    "reason": "Missing from the supplied bilingual file; supplemental translation of the unchanged English PVQ item. Native-speaker review recommended."
+    "text": "腰を低く、控えめでいることを大切にしています。人前で目立ったり、自分を誇示したりしないよう心がけています。",
+    "reason": "The supplied humility/modesty translation appears beneath the English text for item 10. Restore it to PVQ item 9. The missing translation is item 10, not item 9."
   },
   {
     "language": "ja",
@@ -328,5 +328,11 @@
     "key": "c074",
     "text": "非常に自分に当てはまる",
     "reason": "Remove duplicated degree word in highest values anchor."
+  },
+  {
+    "language": "ja",
+    "key": "c084",
+    "text": "楽しい時間を過ごすことを大切にしています。自分にご褒美をあげることが好きです。",
+    "reason": "The supplied line under item 10 translates humility/modesty (item 9). Item 10’s good-time/self-indulgence translation is absent; supplied here for native-speaker review."
   }
 ]

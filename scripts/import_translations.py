@@ -32,7 +32,7 @@ for lang,folder in [('en',None),*langs.items()]:
     assert norm(lines[j])==norm(en),(prefix,i,en,j,lines[j])
     j+=1
     if i+1<len(english[prefix]) and norm(lines[j])==norm(english[prefix][i+1]):
-     translated.append('');notes.append({'language':lang,'key':f'{prefix}{i:03}','note':'Translation missing in bilingual source; requires explicit supplemental translation.'})
+     translated.append('');notes.append({'language':lang,'key':f'{prefix}{i:03}','note':'No Japanese line directly follows this English line. Inspect adjacent translations and corrections.json before deciding which item is missing.'})
     else:translated.append(lines[j]);j+=1
    assert j==len(lines)
    lines=translated
