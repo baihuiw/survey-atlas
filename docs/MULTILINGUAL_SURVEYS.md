@@ -57,3 +57,5 @@ Run `python scripts/import_translations.py /path/to/translations`, `python scrip
 Before this deployment, PostgreSQL backup `b004` completed at 2026-09-15 21:35:57 UTC (186.99 MB database; 120.27 MB backup). No database reset or record deletion is part of this work. Provisioning is idempotent and preserves any already-attached room session.
 
 Final production verification: all 33 attached sessions have 2,000 slots. The English row count, assigned-condition count and stored audio byte lengths match the pre-deployment baseline exactly; the original four-language voice row count and stored audio byte lengths also match. All five pre-existing room-to-session assignments are unchanged. Live preview entry was verified for every combination; production checks stopped at the experimental task without uploading audio.
+
+Japanese PVQ correction: release v50 (`c025afe`) restores the supplied humility wording to item 9 and supplies the missing pleasure wording for item 10. Before the correction, a read-only database check found zero `hv_10` responses in all three Japanese recruitment sessions (preview sessions excluded). Existing responses were not modified.
