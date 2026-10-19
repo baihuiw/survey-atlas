@@ -23,7 +23,14 @@ def main():
     parser.add_argument('--base-url', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--slots', type=int, default=2000)
+    # Provision a subset without touching the rooms already serving
+    # participants. Omit to walk every registered language.
+    parser.add_argument('--only', nargs='*', metavar='LANG',
+                        help='language codes to provision (default: all)')
     args = parser.parse_args()
+    selected = list(LANGUAGES) if not args.only else args.only
+    unknown = [lang for lang in selected if lang not in LANGUAGES]
+    if unknown: raise SystemExit('Not in survey_languages.LANGUAGES: ' + ', '.join(unknown))
     base = args.base_url.rstrip('/')
     assert base.startswith('https://')
     key = subprocess.run(['heroku', 'config:get', 'OTREE_REST_KEY', '-a', args.app], check=True, capture_output=True, text=True).stdout.strip()
@@ -54,7 +61,8 @@ def main():
     if 'preserved_rooms' not in journal:
         journal['preserved_rooms'] = {name: r['session_code'] for name, r in current.items() if r['session_code']}
         save()
-    for lang, language_label in LANGUAGES.items():
+    for lang in selected:
+        language_label = LANGUAGES[lang]
         for kind in ['voice', 'written', 'likert']:
             config = kind + '_' + lang.replace('-', '_')
             name = 'survey_' + config
@@ -116,9 +124,13 @@ def main():
     after = rooms()
     for name, code in journal['preserved_rooms'].items():
         assert after[name]['session_code'] == code, (name, 'Existing room was changed')
-    assert len(journal['rooms']) == 33
+    provisioned = {'survey_' + kind + '_' + lang.replace('-', '_')
+                   for lang in selected for kind in ['voice', 'written', 'likert']}
+    missing = provisioned - journal['rooms'].keys()
+    assert not missing, ('Not provisioned', sorted(missing))
     journal['verified'] = True; save()
-    print('PASS: 33 recruitment rooms; existing room sessions preserved; previews tested separately', flush=True)
+    print('PASS: ' + str(len(provisioned)) + ' recruitment rooms for ' + ', '.join(selected)
+          + '; existing room sessions preserved; previews tested separately', flush=True)
 
 
 if __name__ == '__main__':

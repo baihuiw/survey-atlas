@@ -135,7 +135,11 @@ def main():
     texts=list(json.loads((ROOT/'voice_i18n/locales/ja.json').read_text()).values())+['日本語の文章です。ひとつずつ確認します。','hello world','日本語🌍English🍀試験','私 は 学生 です','   ','123']
     (OUT/'wordcount-fixtures.json').write_text(json.dumps([{'text':s,'count':word_count(s,'ja')} for s in texts],ensure_ascii=False))
     results={}
-    for lang in LANGUAGES:
+    # ATLAS_TEST_LANGS limits the walk to specific languages; unset walks all.
+    only=[c for c in os.environ.get('ATLAS_TEST_LANGS','').replace(',',' ').split() if c]
+    unknown=[c for c in only if c not in LANGUAGES]
+    assert not unknown,('Not in LANGUAGES',unknown)
+    for lang in (only or list(LANGUAGES)):
         for kind in ['voice','written','likert']:
             slug=lang.replace('-','_')
             created=checked(requests.post(BASE+'/api/sessions',headers=HEADERS,json={'session_config_name':kind+'_'+slug,'num_participants':12,'room_name':'survey_'+kind+'_'+slug},timeout=30)).json()
@@ -177,6 +181,6 @@ def main():
     client=requests.Session();r=checked(client.get(original['session_wide_url']));assert '/interview/BotCheck/' in r.url
     assert 'Before we begin' in visible(r)
     (OUT/'flows-all.json').write_text(json.dumps(results,indent=2))
-    print('PASS: all 33 flows; exported answers, language/condition codes, audio bytes; original English app unchanged')
+    print('PASS: all '+str(len(results))+' flows; exported answers, language/condition codes, audio bytes; original English app unchanged')
 
 if __name__=='__main__':main()
