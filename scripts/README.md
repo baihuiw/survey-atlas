@@ -10,7 +10,7 @@ and never write credentials to disk.
    `OTREE_ADMIN_PASSWORD` config var) open *Data* and download the
    all-apps-wide CSV. For the large multilingual sessions export one session
    at a time: `/api/export_wide?session_code=CODE&format=csv_bom` (codes in
-   `docs/LANGUAGE_LINKS.md`). Voice recordings are embedded as base64 in the
+   `docs/LANGUAGE_LINKS.md`, generated locally; see below). Voice recordings are embedded as base64 in the
    `*.player.audio_json` columns, so the file is large and unreadable in Excel.
 2. **Split the audio out.** `python scripts/download_audio.py EXPORT.csv -o audio/ --data-csv data.csv`
    writes one file per recording (named by participant code) and a copy of the
@@ -30,7 +30,7 @@ abandoned plan to upload to Amazon S3; see its README.
 |---|---|
 | `new_room_session.py` | The English room (`survey_main`) says "Session is full": create a fresh 2,000-slot session in the room. The link does not change. |
 | `provision_language_rooms.py` | Create any missing language/condition room session; never replaces an existing one. |
-| `render_room_directory.py` | Rebuild `docs/language-room-links.html` from the rooms. |
+| `render_room_directory.py` | Write the link directory (`docs/LANGUAGE_LINKS.md`, `docs/language-room-links.html`). Both are git-ignored: the links stay private. |
 | `watch_memory.py` | During a voice wave: tail the log for memory pressure (R14) and restart the dyno only when no upload is in flight. |
 
 ## Translations

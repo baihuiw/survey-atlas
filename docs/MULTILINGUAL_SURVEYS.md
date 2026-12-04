@@ -4,7 +4,7 @@ All 11 languages in the supplied folder have fixed vocal, written and Likert con
 
 ## Links and existing sessions
 
-See [Language links](LANGUAGE_LINKS.md) for recruitment and separate preview links. The original English `survey_main` room, its session, app, data and completion URL are unchanged. The four existing language voice rooms retain their links and active sessions. Preview sessions are explicitly labelled `PREVIEW ONLY` and are separate from recruitment; exclude them when analyzing an all-session export.
+Recruitment and preview links are kept out of this public repository. Regenerate them locally with `python scripts/render_room_directory.py` (writes `docs/LANGUAGE_LINKS.md` and `docs/language-room-links.html`, both git-ignored), or ask the PI. The original English `survey_main` room, its session, app, data and completion URL are unchanged. The four existing language voice rooms retain their links and active sessions. Preview sessions are explicitly labelled `PREVIEW ONLY` and are separate from recruitment; exclude them when analyzing an all-session export.
 
 New rooms have blank completion URLs and finish on a translated thank-you page. Configure each recruitment project's completion URL in its session before using a platform that requires a completion redirect.
 

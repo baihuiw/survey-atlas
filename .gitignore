@@ -16,3 +16,8 @@ _static_collected/
 
 # Local multilingual verification artifacts
 .qa/
+
+# Recruitment and preview links: kept out of the public repository.
+# scripts/render_room_directory.py regenerates both locally.
+docs/LANGUAGE_LINKS.md
+docs/language-room-links.html
